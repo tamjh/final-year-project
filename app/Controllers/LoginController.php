@@ -86,7 +86,7 @@ class LoginController extends BaseController
 
         // Initial full set of user data
         $userData = [
-            'name' => $this->request->getPost('name'),
+             'name' => $this->request->getPost('name'),
             'matric_number' => $this->request->getPost('matric_number'),
             'email' => $this->request->getPost('email'),
             'course' => $this->request->getPost('course'),
