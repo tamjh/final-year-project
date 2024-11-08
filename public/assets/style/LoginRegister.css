@@ -1,0 +1,50 @@
+body {
+    background-image: url('../image/p2.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+}
+.login-card {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    max-width: 500px;
+    width: 100%;
+}
+.login-card input {
+    border-radius: 8px;
+}
+.login-btn {
+    background-color: #333;
+    color: white;
+    border-radius: 8px;
+    font-weight: bold;
+}
+.login-btn:hover {
+    background-color: white;
+    border: 1px solid rgb(68, 68, 68);
+    color: black;
+}
+.form-text a {
+    text-decoration: none;
+    color: #007bff;
+}
+
+.position-relative {
+    position: relative;
+}
+
+.password-icon {
+    position: absolute; /* Position the icon absolutely */
+    right: 15px; /* Adjust to position it properly within the input */
+    top: 50%; /* Center it vertically */
+    transform: translateY(50%); /* Adjust for vertical centering */
+    cursor: pointer;
+
+
+}

@@ -1,0 +1,139 @@
+<?php
+
+namespace App\Controllers;
+
+use App\Controllers\BaseController;
+use App\Models\UsersModel;
+use App\Models\Student;
+use App\Validation\RegisterValidation;
+use Config\Services;
+
+class LoginController extends BaseController
+{
+    public function index()
+    {
+        // Check if the user is already logged in
+        if (session()->get('logged_in')) {
+            // Get the user role from the session
+            $role = session()->get('role_id');
+
+            // Redirect based on the user role
+            switch ($role) {
+                case 1:
+                    return redirect()->to('/coordinator');  // Redirect to coordinator's page
+                case 2:
+                    return redirect()->to('/student');  // Redirect to student's page
+                case 3:
+                    return redirect()->to('/supervisor');  // Redirect to supervisor's page
+                default:
+                    return redirect()->to('/login')->with('errors', 'Invalid role.');
+            }
+        }
+
+        // If not logged in, show the login page
+        return view('login/login');
+    }
+
+    public function registerForm()
+    {
+        return view('login/register');
+    }
+
+    public function login()
+    {
+        $userModel = new UsersModel();
+        $email = $this->request->getPost('email');
+        $password = $this->request->getPost('password');
+
+        $user = $userModel->findUser($email, $password);
+
+        if ($user) {
+
+            session()->set([
+                'user_id' => $user['user_id'],
+                'user_email' => $user['user_email'],
+                'role_id' => $user['role_id'],
+                'logged_in' => true,
+            ]);
+
+            // Redirect based on user role
+            switch ($user['role_id']) {
+                case 1:
+                    return redirect()->to('/coordinator');
+                case 2:
+                    return redirect()->to('/student');
+                case 3:
+                    return redirect()->to('/supervisor');
+                default:
+                    return redirect()->to('/login')->with('errors', 'Invalid role.');
+            }
+        } else {
+            // Failed login
+            return redirect()->back()->with('errors', 'Invalid email or password.')->withInput();
+        }
+    }
+
+    public function logout()
+    {
+        session()->destroy();  // Correct way to destroy the session
+        return redirect()->to('/login');  // Redirect to login page after logout
+    }
+
+    public function register()
+    {
+        $validation = \Config\Services::validation();
+        $request = new RegisterValidation();
+
+        // Initial full set of user data
+        $userData = [
+            'name' => $this->request->getPost('name'),
+            'matric_number' => $this->request->getPost('matric_number'),
+            'email' => $this->request->getPost('email'),
+            'course' => $this->request->getPost('course'),
+            'phone' => $this->request->getPost('phone'),
+            'password' => $this->request->getPost('password'),
+            'repassword' => $this->request->getPost('repassword'),
+        ];
+
+        // Set the validation rules and messages
+        Services::validation()->setRules($request->getRules(), $request->getMessages());
+
+        // Run the validation
+        if (!Services::validation()->run($userData)) {
+            // Return to the form with errors if validation fails
+            return redirect()->back()->with('errors', Services::validation()->getErrors())->withInput();
+        }
+
+        // User data for user registration (keeping the full $userData for later use)
+        $userRegData = [
+            'user_email' => $userData['email'],
+            'user_password' => password_hash($userData['password'], PASSWORD_DEFAULT),
+        ];
+
+        $user = new UsersModel();
+        $userId = $user->registerStudent($userRegData);
+
+        // Check registration status and proceed to register student details
+        if (is_numeric($userId)) {
+            $studentData = [
+                'user_id' => $userId,
+                'stu_name' => $userData['name'],
+                'stu_matric' => strtoupper($userData['matric_number']),
+                'stu_phone' => $userData['phone'],
+                'dep_id' => $userData['course'],
+            ];
+
+            // Register student-specific data
+            $student = new Student();
+            $result = $student->register($studentData);
+
+            if ($result === "Register Failure") {
+                return redirect()->back()->with('errors', $result)->withInput();
+            } else {
+                return redirect()->to(base_url('/'));
+            }
+        } else {
+            return redirect()->back()->with('errors', $userId)->withInput();
+        }
+    }
+}

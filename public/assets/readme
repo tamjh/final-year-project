@@ -1,0 +1,7 @@
+How to use:
+
+.js file should put in script
+.cs file should put in style
+
+in views using:
+<script src="<?= base_url('assets/script/test.js'); ?>"></script>
