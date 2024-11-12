@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use CodeIgniter\Model;
+use App\Models\UsersModel;
 
 class Student extends Model
 {
@@ -34,5 +35,11 @@ class Student extends Model
         }else{
             return "Register Failure";
         }
+    }
+
+    public function getUser($id){
+        $user = new UsersModel();
+        $student = $this->find($id);
+        return $user->find($student['user_id']);
     }
 }

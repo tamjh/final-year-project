@@ -1,0 +1,55 @@
+<?php
+
+namespace App\Models;
+
+use CodeIgniter\Model;
+use App\Models\Student;
+
+class Batch extends Model
+{
+    protected $table            = 'batch';
+    protected $primaryKey       = 'batch_id';
+    protected $useAutoIncrement = true;
+    protected $returnType       = 'array';
+    protected $useSoftDeletes   = false;
+    protected $protectFields    = true;
+    protected $allowedFields    = ['start_year', 'end_year'];
+
+    protected bool $allowEmptyInserts = false;
+    protected bool $updateOnlyChanged = true;
+
+    protected array $casts = [];
+    protected array $castHandlers = [];
+
+    // Dates
+    protected $useTimestamps = false;
+    protected $dateFormat    = 'datetime';
+    protected $createdField  = 'created_at';
+    protected $updatedField  = 'updated_at';
+    protected $deletedField  = 'deleted_at';
+
+    public function getStudent($id){
+        $student = new Student();
+        $students = $student->where('batch_id', $id)->findAll();
+        return $students;
+    }
+
+    public function createBatch(){
+        $last_year = $this->orderBy('batch_id','desc')->limit(1)->first();
+        $start_year = $last_year['start_year']++;
+        $end_year = $last_year['end_year']++;
+
+        $data = [
+            'start_year' => $start_year,
+            'end_year' => $end_year
+        ];
+
+        $res = $this->insert($data);
+        return $res ? $res : "Error occur";
+    }
+
+    public function getThisYear(){
+        $res = $this->orderBy('end_year', 'desc')->first();
+        return $res;
+    }
+}

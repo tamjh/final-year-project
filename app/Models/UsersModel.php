@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use CodeIgniter\Model;
+use App\Models\Student;
+use App\Models\Supervisor;
 
 class UsersModel extends Model
 {
@@ -32,5 +34,15 @@ class UsersModel extends Model
         }else{
             return "Register Failure";
         }
+    }
+
+    public function getStudent($id){
+        $student = new Student();
+        return $student->where('user_id', $id)->first();
+    }
+
+    public function getSupervisor($id){
+        $sv = new Supervisor();
+        return $sv->where('user_id', $id)->first();
     }
 }
