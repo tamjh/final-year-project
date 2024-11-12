@@ -1,7 +1,7 @@
 <?= $this->extend('layout/app') ?>
 
 <?= $this->section('stylePattern') ?>
-<link rel="stylesheet" href="<?= base_url('assets/style/nav.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/style/shared/nav.css') ?>">
 <?= $this->endSection() ?>
 
 
@@ -52,6 +52,6 @@
 
 
 <?= $this->section('scriptPattern') ?>
-<script src="<?= base_url('assets/script/nav.js'); ?>"></script>
+<script src="<?= base_url('assets/script/shared/nav.js'); ?>"></script>
 
 <?= $this->endSection() ?>

@@ -1,0 +1,24 @@
+.top {
+    width: 100%;
+    justify-content: center;  /* Horizontally centers the content */
+    align-items: center;      /* Vertically centers the content */
+    display: flex;
+    flex-direction: column;   /* Stacks the avatar and button vertically */
+}
+
+.avatar {
+    display: flex;
+    flex-direction: column;  /* Vertically stacks the image and button */
+    align-items: center;     /* Horizontally centers the image and button */
+}
+
+.avatar img {
+    border-radius: 50%;
+    width: 150px; 
+    height: 150px; 
+}
+
+.avatar button {
+    margin-top: 10px;
+    width: max-content;
+}

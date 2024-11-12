@@ -1,0 +1,19 @@
+.page-title h1{
+    font-family: "Itim", cursive;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 50px;
+}
+
+.page-title p{
+    font-family: "Itim", cursive;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 30px;
+}
+
+.page-title{
+    margin-top: 3vw;
+    margin-left: 3vw;
+    margin-bottom: 1vw;
+}
