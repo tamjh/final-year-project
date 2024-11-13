@@ -8,11 +8,15 @@
 <?= $this->section('main') ?>
 <?= view('shared/page_title', ['title' => 'Profile', 'role' => 'student']) ?>
 
+
 <div class="top container">
+    <form action="#" method="post">
     <div class="avatar col-12">
         <img src="<?= getAvatar(); ?>" alt="">
         <button class="btn btn-primary">Upload Avatar</button>
     </div>
+    </form>
+
 </div>
 
 <?= $this->endSection() ?>
