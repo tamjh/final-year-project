@@ -1,9 +1,9 @@
 <?php
 
 use App\Controllers\LoginController;
-use CodeIgniter\Router\RouteCollection;
-use App\Controllers\Testing;
 use App\Controllers\Pages;
+use App\Controllers\Testing;
+use CodeIgniter\Router\RouteCollection;
 
 /**
  * @var RouteCollection $routes
@@ -31,6 +31,9 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
     // Routes for Student
     $routes->group('student', function ($routes) {
         $routes->get('/', 'Home::student', ['as' => 'studentHome']);
+        $routes->get('profile', [\App\Controllers\StudentRouteController::class, 'profile'] ,['as' => 'studentProfile']);
+        $routes->post('update_avatar', [\App\Controllers\StudentController\ProfileController::class, 'updateAvatar'], ['as' => 'updateAvatar']);
+        $routes->post('update_profile', [\App\Controllers\StudentController\ProfileController::class, 'updateProfile'], ['as' => 'updateProfile']);
     });
 
     // Routes for Supervisor

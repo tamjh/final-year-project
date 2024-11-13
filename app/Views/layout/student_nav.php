@@ -37,7 +37,10 @@
 <!--sidebar start-->
 <div class="sidebar">
     <a href="#"><i class="fas fa-desktop"></i><span>Dashboard</span></a>
+    <a href="<?= route_to("") ?>"><i class="fas fa-desktop"></i><span>Profile</span></a>
     <a href="#"><i class="fas fa-desktop"></i><span>Proposal</span></a>
+    <a href="#"><i class="fas fa-desktop"></i><span>Supervisor</span></a>
+    <a href="#"><i class="fas fa-desktop"></i><span>Chat</span></a>
     <a href="<?= route_to('logout') ?>" class="logout_btn"><i class="fa fa-sign-out" aria-hidden="true"></i><span>Logout</span></a>
 </div>
 

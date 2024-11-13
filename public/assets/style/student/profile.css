@@ -1,24 +1,96 @@
 .top {
     width: 100%;
-    justify-content: center;  /* Horizontally centers the content */
-    align-items: center;      /* Vertically centers the content */
+    justify-content: flex-start; /* Aligns items at the top */
+    align-items: center; /* Horizontally centers the content */
     display: flex;
-    flex-direction: column;   /* Stacks the avatar and button vertically */
+    flex-direction: column; /* Stacks the avatar and button vertically */
+    gap: 200px; /* Adds space between avatar and form */
 }
+
 
 .avatar {
     display: flex;
-    flex-direction: column;  /* Vertically stacks the image and button */
-    align-items: center;     /* Horizontally centers the image and button */
+    flex-direction: column; /* Vertically stacks the image and button */
+    align-items: center; /* Horizontally centers the image and button */
 }
 
 .avatar img {
     border-radius: 50%;
-    width: 150px; 
-    height: 150px; 
+    width: 150px;
+    height: 150px;
 }
 
 .avatar button {
     margin-top: 10px;
     width: max-content;
+}
+
+.submit-container {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%; /* Ensures the submit button is aligned to the right edge */
+}
+
+
+.submit_btn {
+    align-self: flex-end;
+}
+
+.profile_form{
+    width: 80%;
+}
+
+/* Style for the form container */
+.input-container {
+    position: relative;
+    margin-bottom: 20px;  /* Space between input fields */
+}
+
+/* Style for the input field */
+.input-container input {
+    width: 100%;
+    padding: 10px 10px 10px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    background: transparent;
+    outline: none;
+}
+
+/* Style for the label */
+.input-container label {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    color: #aaa;
+    font-size: 1vw;
+    transition: all 0.2s ease-out;
+    pointer-events: none;
+    background: white;
+}
+
+/* When the input is focused, move the label to the top */
+.input-container input:focus + label,
+.input-container input:not(:placeholder-shown) + label {
+    top: -10px;
+    font-size: 14px;
+    color: #007bff; /* Change the color when focused */
+}
+
+/* Style for inputs with content */
+.input-container input:not(:focus):valid + label {
+    top: -10px;
+    font-size: 16px;
+    color: #007bff;
+}
+
+.profile_form input[type="submit"] {
+    float: right;
+    margin-top: 20px;  /* Add margin for spacing */
+}
+
+@media (max-width: 768px){
+    .input-container input:not(:focus):valid + label {
+        font-size: 15px;
+    }
 }
