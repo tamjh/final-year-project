@@ -45,6 +45,10 @@ header {
   flex-direction: column;
 }
 
+.sidebar.open {
+    transform: translateX(0); /* Sidebar visible */
+}
+
 .right_area{
   display: flex;
 }
