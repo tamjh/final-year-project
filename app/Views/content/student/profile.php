@@ -1,7 +1,7 @@
 <?= $this->extend('layout/student_nav') ?>
 
 <?= $this->section('stylePattern') ?>
-    <link rel="stylesheet" href="<?= base_url('assets/style/shared/pageTitle.css') ?>">
+
     <link rel="stylesheet" href="<?= base_url('assets/style/student/profile.css') ?>">
 <?= $this->endSection() ?>
 

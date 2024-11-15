@@ -1,0 +1,110 @@
+
+
+.top{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+}
+
+.post-btn{
+    width: 120px;
+    height: fit-content;
+    margin-block: auto;
+    border: none;
+    border-radius: 50px;
+    background: lightgrey;
+    padding: 10px;
+}
+
+.post-btn:hover{
+    background: darkgrey;
+}
+
+.db-row{
+    display: flex;
+    height: fit-content;
+    padding: .5vw 1vw;
+    border: 1px solid lightgrey;
+    margin-left: 3vw;
+    width: 95%;
+    margin-bottom: 1vw;
+}
+
+.db-row{
+    display: flex;
+    justify-content: space-between;
+}
+
+.db-left{
+    width: 50%;
+}
+
+.db-title{
+    font-weight: bold;
+    font-size: 32px;
+}
+
+.db-content{
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.db-right{
+    align-content: center;
+}
+
+
+
+@media (max-width: 321px){
+    .db-title{
+        font-size: 16px !important;
+    }
+
+    .db-content,
+    .db-date{
+        font-size: 16px !important;
+    }
+
+    .btn-danger{
+        margin-bottom: 10px;
+    }
+
+    .btn-control{
+        font-size: 12px !important;
+    }
+}
+
+@media (max-width: 426px){
+    .db-right{
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .db-left{
+        width: 70%;
+    }
+
+    .db-title{
+        font-size: 25px;
+    }
+    .btn-danger{
+        margin-bottom: 10px;
+    }
+
+}
+
+@media (max-width: 780px){
+    .top{
+        display: block;
+        margin-bottom: 3vw ;
+    }
+
+
+}
+
+@media (max-width: 870px){
+    .post-btn{
+        width: 80px;
+    }
+}

@@ -1,3 +1,13 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden; /* Prevent horizontal scrolling */
+    overflow-y: auto; /* Ensure only vertical scrolling */
+    height: 100%; /* Occupy full viewport */
+}
+
+
 body {
   margin: 0;
   padding: 0;
@@ -64,6 +74,21 @@ header {
   border-radius: 50%;
 }
 
+.sidebar {
+    z-index: 1;
+    top: 0;
+    background: #FFF8ED;
+    margin-top: 70px;
+    padding-top: 30px;
+    position: fixed;
+    left: 0;
+    width: 250px;
+    height: calc(100% - 70px); /* Full height minus the header */
+    transition: 0.5s;
+    overflow-y: auto; /* Allow vertical scrolling within sidebar */
+}
+
+
 .sidebar a {
   color: #000000;
   display: block;
@@ -115,15 +140,17 @@ label #sidebar_btn:hover {
 }
 
 .content {
-  width: (100% - 250px);
-  margin-top: 60px;
-  padding: 20px;
-  margin-left: 250px;
-  background-position: center;
-  background-size: cover;
-  height: 100vh;
-  transition: 0.5s;
+    margin-top: 60px;
+    padding: 20px;
+    margin-left: 250px;
+    background-position: center;
+    background-size: cover;
+    /* Remove height if unnecessary */
+    /* height: 100vh; */
+    transition: 0.5s;
+    overflow-y: auto; /* Enable scrolling on content if required */
 }
+
 
 #check:checked~.content {
   margin-left: 60px;
@@ -178,7 +205,7 @@ label #sidebar_btn:hover {
 
   .nav_bar {
       background: #FFF8ED;
-      width: (100% - 0px);
+      width: calc(100% - 0px);
       margin-top: 70px;
       display: flex;
       justify-content: space-between;

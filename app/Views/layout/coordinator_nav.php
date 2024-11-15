@@ -1,7 +1,7 @@
 <?= $this->extend('layout/app') ?>
 
 <?= $this->section('stylePattern') ?>
-<link rel="stylesheet" href="<?= base_url('assets/style/nav.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/style/shared/nav.css') ?>">
 <?= $this->endSection() ?>
 
 
@@ -29,15 +29,20 @@
         <i class="fa fa-bars nav_btn"></i>
     </div>
     <div class="mobile_nav_items">
-        <a href="#"><i class="fas fa-desktop"></i><span>Dashboard</span></a>
+        <a href="<?= route_to('coordinatorDashboard') ?>"><i class="fas fa-desktop"></i><span>Dashboard</span></a>
+        <a href="#"><i class="fas fa-desktop"></i><span>Student</span></a>
+        <a href="#"><i class="fas fa-desktop"></i><span>Supervisor</span></a>
+        <a href="#"><i class="fas fa-desktop"></i><span>System</span></a>
         <a href="<?= route_to('logout') ?>" class="logout_btn"><i class="fa fa-sign-out" aria-hidden="true"></i><span>Logout</span></a>
     </div>
 </div>
 <!--mobile navigation bar end-->
 <!--sidebar start-->
 <div class="sidebar">
-    <a href="#"><i class="fas fa-desktop"></i><span>Dashboard</span></a>
-    <a href="#"><i class="fas fa-desktop"></i><span>Application</span></a>
+    <a href="<?= route_to('coordinatorDashboard') ?>"><i class="fas fa-desktop"></i><span>Dashboard</span></a>
+    <a href="#"><i class="fas fa-desktop"></i><span>Student</span></a>
+    <a href="#"><i class="fas fa-desktop"></i><span>Supervisor</span></a>
+    <a href="#"><i class="fas fa-desktop"></i><span>System</span></a>
     <a href="<?= route_to('logout') ?>" class="logout_btn"><i class="fa fa-sign-out" aria-hidden="true"></i><span>Logout</span></a>
 </div>
 
@@ -52,6 +57,6 @@
 
 
 <?= $this->section('scriptPattern') ?>
-<script src="<?= base_url('assets/script/nav.js'); ?>"></script>
+<script src="<?= base_url('assets/script/shared/nav.js'); ?>"></script>
 
 <?= $this->endSection() ?>

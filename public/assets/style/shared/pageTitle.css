@@ -17,3 +17,15 @@
     margin-left: 3vw;
     margin-bottom: 1vw;
 }
+
+
+
+@media (max-width: 376px){
+    .page-title h1{
+        font-size:30px !important;
+    }
+
+    .page-title p{
+        font-size:20px !important;
+    }
+}

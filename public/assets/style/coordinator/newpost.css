@@ -1,0 +1,14 @@
+.post-content {
+    margin-inline:3vw;
+}
+
+.submit-btn{
+    float: right;
+}
+
+.resizable-content {
+    min-height: 30px;
+    resize: both;
+    overflow: auto;
+    max-height: fit-content;
+}
