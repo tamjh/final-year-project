@@ -1,8 +1,6 @@
 <?php
 
 use App\Controllers\LoginController;
-use App\Controllers\Pages;
-use App\Controllers\Testing;
 use CodeIgniter\Router\RouteCollection;
 
 /**
@@ -26,9 +24,16 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
     // Routes for coordinator
     $routes->group('coordinator', function ($routes) {
         $routes->get('/', 'Home::coordinator', ['as' => 'coordinatorHome']);
+//        dashboard module
         $routes->get('dashboard', [\App\Controllers\CoordinatorController\DashboardController::class, 'dashboard'], ['as' => 'coordinatorDashboard']);
         $routes->get('posting', [\App\Controllers\CoordinatorController\DashboardController::class, 'newPost'], ['as' => 'posting']);
         $routes->post('posting', [\App\Controllers\CoordinatorController\DashboardController::class, 'submitPost'], ['as' => 'submitPosting']);
+
+//        student list module
+        $routes->get('undergraduatelist', [\App\Controllers\CoordinatorController\undergraduateController::class, 'index'], ['as' => 'undergraduatelist']);
+
+//        supervisor list module
+        $routes->get('lecturerlist', [\App\Controllers\CoordinatorController\LecturerController::class, 'index'], ['as' => 'lecturerlist']);
     });
 
     // Routes for Student

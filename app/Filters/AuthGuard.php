@@ -10,6 +10,21 @@ class AuthGuard implements FilterInterface
 {
     public function before(RequestInterface $request, $arguments = null)
     {
+        /*
+         * naming url or view file rule:
+         * in coordinator folder ：
+         * cannot consists word student => undergraduate
+         * cannot consists word supervisor => lecturer
+         *
+         * in student folder ：
+         * cannot consists word coordinator => staff
+         * cannot consists word supervisor => lecturer
+         *
+         * in supervisor folder ：
+         * cannot consists word coordinator => staff
+         * cannot consists word student => undergraduate
+         *
+         * */
         if (!session()->get('logged_in')) {
             return redirect()->to('/login');
         }
@@ -25,6 +40,8 @@ class AuthGuard implements FilterInterface
         } elseif (strpos($uri, 'coordinator') !== false && $roleId != 1) {
             return redirect()->to('/coordinator');
         }
+
+
     }
 
     public function after(RequestInterface $request, ResponseInterface $response, $arguments = null)

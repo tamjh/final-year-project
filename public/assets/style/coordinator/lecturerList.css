@@ -1,0 +1,20 @@
+.supervisorList{
+    margin-left: 3vw;
+}
+
+label{
+    margin-left: 10px;
+}
+
+div.dt-container .dt-paging .dt-paging-button {
+    padding: 5px !important;
+}
+
+/* Add a border around each supervisor group */
+.supervisor-group td {
+    border: 2px solid #000; /* Add a solid black border */
+}
+
+.supervisor-group td[rowspan] {
+    border-right: 2px solid #000; /* Add a right border to merged cells */
+}

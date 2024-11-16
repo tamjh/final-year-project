@@ -1,0 +1,28 @@
+.studentList{
+    margin-left: 3vw;
+}
+
+.title-batch{
+    font-family: "Itim", cursive;
+    font-size: 2vw;
+}
+
+label{
+    margin-left: 10px;
+}
+
+div.dt-container .dt-paging .dt-paging-button {
+    padding: 5px !important;
+}
+
+@media (max-width: 1025px){
+    .title-batch{
+        font-size: 30px !important;
+    }
+}
+
+@media (max-width: 376px){
+    .title-batch{
+        font-size: 20px !important;
+    }
+}
