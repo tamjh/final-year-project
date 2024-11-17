@@ -28,13 +28,13 @@ class ProfileController extends BaseController
         return view('content/student/profile', ['student' => $data]);
     }
 
-    public function updateAvatar()
+    public function updateStudentAvatar()
     {
         //
-        print_r("Upload avatar Testing");
+        print_r("Upload student avatar Testing");
     }
 
-    public function updateProfile(){
+    public function updateStudentProfile(){
         print_r("Upload profile Testing");
     }
 }
