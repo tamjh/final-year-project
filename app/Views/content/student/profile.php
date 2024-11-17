@@ -22,7 +22,7 @@
             </button>
         </div>
 
-        <form action="<?= route_to('updateProfile') ?>" method="post" class="profile_form">
+        <form action="<?= route_to('updateStudentProfile') ?>" method="post" class="profile_form">
             <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>">
 
             <div class="row">
@@ -96,7 +96,7 @@
                 <div class="modal-header">
                     <h4 class="modal-title">Uploading New Avatar</h4>
                 </div>
-                <form action="<?= route_to('updateAvatar') ?>" method="post" enctype="multipart/form-data">
+                <form action="<?= route_to('updateStudentAvatar') ?>" method="post" enctype="multipart/form-data">
                     <!--enable csrf-->
                     <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>">
                     <div class="modal-body">

@@ -36,6 +36,11 @@ class UsersModel extends Model
         }
     }
 
+    public function getUser($id){
+        $user = $this->where('user_id', $id)->first();
+        return $user;
+    }
+
     public function getStudent($id){
         $student = new Student();
         return $student->where('user_id', $id)->first();

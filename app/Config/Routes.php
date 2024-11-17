@@ -30,22 +30,29 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
         $routes->post('posting', [\App\Controllers\CoordinatorController\DashboardController::class, 'submitPost'], ['as' => 'submitPosting']);
 
 //        student list module
-        $routes->get('undergraduatelist', [\App\Controllers\CoordinatorController\undergraduateController::class, 'index'], ['as' => 'undergraduatelist']);
+        $routes->get('undergraduate_list', [\App\Controllers\CoordinatorController\undergraduateController::class, 'index'], ['as' => 'undergraduateList']);
 
 //        supervisor list module
-        $routes->get('lecturerlist', [\App\Controllers\CoordinatorController\LecturerController::class, 'index'], ['as' => 'lecturerlist']);
+        $routes->get('lecturer_list', [\App\Controllers\CoordinatorController\LecturerController::class, 'index'], ['as' => 'lecturerList']);
     });
 
     // Routes for Student
     $routes->group('student', function ($routes) {
         $routes->get('/', 'Home::student', ['as' => 'studentHome']);
-        $routes->get('profile', [\App\Controllers\StudentController\ProfileController::class, 'profile'] ,['as' => 'studentProfile']);
-        $routes->post('update_avatar', [\App\Controllers\StudentController\ProfileController::class, 'updateAvatar'], ['as' => 'updateAvatar']);
-        $routes->post('update_profile', [\App\Controllers\StudentController\ProfileController::class, 'updateProfile'], ['as' => 'updateProfile']);
+
+//        profile module
+        $routes->get('profile', [\App\Controllers\StudentController\StudentProfileController::class, 'studentProfile'] ,['as' => 'studentProfile']);
+        $routes->post('update_student_avatar', [\App\Controllers\StudentController\StudentProfileController::class, 'updateStudentAvatar'], ['as' => 'updateStudentAvatar']);
+        $routes->post('update_student_profile', [\App\Controllers\StudentController\StudentProfileController::class, 'updateStudentProfile'], ['as' => 'updateStudentProfile']);
     });
 
     // Routes for Supervisor
     $routes->group('supervisor', function ($routes) {
         $routes->get('/', 'Home::supervisor', ['as' => 'supervisorHome']);
+
+        // profile module
+        $routes->get('profile', [\App\Controllers\SupervisorController\SVProfileController::class, "svProfile"], ['as' => 'supervisorProfile']);
+        $routes->post('update_sv_avatar', [\App\Controllers\SupervisorController\SVProfileController::class, "updateSVAvatar"], ['as' => 'updateSVAvatar']);
+        $routes->post('update_sv_profile', [\App\Controllers\SupervisorController\SVProfileController::class, "updateSVProfile"], ['as' => 'updateSVProfile']);
     });
 });

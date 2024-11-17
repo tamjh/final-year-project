@@ -37,9 +37,22 @@ class Student extends Model
         }
     }
 
-    public function getUser($id){
-        $user = new UsersModel();
-        $student = $this->find($id);
-        return $user->find($student['user_id']);
+    public function studentProfile($id){
+        $student = new UsersModel();
+        $studentData = $student->getStudent(user_id());
+        $userData = $student->getUser(user_id());
+
+        $data = [
+            'email' => $userData['user_email'],
+            'role' => $userData['role_id'],
+            'name' => $studentData['stu_name'],
+            'matric' => $studentData['stu_matric'],
+            'phone' => $studentData['stu_phone'],
+            'cgpa' => $studentData['stu_cgpa'],
+            'department' => $studentData['dep_id'],
+        ];
+
+        return $data;
     }
+
 }

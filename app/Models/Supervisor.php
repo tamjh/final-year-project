@@ -28,10 +28,20 @@ class Supervisor extends Model
     protected $updatedField  = 'updated_at';
     protected $deletedField  = 'deleted_at';
 
-    public function getUser($id){
-        $user = new UsersModel();
-        $student = $this->find($id);
-        return $user->find($student['user_id']);
+    public function SVProfile($id){
+        $sv = new UsersModel();
+        $svData = $sv->getSupervisor($id);
+        $userData = $sv->getUser($id);
+
+        $data = [
+            'name' => $svData['sv_name'],
+            'office' => $svData['sv_office'],
+            'email' => $userData['user_email'],
+            'phone' => $svData['sv_phone'],
+            'dep' => $svData['department_id']
+        ];
+
+        return $data;
     }
 
 }
