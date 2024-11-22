@@ -31,7 +31,7 @@
     <div class="mobile_nav_items">
         <a href="<?= route_to('coordinatorDashboard') ?>"><i class="fas fa-desktop"></i><span>Dashboard</span></a>
         <a href="<?= route_to('undergraduateList') ?>"><i class="fas fa-desktop"></i><span>Student</span></a>
-        <a href="<?= route_to("lecturerList") ?>"><i class="fas fa-desktop"></i><span>Supervisor</span></a>
+        <a href="<?= route_to("coor_lecturerList") ?>"><i class="fas fa-desktop"></i><span>Supervisor</span></a>
         <a href="#"><i class="fas fa-desktop"></i><span>System</span></a>
         <a href="<?= route_to('logout') ?>" class="logout_btn"><i class="fa fa-sign-out" aria-hidden="true"></i><span>Logout</span></a>
     </div>
@@ -41,7 +41,7 @@
 <div class="sidebar">
     <a href="<?= route_to('coordinatorDashboard') ?>"><i class="fas fa-desktop"></i><span>Dashboard</span></a>
     <a href="<?= route_to('undergraduateList') ?>"><i class="fas fa-desktop"></i><span>Student</span></a>
-    <a href="<?= route_to("lecturerList") ?>"><i class="fas fa-desktop"></i><span>Supervisor</span></a>
+    <a href="<?= route_to("coor_lecturerList") ?>"><i class="fas fa-desktop"></i><span>Supervisor</span></a>
     <a href="#"><i class="fas fa-desktop"></i><span>System</span></a>
     <a href="<?= route_to('logout') ?>" class="logout_btn"><i class="fa fa-sign-out" aria-hidden="true"></i><span>Logout</span></a>
 </div>

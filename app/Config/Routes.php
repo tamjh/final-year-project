@@ -33,7 +33,7 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
         $routes->get('undergraduate_list', [\App\Controllers\CoordinatorController\undergraduateController::class, 'index'], ['as' => 'undergraduateList']);
 
 //        supervisor list module
-        $routes->get('lecturer_list', [\App\Controllers\CoordinatorController\LecturerController::class, 'index'], ['as' => 'lecturerList']);
+        $routes->get('lecturer_list', [\App\Controllers\CoordinatorController\LecturerController::class, 'index'], ['as' => 'coor_lecturerList']);
     });
 
     // Routes for Student
@@ -48,6 +48,9 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
 
 //        proposal module
         $routes->get('proposal', [\App\Controllers\StudentController\ProposalController::class, 'index'], ['as' => 'proposal']);
+
+//        supervisor module
+        $routes->get('lecturer_list', [\App\Controllers\StudentController\LecturerController::class, 'index'], ['as' => 'stu_lecturerList']);
     });
 
     // Routes for Supervisor
