@@ -1,0 +1,25 @@
+.top{
+    width: 80%;
+    margin-left: auto;
+}
+
+.ptitle{
+    width: fit-content;
+}
+
+.custom-file-upload {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.custom-file-upload input[type="file"] {
+    display: none; /* Hides the default file input */
+}
+.custom-file-upload button {
+    cursor: pointer;
+}
+
+
+.submit-btn{
+    float: right;
+}

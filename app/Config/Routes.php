@@ -38,12 +38,16 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
 
     // Routes for Student
     $routes->group('student', function ($routes) {
+//        dashboard module
         $routes->get('/', 'Home::student', ['as' => 'studentHome']);
 
 //        profile module
         $routes->get('profile', [\App\Controllers\StudentController\StudentProfileController::class, 'studentProfile'] ,['as' => 'studentProfile']);
         $routes->post('update_student_avatar', [\App\Controllers\StudentController\StudentProfileController::class, 'updateStudentAvatar'], ['as' => 'updateStudentAvatar']);
         $routes->post('update_student_profile', [\App\Controllers\StudentController\StudentProfileController::class, 'updateStudentProfile'], ['as' => 'updateStudentProfile']);
+
+//        proposal module
+        $routes->get('proposal', [\App\Controllers\StudentController\ProposalController::class, 'index'], ['as' => 'proposal']);
     });
 
     // Routes for Supervisor
