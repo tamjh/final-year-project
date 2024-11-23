@@ -53,6 +53,11 @@
     margin-top: 5px;
 }
 
+a{
+    text-decoration: none;
+    color: inherit;
+}
+
 /* Apply Button Styling */
 button.btn {
     height: 40px;

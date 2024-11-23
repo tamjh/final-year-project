@@ -67,7 +67,7 @@ header {
   margin-left: 1vw;
 }
 
-.avatar{
+.nav-avatar{
   height: 3vw;
   width: 3vw;
   margin-top: -.5rem;
@@ -260,7 +260,7 @@ label #sidebar_btn:hover {
       display: block;
   }
 
-  .avatar{
+  .nav-avatar{
     margin-top: 0;
   }
 }

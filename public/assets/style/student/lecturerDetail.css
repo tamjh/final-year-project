@@ -1,0 +1,48 @@
+.top {
+    width: 100%;
+    display: flex;
+    flex-direction: column; /* Stacks children vertically */
+    align-items: flex-start; /* Aligns children to the left */
+    gap: 10px; /* Adds spacing between children */
+}
+.avatar {
+    display: flex;
+    flex-direction: column; /* Vertically stacks the image and button */
+    align-items: center; /* Horizontally centers the image and button */
+}
+
+.avatar img {
+    border-radius: 50%;
+    width: 150px;
+    height: 150px;
+}
+
+.lect-name{
+    margin-top: 1vw;
+    font-weight: bold;
+    font-size: 2vw;
+}
+
+.information{
+    margin-left: 3vw;
+    width: 90%;
+}
+
+.lect-info {
+    align-self: flex-start; /* Ensures the table stays aligned to the left */
+
+    margin-top: 20px;
+    font-size:1.5vw;
+    font-weight: bold;
+}
+
+.lect-req{
+    font-size:1.5vw;
+    font-weight: bold;
+}
+
+.alert {
+    width: 100%; /* Makes the alert span the full width */
+    box-sizing: border-box; /* Ensures padding doesn't increase total width */
+    margin-top: 10px; /* Optional: Adds spacing above the alert */
+}

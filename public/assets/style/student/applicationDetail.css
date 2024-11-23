@@ -1,0 +1,23 @@
+.top {
+    width: 90%;
+    margin-left: 3vw;
+}
+
+.lect-name {
+    font-size: 24px; /* Increase lecturer name font size */
+}
+
+p {
+    font-size: 18px; /* General font size for all <p> tags */
+}
+
+.alert {
+    font-size: 16px; /* Adjust message font size in the alert box */
+}
+
+.custom-badge {
+    margin-left: 10px;
+    font-size: 18px; /* Increase the font size */
+    padding: 10px 15px; /* Adjust the padding */
+    border-radius: 10px; /* Optional: adjust the border radius for a smoother look */
+}

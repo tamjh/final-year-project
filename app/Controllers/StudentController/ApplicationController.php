@@ -4,7 +4,7 @@ namespace App\Controllers\StudentController;
 
 use App\Controllers\BaseController;
 
-class LecturerController extends BaseController
+class ApplicationController extends BaseController
 {
     public function index()
     {
@@ -17,5 +17,10 @@ class LecturerController extends BaseController
 
     public function applicationDetail(){
         return view('content/student/applicationDetail');
+    }
+
+    public function lecturerDetail($id){
+//        print_r($id);
+        return view('content/student/lecturerDetail');
     }
 }

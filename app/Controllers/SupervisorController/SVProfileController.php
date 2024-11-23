@@ -20,6 +20,6 @@ class SVProfileController extends BaseController
     }
 
     public function updateSVProfile(){
-        print_r("Update SV Profile testing");
+        return api_response(200, 'success', ['data'=>'Update SV profile testing']);
     }
 }

@@ -1,0 +1,112 @@
+.top a{
+    text-decoration: none;
+}
+
+/* Navigation Selection Styling */
+.selection-list {
+    margin-left: 3vw;
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.selection-list a {
+    text-decoration: none;
+    color: black;
+}
+
+.selection-list a:hover {
+    color: #fd9c00;
+}
+
+.selected {
+    color: #fd9c00;
+}
+
+/* Lecturer List Container */
+.lec-cont {
+    width: 90%;
+    margin-inline: auto;
+    min-height: 100px; /* Adjust for responsiveness */
+    border: 1px solid grey;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1vw;
+    padding: 10px;
+    overflow: hidden; /* Prevent overflow */
+}
+
+/* Lecturer Name with Ellipsis */
+.lect-name {
+    font-size: 16px;
+    font-weight: bold;
+    white-space: nowrap;
+    color: black;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 60%; /* Prevent expansion */
+    flex: 1; /* Adjust width dynamically */
+    display: block; /* Required for ellipsis */
+
+}
+
+/* Quota Display */
+.lect_quota {
+    font-size: 14px;
+    color: grey;
+    margin-top: 5px;
+}
+
+/* Apply Button Styling */
+button.btn {
+    height: 40px;
+    width: auto; /* Adapt width to content */
+    padding: 0 20px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Media Queries */
+
+@media (max-width: 940px) {
+    .lect-name {
+        max-width: 60%;
+    }
+}
+
+@media (max-width: 900px) {
+    .lect-name {
+        max-width: 50%;
+    }
+}
+
+@media (max-width: 800px) {
+    .lect-name {
+        max-width: 40%;
+    }
+}
+
+@media (max-width: 782px) {
+    .lect-name {
+        max-width: 50%;
+    }
+}
+
+
+@media (max-width: 440px) {
+    .lect-name {
+        max-width: 30%;
+    }
+    .lec-cont {
+        padding: 5px;
+        min-height: auto;
+    }
+}
+
+@media (max-width: 321px) {
+    .lect-name {
+        max-width: 20%;
+    }
+}

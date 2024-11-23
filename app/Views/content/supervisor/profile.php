@@ -2,9 +2,13 @@
 
 <?= $this->section('stylePattern')?>
 <link rel="stylesheet" href="<?= base_url('assets/style/supervisor/profile.css') ?>">
+<link href="
+https://cdn.jsdelivr.net/npm/@toast-ui/editor@3.2.2/dist/toastui-editor.min.css
+" rel="stylesheet">
 <?= $this->endSection() ?>
 
 <?= $this->section('scriptPattern') ?>
+<script src="https://uicdn.toast.com/editor/latest/toastui-editor-all.min.js"></script>
 <script src="<?= base_url('assets/script/supervisor/profile.js'); ?>"></script>
 <?= $this->endSection() ?>
 
@@ -18,7 +22,8 @@
             Update Avatar
         </button>
     </div>
-    <form action="<?= route_to("updateSVProfile") ?>" method="post" class="profile_form">
+        <form id="profileForm" action="<?= route_to("updateSVProfile") ?>" method="post">
+
         <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>">
 
         <div class="row">
@@ -58,10 +63,11 @@
         </div>
 
         <div class="row">
-            <div class="col-12">
-                <label for="user_requirement" class="requirement-label">Student Requirement: </label>
-                <textarea name="user_requirement" class="form-control" id="user_requirement" rows="5" placeholder="Student requirement ..."></textarea>
-            </div>
+<!--            <div class="col-12">-->
+<!--                <label for="user_requirement" class="requirement-label">Student Requirement: </label>-->
+<!--                <textarea name="user_requirement" class="form-control" id="user_requirement" rows="5" placeholder="Student requirement ..."></textarea>-->
+<!--            </div>-->
+            <div id="editor" class="resizable-content"></div>
         </div>
 
         <input type="submit" class="btn btn-primary btn-lg mr-auto" value="Submit">
