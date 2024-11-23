@@ -10,4 +10,12 @@ class LecturerController extends BaseController
     {
         return view('content/student/lecturerList');
     }
+
+    public function undergraduateApplication(){
+        return view('content/student/stuApplication');
+    }
+
+    public function applicationDetail(){
+        return view('content/student/applicationDetail');
+    }
 }
