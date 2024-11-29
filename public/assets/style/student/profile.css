@@ -4,7 +4,7 @@
     align-items: center; /* Horizontally centers the content */
     display: flex;
     flex-direction: column; /* Stacks the avatar and button vertically */
-    gap: 200px; /* Adds space between avatar and form */
+    gap: 40px; /* Adds space between avatar and form */
 }
 
 

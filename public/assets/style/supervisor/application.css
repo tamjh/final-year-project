@@ -1,0 +1,189 @@
+/* General styling for the application container */
+.stu-application {
+    display: flex;
+    align-items: center;
+
+    margin-bottom: 15px;
+    background-color: #f28c82; /* Light coral color for the card */
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* Left section for the checkbox */
+.stu-application .left {
+    margin-right: 15px;
+}
+
+/* Right section for the main content */
+/* Ensure the .right container uses its full width */
+.stu-application .right {
+    width: 100%; /* Ensures the container spans full width */
+    padding: 0; /* Removes any padding */
+    margin: 0; /* Removes any margin */
+}
+
+label {
+    width: 100%;
+}
+
+/* Ensure .stu-inform spans full width of .right */
+.stu-application .stu-inform {
+    width: 100%; /* Ensures the child takes up full width */
+    box-sizing: border-box; /* Ensures padding doesn't affect width */
+}
+
+
+.stu-name {
+    font-weight: bold;
+    font-size: 2vw;
+}
+
+/* Styling for rows */
+.stu-application .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+/* Column styling for responsive behavior */
+.stu-application .col-md-8 {
+    flex: 0 0 65%;
+}
+
+.stu-application .col-md-4 {
+    flex: 0 0 35%;
+    text-align: right;
+}
+
+/* Styling for paragraph inside the card */
+.stu-application p {
+    margin: 0;
+    font-size: 14px;
+    color: #333;
+}
+
+.stu-title p {
+    font-size: 1.5vw;
+}
+
+/* Styling for button */
+.stu-application .btn-primary {
+    background-color: #4da6ff;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    font-size: 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+.stu-application .btn-primary:hover {
+    background-color: #007bff;
+}
+
+/* Styling for "Leave 15 hours" text */
+.stu-application .col-md-4:last-child {
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+}
+
+.stu-application {
+    position: relative; /* Necessary for positioning the ::after pseudo-element */
+    padding-bottom: 15px; /* Creates space for the timeline at the bottom */
+}
+
+/* Adding the timeline using the ::after pseudo-element */
+.stu-application:after {
+    content: "";
+    position: absolute;
+    bottom: 0; /* Position it at the bottom of the .stu-application container */
+    left: 0;
+    height: 10px; /* Sleek height */
+    width: 100%; /* Span the full width */
+    background: linear-gradient(90deg, #ff0505, #28a745); /* Left red (#ff0000), right green (#28a745) */
+    border-radius: 15px; /* Rounded ends */
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1); /* Adds depth */
+    z-index: 1; /* Ensures it appears below content */
+}
+
+
+
+@media (max-width: 769px) {
+
+    .stu-name {
+        font-weight: bold;
+        font-size: 4vw;
+    }
+
+    .stu-title p {
+        font-size: 3vw;
+    }
+}
+
+/* Adjustments for smaller screen size (max-width: 425px) */
+@media (max-width: 426px) {
+    /* Application container should have more compact padding */
+    .stu-application {
+        flex-direction: column; /* Stack content vertically */
+        align-items: flex-start;
+        padding: 15px;
+    }
+
+    /* Left section: Move checkbox to top */
+    .stu-application .left {
+        margin-right: 0;
+        margin-bottom: 10px; /* Add space below checkbox */
+    }
+
+    /* Right section: Adjust width */
+    .stu-application .right {
+        width: 100%;
+    }
+
+    /* Adjust student name font size */
+    .stu-name {
+        font-size: 4vw; /* Smaller font for narrower screens */
+    }
+
+    /* Adjust proposed title font size */
+    .stu-title p {
+        font-size: 3.5vw;
+    }
+
+    /* Adjust button size and alignment */
+    .stu-application .btn-primary {
+        font-size: 12px; /* Smaller font */
+        padding: 8px 16px; /* Compact padding */
+        width: 100%; /* Make button span full width */
+        text-align: center; /* Center-align text */
+    }
+
+    /* Ensure text inside the card doesn't overflow */
+    .stu-application p {
+        font-size: 3.5vw;
+    }
+
+    /* Stack rows vertically */
+    .stu-application .row {
+        flex-direction: column;
+        align-items: flex-start; /* Align items to the left */
+        margin-bottom: 10px; /* Add space between rows */
+    }
+
+    /* Ensure columns stack vertically */
+    .stu-application .col-md-8,
+    .stu-application .col-md-4 {
+        flex: 0 0 100%;
+        text-align: left; /* Align text to the left */
+        margin-bottom: 10px; /* Add space below each column */
+    }
+
+    /* Ensure "Leave 15 hours" text aligns correctly */
+    .stu-application .col-md-4:last-child {
+        text-align: left;
+        font-size: 3.5vw;
+    }
+}

@@ -64,7 +64,7 @@ https://cdn.jsdelivr.net/npm/@toast-ui/editor@3.2.2/dist/toastui-editor.min.css
 
         <div class="row">
 <!--            <div class="col-12">-->
-<!--                <label for="user_requirement" class="requirement-label">Student Requirement: </label>-->
+                <label for="user_requirement" class="requirement-label">Student Requirement: </label>
 <!--                <textarea name="user_requirement" class="form-control" id="user_requirement" rows="5" placeholder="Student requirement ..."></textarea>-->
 <!--            </div>-->
             <div id="editor" class="resizable-content"></div>

@@ -27,7 +27,7 @@ Login
             <div class="mb-3 position-relative">
                 <label for="password" class="form-label">Password</label>
                 <input type="password" id="password" name="password" class="form-control" required>
-                <i class="fa-solid fa-eye-slash password-icon"></i>
+                <i id="toggle-password" class="fa-solid fa-eye-slash password-icon"></i>
             </div>
 
             <!-- Submit Button -->

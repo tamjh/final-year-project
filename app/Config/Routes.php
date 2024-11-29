@@ -58,11 +58,15 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
 
     // Routes for Supervisor
     $routes->group('supervisor', function ($routes) {
+        //dashboard module
         $routes->get('/', 'Home::supervisor', ['as' => 'supervisorHome']);
 
         // profile module
         $routes->get('profile', [\App\Controllers\SupervisorController\SVProfileController::class, "svProfile"], ['as' => 'supervisorProfile']);
         $routes->post('update_sv_avatar', [\App\Controllers\SupervisorController\SVProfileController::class, "updateSVAvatar"], ['as' => 'updateSVAvatar']);
         $routes->post('update_sv_profile', [\App\Controllers\SupervisorController\SVProfileController::class, "updateSVProfile"], ['as' => 'updateSVProfile']);
+
+        //application module
+        $routes->get('application', [\App\Controllers\SupervisorController\SVApplicationController::class, 'index'], ['as' => 'applicationList']);
     });
 });
