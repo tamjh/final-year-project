@@ -40,7 +40,7 @@
                                         <p>Proposed Title: Development of Multi-Authentication on E-commerce System</p>
                                     </div>
                                     <div class="col-md-4 col-sm-12">
-                                        <button type="button" class="btn btn-primary">View Details</button>
+                                        <a href="<?= route_to("studentDetail", 9) ?>" class="btn btn-primary">View Details</a>
                                     </div>
                                 </div>
                             </div>

@@ -6,7 +6,6 @@
 <?= $this->endSection() ?>
 
 <?= $this->section('scriptPattern') ?>
-    <script src="<?= base_url('assets/script/coordinator/profile.js'); ?>"></script>
 <?= $this->endSection() ?>
 
 <?= $this->section('main') ?>
@@ -15,7 +14,7 @@
 
     <div class="container">
         <?php for ($i = 0; $i < 5; $i++): ?>
-            <a href="#">
+            <a href="<?= route_to("supervisorAnnouncement", $i) ?>">
                 <div class="announcement">
                     <div class="announ-title"><h1>Schedule for submit Form A</h1></div>
                     <div class="announ-time"><i>From FSKTM: 2024-03-01 02:30:12PM</i></div>

@@ -8,6 +8,9 @@
 <?= $this->endSection() ?>
 
 <?= $this->section('main') ?>
+
+<?= view("shared/backbtn"); ?>
+
 <?= view('shared/page_title', ['title' => 'Supervisor Detail']) ?>
 
 <div class="top container">

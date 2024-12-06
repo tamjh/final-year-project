@@ -9,6 +9,9 @@
 <?= $this->endSection() ?>
 
 <?= $this->section('main') ?>
+
+<?= view("shared/backbtn"); ?>
+
 <?= view('shared/page_title', ['title' => 'Application Result']) ?>
 
 <div class="top container my-4 p-3 border rounded">

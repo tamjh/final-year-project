@@ -1,0 +1,47 @@
+.top {
+    width: 90%;
+    margin-top: 2vw;
+    margin-left: 3vw;
+}
+
+.stu-top{
+    display: flex;
+    justify-content: space-between;
+}
+
+.stu-top p{
+    font-weight: bold;
+    font-size: 2rem;
+}
+
+.option-btn:last-child {
+    margin-left: 1rem;
+}
+
+.stu-info{
+    margin-top: 3vw;
+    font-size: 1.5vw;
+}
+
+.info-top{
+    display: flex;
+    justify-content: space-between;
+}
+
+.info-bottom p{
+    margin-bottom: 1rem;
+}
+
+.capsule{
+    background: grey;
+    color: white;
+    padding: 10px;
+    border-radius: 50px;
+}
+
+.des-content{
+    border: 1px solid black;
+    padding: 10px;
+    border-radius: 1rem;
+    text-align: justify;
+}

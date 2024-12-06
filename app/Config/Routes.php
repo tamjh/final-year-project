@@ -40,6 +40,8 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
     $routes->group('student', function ($routes) {
 //        dashboard module
         $routes->get('/', 'Home::student', ['as' => 'studentHome']);
+        //Display announcement
+        $routes->get('announcement/(:num)', [\App\Controllers\StudentController\StudentAnnouncmentController::class, 'index'], ['as' => 'studentAnnouncement']);
 
 //        profile module
         $routes->get('profile', [\App\Controllers\StudentController\StudentProfileController::class, 'studentProfile'] ,['as' => 'studentProfile']);
@@ -60,6 +62,7 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
     $routes->group('supervisor', function ($routes) {
         //dashboard module
         $routes->get('/', 'Home::supervisor', ['as' => 'supervisorHome']);
+        $routes->get('announcement/(:num)', [\App\Controllers\SupervisorController\SupervisorAnnouncementController::class, 'index'], ['as' => 'supervisorAnnouncement']);
 
         // profile module
         $routes->get('profile', [\App\Controllers\SupervisorController\SVProfileController::class, "svProfile"], ['as' => 'supervisorProfile']);
@@ -68,5 +71,9 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
 
         //application module
         $routes->get('application', [\App\Controllers\SupervisorController\SVApplicationController::class, 'index'], ['as' => 'applicationList']);
+        $routes->get('stu/(:num)', [\App\Controllers\SupervisorController\SVApplicationController::class, 'studentDetail'], ['as' => 'studentDetail']);
+
+        //accepted student
+        $routes->get('accepted', [\App\Controllers\SupervisorController\AcceptedStudentController::class, 'index'], ['as' => 'acceptedStudentList']);
     });
 });

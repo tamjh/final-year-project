@@ -4,9 +4,7 @@
     align-items: center;
 
     margin-bottom: 15px;
-    background-color: #f28c82; /* Light coral color for the card */
-    padding: 20px;
-    border-radius: 10px;
+
 }
 
 /* Left section for the checkbox */
@@ -17,12 +15,15 @@
 /* Right section for the main content */
 /* Ensure the .right container uses its full width */
 .stu-application .right {
+    background-color: #f28c82;
+    padding: 20px;
+    border-radius: 10px;
     width: 100%; /* Ensures the container spans full width */
-    padding: 0; /* Removes any padding */
     margin: 0; /* Removes any margin */
+    position: relative; /* Necessary for positioning the ::after pseudo-element */
+    box-sizing: border-box; /* Ensures padding doesn't affect dimensions */
 }
-
-label {
+.right label {
     width: 100%;
 }
 
@@ -96,20 +97,18 @@ label {
 }
 
 /* Adding the timeline using the ::after pseudo-element */
-.stu-application:after {
+.stu-application .right::after {
     content: "";
     position: absolute;
-    bottom: 0; /* Position it at the bottom of the .stu-application container */
+    bottom: 0px; /* Adjusts the position below the .right container */
     left: 0;
-    height: 10px; /* Sleek height */
-    width: 100%; /* Span the full width */
+    height: 10px; /* Sleek height for the gradient bar */
+    width: 100%; /* Matches the width of the .right container */
     background: linear-gradient(90deg, #ff0505, #28a745); /* Left red (#ff0000), right green (#28a745) */
     border-radius: 15px; /* Rounded ends */
     box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1); /* Adds depth */
-    z-index: 1; /* Ensures it appears below content */
+    z-index: 0; /* Ensures it appears below content */
 }
-
-
 
 @media (max-width: 769px) {
 
@@ -142,7 +141,9 @@ label {
     .stu-application .right {
         width: 100%;
     }
-
+    .stu-application .right::after {
+        height: 8px; /* Slightly smaller gradient bar for mobile */
+    }
     /* Adjust student name font size */
     .stu-name {
         font-size: 4vw; /* Smaller font for narrower screens */

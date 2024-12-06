@@ -10,4 +10,8 @@ class SVApplicationController extends BaseController
     {
         return view('content/supervisor/application');
     }
+
+    public function studentDetail(){
+        return view('content/supervisor/undergraduateDetails');
+    }
 }

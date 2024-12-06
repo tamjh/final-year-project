@@ -1,0 +1,23 @@
+.card {
+    border-radius: 15px;
+    overflow: hidden;
+    text-align: center;
+    background: #f8d9a7;
+}
+.card img {
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    margin: 10px auto;
+}
+.remove-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 12px;
+    color: white;
+    background-color: #ff6f61;
+    border: none;
+    padding: 2px 8px;
+    border-radius: 10px;
+}
