@@ -2,45 +2,47 @@ $(document).ready(function () {
   const editor = new toastui.Editor({
     el: document.querySelector("#editor"),
     height: "400px",
-    initialEditType: "wysiwyg",
+    initialEditType: "wysiwyg", // Change to markdown if needed
     previewStyle: "vertical",
     language: "en",
+    events: {
+      load: function () {
+        // Adjust editor height dynamically if content grows
+        const editorContainer = document.querySelector("#editor");
+        editorContainer.style.height = `${editorContainer.scrollHeight}px`;
+      },
+    },
+  });
+
+  // Check if there's existing content in the svRequirement variable (passed from the controller)
+  if (svRequirement) {
+    editor.setHTML(svRequirement); // Set content if valid
+  } else {
+    editor.setHTML("<p><strong>Empty content</strong></p>");
+  }
+
+  // Avatar Upload Modal
+  $(".avatar_btn").click(function () {
+    $("#myModal").modal("show");
   });
 
   // Profile Form Submission
   $("#profileForm").on("submit", function (e) {
     e.preventDefault();
 
-    const form = $(this);
+    // Get the editor content
     const editorContent = editor.getHTML();
-    const formData = new FormData(this);
-    formData.append("editorContent", editorContent);
-    // for (let [key, value] of formData.entries()) {
-    //   console.log(key + ": " + value);
-    // }
-    $.ajax({
-      url: form.attr("action"),
-      method: "POST",
-      data: formData,
-      contentType: false,
-      processData: false,
-      success: function (response) {
-        if (response.code === 200) {
-          alert(response.data["data"]);
-          location.reload();
-        } else {
-          alert("Error: " + response.message);
-        }
-      },
-      error: function (xhr) {
-        console.log(xhr.responseText);
-        alert("An unexpected error occurred: " + xhr.responseText);
-      },
-    });
-  });
 
-  // Avatar Upload Modal
-  $(".avatar_btn").click(function () {
-    $("#myModal").modal("show");
+    // Add the editor content to the form data
+    $("<input>")
+      .attr({
+        type: "hidden",
+        name: "editorContent", // Ensure the name matches what PHP expects
+        value: editorContent,
+      })
+      .appendTo($(this));
+
+    // Now submit the form with the added editor content
+    this.submit(); // You can submit the form using standard POST
   });
 });

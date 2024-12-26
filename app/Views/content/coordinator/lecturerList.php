@@ -3,6 +3,12 @@
 <?= $this->section('stylePattern') ?>
 <link rel="stylesheet" href="<?= base_url('assets/style/coordinator/lecturerList.css') ?>">
 
+<link
+        rel="stylesheet"
+        type="text/css"
+        href="http://cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css"
+/>
+
 <?= $this->endSection() ?>
 
 <?= $this->section('main') ?>
@@ -23,39 +29,54 @@
                 </tr>
                 </thead>
                 <tbody>
-                <!-- Row for first supervisor -->
-                <tr class="supervisor-group">
-                    <td rowspan="2">PROF. Ts. Dr. MOHD FARHAN BIN MD. FUDZEE</td>
-                    <td rowspan="2">5/6</td>
-                    <td>Tam Jin Horng</td>
-                    <td>AI202222</td>
-                </tr>
-                <tr class="supervisor-group">
-                    <td>John Smith</td>
-                    <td>AI202223</td>
-                </tr>
+                <?php
+                // Simulated data (e.g., fetched from the database)
+                $supervisors = [
+                    [
+                        'name' => 'PROF. Ts. Dr. MOHD FARHAN BIN MD. FUDZEE',
+                        'quota' => '5/6',
+                        'students' => [
+                            ['name' => 'Tam Jin Horng', 'matric' => 'AI202222'],
+                            ['name' => 'John Smith', 'matric' => 'AI202223']
+                        ]
+                    ],
+                    [
+                        'name' => 'Dr. Kook Yuin Fong',
+                        'quota' => '3/6',
+                        'students' => [
+                            ['name' => 'Jane Doe', 'matric' => 'AD213341'],
+                            ['name' => 'Emily Tan', 'matric' => 'AD213342']
+                        ]
+                    ]
+                ];
 
-                <!-- Row for second supervisor -->
-                <tr class="supervisor-group">
-                    <td rowspan="2">Dr. Kok Yuin Fong</td>
-                    <td rowspan="2">3/6</td>
-                    <td>Jane Doe</td>
-                    <td>AD213341</td>
-                </tr>
-                <tr class="supervisor-group">
-                    <td>Emily Tan</td>
-                    <td>AD213342</td>
-                </tr>
+                // Loop through the supervisors and students to create table rows
+                foreach ($supervisors as $supervisor) {
+                    foreach ($supervisor['students'] as $student) {
+                        echo "<tr>
+                                    <td>{$supervisor['name']}</td>
+                                    <td>{$supervisor['quota']}</td>
+                                    <td>{$student['name']}</td>
+                                    <td>{$student['matric']}</td>
+                                  </tr>";
+                    }
+                }
+                ?>
                 </tbody>
             </table>
-
         </div>
-
     </div>
 </div>
 
 <?= $this->endSection() ?>
 
 <?= $this->section('scriptPattern') ?>
+
+<script
+        type="text/javascript"
+        charset="utf8"
+        src="http://cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
+
+<script src="<?= base_url('assets/script/coordinator/lecturerList.js'); ?>"></script>
 
 <?= $this->endSection() ?>

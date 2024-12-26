@@ -50,4 +50,10 @@ class UsersModel extends Model
         $sv = new Supervisor();
         return $sv->where('user_id', $id)->first();
     }
+
+    public function updateUser($uid, $data)
+    {
+        return $this->where('user_id', $uid)->set($data)->update();
+    }
+
 }

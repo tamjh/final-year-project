@@ -13,7 +13,7 @@ class Student extends Model
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
-    protected $allowedFields    = ['user_id', 'stu_name', 'stu_matric', 'stu_phone', 'stu_cgpa', 'batch_id', 'dep_id'];
+    protected $allowedFields    = ['user_id', 'stu_name', 'stu_matric', 'stu_phone', 'stu_cgpa', 'batch_id', 'dep_id', 'stu_avatarPath'];
 
     protected bool $allowEmptyInserts = false;
     protected bool $updateOnlyChanged = true;
@@ -28,6 +28,7 @@ class Student extends Model
     protected $updatedField  = 'updated_at';
     protected $deletedField  = 'deleted_at';
 
+    //add new student
     public function register($data){
         $res = $this->insert($data);
         if($res){
@@ -37,6 +38,7 @@ class Student extends Model
         }
     }
 
+    //get student's profile
     public function studentProfile($id){
         $student = new UsersModel();
         $studentData = $student->getStudent(user_id());
@@ -50,9 +52,35 @@ class Student extends Model
             'phone' => $studentData['stu_phone'],
             'cgpa' => $studentData['stu_cgpa'],
             'department' => $studentData['dep_id'],
+            'avatarPath' => $userData['stu_avatarPath'] ?? 'default_user.jpg',
         ];
 
         return $data;
     }
 
+    public function uploadsAvatar($avatarPath)
+    {
+        helper('auth_helper');
+        $userId = user_id(); // Assuming user_id() gets the current user's ID.
+        $student = $this->where('user_id', $userId)->first();
+
+        if (!$student) {
+            return false;
+        }
+
+        $data = ['stu_avatarPath' => $avatarPath];
+        return $this->update($student['stu_id'], $data);
+    }
+
+    public function checkAvatar($uid): ?string
+    {
+        $avatar = $this->select('stu_avatarPath')->where('user_id', $uid)->first();
+        return $avatar['stu_avatarPath'] ?? null; // Return null if no avatar is found.
+    }
+
+    //update student profile
+    public function updateProfile($uid, $data)
+    {
+        return $this->where('user_id', $uid)->set($data)->update();
+    }
 }

@@ -7,13 +7,13 @@ use App\Models\UsersModel;
 
 class Supervisor extends Model
 {
-    protected $table            = 'supervisor';
-    protected $primaryKey       = 'sv_id';
+    protected $table = 'supervisor';
+    protected $primaryKey = 'sv_id';
     protected $useAutoIncrement = true;
-    protected $returnType       = 'array';
-    protected $useSoftDeletes   = false;
-    protected $protectFields    = true;
-    protected $allowedFields    = ['user_id', 'sv_name', 'sv_phone', 'department_id', 'sv_requirement'];
+    protected $returnType = 'array';
+    protected $useSoftDeletes = false;
+    protected $protectFields = true;
+    protected $allowedFields = ['user_id', 'sv_name', 'sv_phone', 'department_id', 'sv_requirement', 'sv_avatarPath'];
 
     protected bool $allowEmptyInserts = false;
     protected bool $updateOnlyChanged = true;
@@ -23,12 +23,13 @@ class Supervisor extends Model
 
     // Dates
     protected $useTimestamps = false;
-    protected $dateFormat    = 'datetime';
-    protected $createdField  = 'created_at';
-    protected $updatedField  = 'updated_at';
-    protected $deletedField  = 'deleted_at';
+    protected $dateFormat = 'datetime';
+    protected $createdField = 'created_at';
+    protected $updatedField = 'updated_at';
+    protected $deletedField = 'deleted_at';
 
-    public function SVProfile($id){
+    public function SVProfile($id)
+    {
         $sv = new UsersModel();
         $svData = $sv->getSupervisor($id);
         $userData = $sv->getUser($id);
@@ -38,10 +39,37 @@ class Supervisor extends Model
             'office' => $svData['sv_office'],
             'email' => $userData['user_email'],
             'phone' => $svData['sv_phone'],
-            'dep' => $svData['department_id']
+            'dep' => $svData['department_id'],
+            'sv_requirement' => $svData['sv_requirement'],
         ];
 
         return $data;
+    }
+
+    public function updateSVAvatar($avatarPath)
+    {
+        helper('auth_helper');
+        $userId = user_id();
+        $supervisor = $this->where('user_id', $userId)->first();
+
+        if (!$supervisor) {
+            return false;
+        }
+
+        $data = ['sv_avatarPath' => $avatarPath];
+
+        return $this->update($supervisor['sv_id'], $data);
+    }
+
+    public function checkAvatar($uid)
+    {
+        $avatar = $this->select('sv_avatarPath')->where('user_id', $uid)->first();
+        return $avatar['sv_avatarPath'] ?? null;
+    }
+
+    public function updateProfile($uid, $data)
+    {
+        return $this->where('user_id', $uid)->set($data)->update();
     }
 
 }

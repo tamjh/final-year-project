@@ -13,6 +13,7 @@
     <!--    <div class="blk"></div>-->
 <?= view('shared/page_title', ['title' => 'Profile', 'role' => 'student']) ?>
 
+<?= view("shared/msg") ?>
 
     <div class="top container">
         <div class="avatar col-12">
@@ -28,13 +29,15 @@
             <div class="row">
                 <div class="col-md-8 col-sm-12 profile">
                     <div class="input-container">
-                        <input type="text" name="user_name" id="user_name" class="form-control" value="<?= esc($student['name']); ?>">
+                        <input type="text" name="user_name" id="user_name" class="form-control"
+                               value="<?= esc($student['name']); ?>">
                         <label for="user_name">Username</label>
                     </div>
                 </div>
                 <div class="col-md-4 col-sm-12 profile">
                     <div class="input-container">
-                        <input type="text" name="user_matric" id="user_matric" class="form-control" value="<?= esc($student['matric']); ?>">
+                        <input type="text" name="user_matric" id="user_matric" class="form-control"
+                               value="<?= esc($student['matric']); ?>">
                         <label for="user_matric">Matric Number</label>
                     </div>
                 </div>
@@ -42,13 +45,15 @@
             <div class="row">
                 <div class="col-md-8 col-sm-12 profile">
                     <div class="input-container">
-                        <input type="email" name="user_email" id="user_email" class="form-control" value="<?= esc($student['email']); ?> ">
+                        <input type="email" name="user_email" id="user_email" class="form-control"
+                               value="<?= esc($student['email']); ?> ">
                         <label for="user_email">Email</label>
                     </div>
                 </div>
                 <div class="col-md-4 col-sm-12 profile">
                     <div class="input-container">
-                        <input type="text" name="user_phone" id="user_phone" class="form-control" value="<?= esc($student['phone']); ?> ">
+                        <input type="text" name="user_phone" id="user_phone" class="form-control"
+                               value="<?= esc($student['phone']); ?> ">
                         <label for="user_phone">Phone Number</label>
                     </div>
                 </div>
@@ -56,20 +61,26 @@
             <div class="row">
                 <div class="col-md-4 col-sm-12 profile">
                     <div class="input-container">
-                        <input type="text" name="user_batch" id="user_batch" class="form-control" value="Code havent assign" readonly>
+                        <input type="text" name="user_batch" id="user_batch" class="form-control"
+                               value="Code havent assign" readonly>
                         <label for="user_batch">Batch</label>
                     </div>
                 </div>
                 <div class="col-md-4 col-sm-12 profile">
                     <div class="input-container">
-                        <input type="text" name="user_department" id="user_department" class="form-control" value=" <?= getCertainDepartment($student['department']) ?>" readonly>
+                        <input type="text" name="user_department" id="user_department" class="form-control"
+                               value=" <?= getCertainDepartment($student['department']) ?>" readonly>
                         <label for="user_department">Course</label>
                     </div>
                 </div>
                 <div class="col-md-4 col-sm-12 profile">
                     <div class="input-container">
                         <!-- if update cgpa, display cgpa, else display N/A -->
-                        <input type="text" name="user_cgpa" id="user_cgpa" class="form-control" value="<?= esc($student['cgpa']); ?>" <?= $student['cgpa'] ? " " : "placeholder='Please insert your CGPA'" ?>>
+                        <input type="number" name="user_cgpa" id="user_cgpa" class="form-control"
+                               value="<?= esc($student['cgpa']); ?>"
+                               step="0.01"
+                               min="0"
+                            <?= $student['cgpa'] ? "" : "placeholder='Please insert your CGPA'" ?>>
                         <label for="user_cgpa">CGPA</label>
                     </div>
                 </div>
@@ -78,7 +89,8 @@
                 <div class="col-12 profile">
                     <div class="input-container">
                         <!-- if have sv, display sv name, else display N/A -->
-                        <input type="text" name="user_cgpa" id="" class="form-control" value="Code havent assign" readonly>
+                        <input type="text" name="sv_name" id="" class="form-control" value="Code havent assign"
+                               readonly>
                         <label for="">FYP Supervisor</label>
                     </div>
                 </div>
