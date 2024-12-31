@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Controllers\BaseController;
+use App\Models\Batch;
 use App\Models\UsersModel;
 use App\Models\Student;
 use App\Validation\RegisterValidation;
@@ -86,7 +87,7 @@ class LoginController extends BaseController
 
         // Initial full set of user data
         $userData = [
-             'name' => $this->request->getPost('name'),
+            'name' => $this->request->getPost('name'),
             'matric_number' => $this->request->getPost('matric_number'),
             'email' => $this->request->getPost('email'),
             'course' => $this->request->getPost('course'),
@@ -112,7 +113,8 @@ class LoginController extends BaseController
 
         $user = new UsersModel();
         $userId = $user->registerStudent($userRegData);
-
+        $batch = new Batch();
+        $batch_id = $batch->getLatestBatch()['batch_id'];
         // Check registration status and proceed to register student details
         if (is_numeric($userId)) {
             $studentData = [
@@ -121,6 +123,7 @@ class LoginController extends BaseController
                 'stu_matric' => strtoupper($userData['matric_number']),
                 'stu_phone' => $userData['phone'],
                 'dep_id' => $userData['course'],
+                'batch_id' => $batch_id,
             ];
 
             // Register student-specific data

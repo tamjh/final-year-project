@@ -6,29 +6,44 @@
 <?= $this->endSection() ?>
 
 <?= $this->section('scriptPattern') ?>
+<script src="https://unpkg.com/pdfobject"></script>
+<?php if (isset($proposal['pro_filePath']) && !empty($proposal['pro_filePath'])): ?>
+    <script>
+        PDFObject.embed("<?= base_url('assets/pdf/' . $proposal['pro_filePath']) ?>", "#my-pdf", {
+            height: "100%",
+            width: "100%",
+        });
+    </script>
+<?php endif; ?>
 <script src="<?= base_url('assets/script/student/proposal.js'); ?>"></script>
 <?= $this->endSection() ?>
 
 <?= $this->section('main') ?>
 <?= view('shared/page_title', ['title' => 'Proposal Idea']) ?>
-
+<?= view("shared/msg") ?>
 <div class="top container">
-    <form action="#" method="post">
+    <form action="<?= route_to("submitProposal")?>" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>">
+
         <div class="row mb-5">
             <label for="title" class="ptitle col-md-2 col-sm-12 col-form-label">Title:</label>
             <div class="col-md-10 col-sm-12">
-                <input type="text" class="form-control" name="title" id="title" placeholder="Title" required>
+                <input type="text" class="form-control" name="pro_title" id="title"
+                       placeholder="Title"
+                       value="<?= isset($proposal['pro_title']) ? esc($proposal['pro_title']) : ''; ?>">
             </div>
         </div>
+
         <div class="row mb-5">
             <label for="description" class="mb-2">Please simple describe your idea</label><br>
-            <textarea name="description" class="form-control" id="description" cols="30" rows="10"></textarea>
+            <textarea name="pro_description" class="form-control" id="description" cols="30" rows="10"><?= isset($proposal['pro_description']) ? esc($proposal['pro_description']) : ''; ?></textarea>
         </div>
+
         <div class="row mb-3">
             <label for="proposal" class="mb-3">Proposal Submission (Optional):</label><br>
             <div>
                 <div class="custom-file-upload">
-                    <input type="file" name="proposal" id="proposal">
+                    <input type="file" name="pro_filePath" id="proposal" onchange="updateFileName()">
                     <button type="button" class="btn btn-primary" onclick="document.getElementById('proposal').click();">Upload Proposal</button>
                     <span id="file-name" class="text-muted">No file chosen</span>
                 </div>
@@ -37,6 +52,52 @@
 
         <input type="submit" class="btn btn-primary submit-btn" value="Submit">
     </form>
+    <?php if (isset($proposal['pro_filePath']) && !empty($proposal['pro_filePath'])): ?>
+    <div class="proposal-content">
+        <div class="pdf_header">
+            <p class="proposal-display">Current Proposal: </p>
+                <button type="submit" class="btn btn-danger delete_pdf_btn" data-toggle="modal" data-target="#myModal">Delete Current Proposal</button>
+        </div>
+
+        <div id="my-pdf" style="height: 1000px"></div>
+    </div>
+    <?php endif; ?>
+
+
+    <div class="modal fade" id="myModal" role="dialog">
+        <div class="modal-dialog">
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">Delete Proposal</h4>
+                </div>
+                <form action="<?= route_to('deleteProposal') ?>" method="post">
+                    <!--enable csrf-->
+                    <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>" />
+                    <input type="hidden" name="_method" value="DELETE">
+                    <div class="modal-body">
+                        <p>Are you sure to Delete the proposal file.</p>
+                    </div>
+                    <div class="modal-footer">
+                        <input type="submit" class="btn btn-danger" value="Yes">
+                    </div>
+                </form>
+
+
+            </div>
+        </div>
+    </div>
+
+<!--  file script  /-->
+    <script>
+        // Update the file name in the UI when a file is selected
+        function updateFileName() {
+            var fileInput = document.getElementById('proposal');
+            var fileName = fileInput.files.length > 0 ? fileInput.files[0].name : 'No file chosen';
+            document.getElementById('file-name').textContent = fileName;
+        }
+    </script>
+
 </div>
 
 <?= $this->endSection() ?>

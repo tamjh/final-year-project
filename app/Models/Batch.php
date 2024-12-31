@@ -48,8 +48,13 @@ class Batch extends Model
         return $res ? $res : "Error occur";
     }
 
-    public function getThisYear(){
+    public function getLatestBatch(){
         $res = $this->orderBy('end_year', 'desc')->first();
         return $res;
+    }
+
+    public function getBatch($id){
+        $res = $this->where('batch_id', $id)->first();
+        return $res['start_year']. "/" .$res['end_year'];
     }
 }

@@ -62,7 +62,7 @@
                 <div class="col-md-4 col-sm-12 profile">
                     <div class="input-container">
                         <input type="text" name="user_batch" id="user_batch" class="form-control"
-                               value="Code havent assign" readonly>
+                               value="<?= $student['batch'] ?>" readonly>
                         <label for="user_batch">Batch</label>
                     </div>
                 </div>

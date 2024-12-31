@@ -8,3 +8,7 @@ fileInput.addEventListener("change", function () {
     fileNameSpan.textContent = "No file chosen";
   }
 });
+
+$(".delete_pdf_btn").click(function () {
+  $("#myModal").modal("show"); // Manually show the modal using Bootstrap's JS
+});

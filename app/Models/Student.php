@@ -52,10 +52,17 @@ class Student extends Model
             'phone' => $studentData['stu_phone'],
             'cgpa' => $studentData['stu_cgpa'],
             'department' => $studentData['dep_id'],
+            'batch' => $this->getBatch($studentData['batch_id']),
             'avatarPath' => $userData['stu_avatarPath'] ?? 'default_user.jpg',
         ];
 
         return $data;
+    }
+
+    public function getBatch($id){
+        $batch = new Batch();
+        $batchData = $batch->getBatch($id);
+        return $batchData;
     }
 
     public function uploadsAvatar($avatarPath)

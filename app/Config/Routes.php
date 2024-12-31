@@ -50,6 +50,8 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
 
 //        proposal module
         $routes->get('proposal', [\App\Controllers\StudentController\ProposalController::class, 'index'], ['as' => 'proposal']);
+        $routes->post('submit_proposal', [\App\Controllers\StudentController\ProposalController::class, 'submitProposal'], ['as' => 'submitProposal']);
+        $routes->delete('delete_proposal', [\App\Controllers\StudentController\ProposalController::class, 'deleteProposal'], ['as' => 'deleteProposal']);
 
 //        supervisor module / application module
         $routes->get('lecturer_list', [\App\Controllers\StudentController\ApplicationController::class, 'index'], ['as' => 'stu_lecturerList']);

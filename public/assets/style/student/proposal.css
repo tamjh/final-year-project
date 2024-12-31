@@ -1,25 +1,64 @@
-.top{
+/* Ensure no overflow on the body or html */
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Prevent horizontal scrolling */
+    height: 100%;
+}
+
+/* Main container styling */
+.top {
     width: 80%;
     margin-left: auto;
+    margin-right: auto;
+    overflow: auto; /* Allow vertical scrolling for this container */
 }
 
-.ptitle{
-    width: fit-content;
+/* PDF viewer container styling */
+#my-pdf {
+    width: 100%; /* Make it responsive */
+    max-height: 80vh; /* Ensure it fits within the viewport */
+    overflow: auto; /* Allow scrolling within the viewer if needed */
+    border: 1px solid #ccc; /* Optional border for debugging */
 }
 
+/* Proposal content */
+.proposal-content {
+    margin-top: 100px; /* Adjust spacing above the PDF viewer */
+}
+
+.proposal-display {
+    font-weight: bold;
+    font-size: large;
+    margin-bottom: 10px;
+}
+
+/* File upload styling */
 .custom-file-upload {
     display: flex;
     align-items: center;
     gap: 10px;
 }
+
 .custom-file-upload input[type="file"] {
-    display: none; /* Hides the default file input */
+    display: none; /* Hide default file input */
 }
+
 .custom-file-upload button {
     cursor: pointer;
 }
 
+/* Submit button */
+.submit-btn {
+    float: right;
+}
 
-.submit-btn{
+.pdf_header{
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.delete_pdf_btn{
     float: right;
 }
