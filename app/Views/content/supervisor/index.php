@@ -13,16 +13,19 @@
 <?= view('shared/page_title', ['title' => 'Dashboard', 'role' => 'Supervisor']) ?>
 
     <div class="container">
-        <?php for ($i = 0; $i < 5; $i++): ?>
-            <a href="<?= route_to("supervisorAnnouncement", $i) ?>">
-                <div class="announcement">
-                    <div class="announ-title"><h1>Schedule for submit Form A</h1></div>
-                    <div class="announ-time"><i>From FSKTM: 2024-03-01 02:30:12PM</i></div>
-                    <div class="announ-details"><p>Every student plz submit Form A before week 1. Refer Form A! Thank
-                            You</p></div>
-                </div>
-            </a>
-        <?php endfor; ?>
+        <?php if (!empty($posts)): ?>
+            <?php foreach ($posts as $post): ?>
+                <a href="<?= route_to("supervisorAnnouncement", $post['ann_id']) ?>">
+                    <div class="announcement">
+                        <div class="announ-title"><h1><?= esc($post['ann_title']) ?></h1></div>
+                        <div class="announ-time"><i>From FSKTM: <?= esc($post['created_at']) ?></i></div>
+                        <div class="announ-details"><?= $post['ann_detail']  ?></div>
+                    </div>
+                </a>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <p>No Posting Announcement Yet!</p>
+        <?php endif; ?>
     </div>
 
 

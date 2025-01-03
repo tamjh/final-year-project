@@ -17,12 +17,12 @@
 <?= view('shared/page_title', ['title' => 'Announcement']) ?>
     <div class="top container">
         <div class="anno-info">
-            <p>Title: <b>Schedule for submit Form A</b></p>
-            <p>Date: <b>2024-03-01 02:30:12PM</b></p>
+            <p>Title: <b><?= $data['ann_title'] ?></b></p>
+            <p>Date: <b><?= $data['created_at'] ?></b></p>
         </div>
 
         <div class="anno-content">
-            <p><span>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Atque autem beatae consequuntur culpa cumque debitis doloribus et hic maxime minima minus mollitia nihil nostrum numquam praesentium quas, tenetur, vero voluptatibus.</span><span>Ab, aperiam consequuntur culpa error excepturi harum incidunt magnam minima numquam quas similique sit soluta, voluptate? Ab aliquid, dicta dolorem eaque harum in nam, necessitatibus neque, pariatur quo reprehenderit veniam?</span></p>
+            <?= $data['ann_detail'] ?>
         </div>
     </div>
 

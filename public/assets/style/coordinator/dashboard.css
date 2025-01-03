@@ -54,6 +54,13 @@
     align-content: center;
 }
 
+.no-post{
+    font-size: 1.5vw;
+    font-weight: bold;
+    text-align: center;
+    display: block;
+}
+
 
 
 @media (max-width: 321px){

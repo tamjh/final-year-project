@@ -1,0 +1,493 @@
+INFO - 2025-01-02 16:55:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 16:57:22 --> CSRF token verified.
+INFO - 2025-01-02 16:57:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 16:57:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 16:57:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:06:04 --> CSRF token verified.
+INFO - 2025-01-02 17:06:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:06:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:06:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:28:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:28:47 --> CSRF token verified.
+INFO - 2025-01-02 17:28:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:28:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:30:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:30:35 --> CSRF token verified.
+INFO - 2025-01-02 17:30:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:30:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:30:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:30:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:31:00 --> CSRF token verified.
+INFO - 2025-01-02 17:31:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:31:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:38:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-01-02 17:38:06 --> ErrorException: Undefined array key "create_at"
+[Method: GET, Route: coordinator/dashboard]
+in APPPATH\Views\content\coordinator\index.php on line 22.
+ 1 APPPATH\Views\content\coordinator\index.php(22): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "create_at"', 'C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\app\\Views\\content\\coordinator\\index.php', 22)
+ 2 SYSTEMPATH\View\View.php(234): include('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\app\\Views\\content\\coordinator\\index.php')
+ 3 SYSTEMPATH\View\View.php(237): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1171): CodeIgniter\View\View->render('content/coordinator/index', [], true)
+ 5 APPPATH\Controllers\CoordinatorController\DashboardController.php(16): view('content/coordinator/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\DashboardController->dashboard()
+ 7 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
+INFO - 2025-01-02 17:38:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:39:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:39:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:39:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:39:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:39:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:40:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:41:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:42:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-01-02 17:42:26 --> ParseError: syntax error, unexpected token "endif"
+[Method: GET, Route: coordinator/dashboard]
+in APPPATH\Views\content\coordinator\index.php on line 40.
+ 1 SYSTEMPATH\View\View.php(237): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 2 SYSTEMPATH\Common.php(1171): CodeIgniter\View\View->render('content/coordinator/index', [], true)
+ 3 APPPATH\Controllers\CoordinatorController\DashboardController.php(16): view('content/coordinator/index', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\DashboardController->dashboard()
+ 5 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\DashboardController))
+ 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
+INFO - 2025-01-02 17:42:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:42:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:43:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:43:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:43:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:43:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:44:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:44:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:44:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:44:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:45:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:46:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:46:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:46:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:46:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:46:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:47:15 --> CSRF token verified.
+INFO - 2025-01-02 17:47:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:47:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:47:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:47:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:47:37 --> CSRF token verified.
+INFO - 2025-01-02 17:47:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:47:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:47:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:47:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:48:07 --> CSRF token verified.
+INFO - 2025-01-02 17:48:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 17:48:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:04:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:11:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-01-02 18:11:24 --> Error: Class "Parsedown" not found
+[Method: GET, Route: coordinator/dashboard]
+in APPPATH\Controllers\CoordinatorController\DashboardController.php on line 17.
+ 1 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\DashboardController->dashboard()
+ 2 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\DashboardController))
+ 3 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 6 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
+INFO - 2025-01-02 18:16:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-01-02 18:16:35 --> Error: Class "App\Libraries\Parsedown" not found
+[Method: GET, Route: coordinator/dashboard]
+in APPPATH\Controllers\CoordinatorController\DashboardController.php on line 17.
+ 1 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\DashboardController->dashboard()
+ 2 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\DashboardController))
+ 3 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 6 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
+INFO - 2025-01-02 18:16:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-01-02 18:16:58 --> Error: Class "Parsedown" not found
+[Method: GET, Route: coordinator/dashboard]
+in APPPATH\Controllers\CoordinatorController\DashboardController.php on line 16.
+ 1 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\DashboardController->dashboard()
+ 2 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\DashboardController))
+ 3 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 6 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
+INFO - 2025-01-02 18:20:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-01-02 18:20:23 --> Error: Class "App\Libraries\Parsedown" not found
+[Method: GET, Route: coordinator/dashboard]
+in APPPATH\Controllers\CoordinatorController\DashboardController.php on line 17.
+ 1 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\DashboardController->dashboard()
+ 2 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\DashboardController))
+ 3 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 6 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
+INFO - 2025-01-02 18:20:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-01-02 18:20:24 --> Error: Class "App\Libraries\Parsedown" not found
+[Method: GET, Route: coordinator/dashboard]
+in APPPATH\Controllers\CoordinatorController\DashboardController.php on line 17.
+ 1 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\DashboardController->dashboard()
+ 2 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\DashboardController))
+ 3 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 6 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
+INFO - 2025-01-02 18:20:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-01-02 18:20:59 --> Error: Class "App\Controllers\CoordinatorController\Parsedown" not found
+[Method: GET, Route: coordinator/dashboard]
+in APPPATH\Controllers\CoordinatorController\DashboardController.php on line 17.
+ 1 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\DashboardController->dashboard()
+ 2 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\DashboardController))
+ 3 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 6 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
+INFO - 2025-01-02 18:23:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-01-02 18:23:14 --> Error: Class "App\Libraries\Parsedown" not found
+[Method: GET, Route: coordinator/dashboard]
+in APPPATH\Controllers\CoordinatorController\DashboardController.php on line 16.
+ 1 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\DashboardController->dashboard()
+ 2 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\DashboardController))
+ 3 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 6 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
+INFO - 2025-01-02 18:26:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-01-02 18:26:39 --> Error: Class "App\Libraries\Parsedown" not found
+[Method: GET, Route: coordinator/dashboard]
+in APPPATH\Controllers\CoordinatorController\DashboardController.php on line 15.
+ 1 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\DashboardController->dashboard()
+ 2 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\DashboardController))
+ 3 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 6 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
+INFO - 2025-01-02 18:27:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:27:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:27:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:28:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:28:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:30:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-01-02 18:30:08 --> ErrorException: Undefined array key "id"
+[Method: GET, Route: coordinator/dashboard]
+in APPPATH\Views\content\coordinator\index.php on line 25.
+ 1 APPPATH\Views\content\coordinator\index.php(25): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "id"', 'C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\app\\Views\\content\\coordinator\\index.php', 25)
+ 2 SYSTEMPATH\View\View.php(234): include('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\app\\Views\\content\\coordinator\\index.php')
+ 3 SYSTEMPATH\View\View.php(237): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1171): CodeIgniter\View\View->render('content/coordinator/index', [], true)
+ 5 APPPATH\Controllers\CoordinatorController\DashboardController.php(20): view('content/coordinator/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\DashboardController->dashboard()
+ 7 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
+INFO - 2025-01-02 18:30:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-01-02 18:30:09 --> ErrorException: Undefined array key "id"
+[Method: GET, Route: coordinator/dashboard]
+in APPPATH\Views\content\coordinator\index.php on line 25.
+ 1 APPPATH\Views\content\coordinator\index.php(25): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "id"', 'C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\app\\Views\\content\\coordinator\\index.php', 25)
+ 2 SYSTEMPATH\View\View.php(234): include('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\app\\Views\\content\\coordinator\\index.php')
+ 3 SYSTEMPATH\View\View.php(237): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1171): CodeIgniter\View\View->render('content/coordinator/index', [], true)
+ 5 APPPATH\Controllers\CoordinatorController\DashboardController.php(20): view('content/coordinator/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\DashboardController->dashboard()
+ 7 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
+INFO - 2025-01-02 18:30:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:30:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-01-02 18:30:12 --> ErrorException: Undefined array key "id"
+[Method: GET, Route: coordinator/dashboard]
+in APPPATH\Views\content\coordinator\index.php on line 25.
+ 1 APPPATH\Views\content\coordinator\index.php(25): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "id"', 'C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\app\\Views\\content\\coordinator\\index.php', 25)
+ 2 SYSTEMPATH\View\View.php(234): include('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\app\\Views\\content\\coordinator\\index.php')
+ 3 SYSTEMPATH\View\View.php(237): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1171): CodeIgniter\View\View->render('content/coordinator/index', [], true)
+ 5 APPPATH\Controllers\CoordinatorController\DashboardController.php(20): view('content/coordinator/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\DashboardController->dashboard()
+ 7 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
+INFO - 2025-01-02 18:31:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:31:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:31:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:37:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:38:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-01-02 18:38:01 --> ErrorException: Undefined array key "ann_view"
+[Method: GET, Route: coordinator/posting]
+in APPPATH\Views\content\coordinator\new_post.php on line 21.
+ 1 APPPATH\Views\content\coordinator\new_post.php(21): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "ann_view"', 'C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\app\\Views\\content\\coordinator\\new_post.php', 21)
+ 2 SYSTEMPATH\View\View.php(234): include('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\app\\Views\\content\\coordinator\\new_post.php')
+ 3 SYSTEMPATH\View\View.php(237): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1171): CodeIgniter\View\View->render('content/coordinator/new_post', [], true)
+ 5 APPPATH\Controllers\CoordinatorController\DashboardController.php(31): view('content/coordinator/new_post', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\DashboardController->newPost()
+ 7 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
+INFO - 2025-01-02 18:38:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-01-02 18:38:48 --> ErrorException: Undefined array key "ann_view"
+[Method: GET, Route: coordinator/posting]
+in APPPATH\Views\content\coordinator\new_post.php on line 21.
+ 1 APPPATH\Views\content\coordinator\new_post.php(21): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "ann_view"', 'C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\app\\Views\\content\\coordinator\\new_post.php', 21)
+ 2 SYSTEMPATH\View\View.php(234): include('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\app\\Views\\content\\coordinator\\new_post.php')
+ 3 SYSTEMPATH\View\View.php(237): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1171): CodeIgniter\View\View->render('content/coordinator/new_post', [], true)
+ 5 APPPATH\Controllers\CoordinatorController\DashboardController.php(31): view('content/coordinator/new_post', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\DashboardController->newPost()
+ 7 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
+INFO - 2025-01-02 18:39:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-01-02 18:39:34 --> ErrorException: Undefined array key "ann_view"
+[Method: GET, Route: coordinator/posting]
+in APPPATH\Views\content\coordinator\new_post.php on line 21.
+ 1 APPPATH\Views\content\coordinator\new_post.php(21): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "ann_view"', 'C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\app\\Views\\content\\coordinator\\new_post.php', 21)
+ 2 SYSTEMPATH\View\View.php(234): include('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\app\\Views\\content\\coordinator\\new_post.php')
+ 3 SYSTEMPATH\View\View.php(237): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1171): CodeIgniter\View\View->render('content/coordinator/new_post', [], true)
+ 5 APPPATH\Controllers\CoordinatorController\DashboardController.php(31): view('content/coordinator/new_post', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\DashboardController->newPost()
+ 7 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
+INFO - 2025-01-02 18:42:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:42:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:42:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:44:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-01-02 18:44:41 --> InvalidArgumentException: Missing argument for "(:num)" in route "coordinator//posting/(:num)".
+[Method: GET, Route: coordinator/dashboard]
+in SYSTEMPATH\Router\RouteCollection.php on line 1383.
+ 1 SYSTEMPATH\Router\RouteCollection.php(1204): CodeIgniter\Router\RouteCollection->buildReverseRoute('coordinator//posting/(:num)', [])
+ 2 SYSTEMPATH\Common.php(953): CodeIgniter\Router\RouteCollection->reverseRoute('posting')
+ 3 APPPATH\Views\content\coordinator\index.php(10): route_to('posting')
+ 4 SYSTEMPATH\View\View.php(234): include('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\app\\Views\\content\\coordinator\\index.php')
+ 5 SYSTEMPATH\View\View.php(237): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 6 SYSTEMPATH\Common.php(1171): CodeIgniter\View\View->render('content/coordinator/index', [], true)
+ 7 APPPATH\Controllers\CoordinatorController\DashboardController.php(20): view('content/coordinator/index', [...])
+ 8 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\DashboardController->dashboard()
+ 9 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\DashboardController))
+10 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+14 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
+INFO - 2025-01-02 18:44:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-01-02 18:44:44 --> InvalidArgumentException: Missing argument for "(:num)" in route "coordinator//posting/(:num)".
+[Method: GET, Route: coordinator/dashboard]
+in SYSTEMPATH\Router\RouteCollection.php on line 1383.
+ 1 SYSTEMPATH\Router\RouteCollection.php(1204): CodeIgniter\Router\RouteCollection->buildReverseRoute('coordinator//posting/(:num)', [])
+ 2 SYSTEMPATH\Common.php(953): CodeIgniter\Router\RouteCollection->reverseRoute('posting')
+ 3 APPPATH\Views\content\coordinator\index.php(10): route_to('posting')
+ 4 SYSTEMPATH\View\View.php(234): include('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\app\\Views\\content\\coordinator\\index.php')
+ 5 SYSTEMPATH\View\View.php(237): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 6 SYSTEMPATH\Common.php(1171): CodeIgniter\View\View->render('content/coordinator/index', [], true)
+ 7 APPPATH\Controllers\CoordinatorController\DashboardController.php(20): view('content/coordinator/index', [...])
+ 8 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\DashboardController->dashboard()
+ 9 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\DashboardController))
+10 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+14 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
+INFO - 2025-01-02 18:44:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-01-02 18:44:45 --> InvalidArgumentException: Missing argument for "(:num)" in route "coordinator//posting/(:num)".
+[Method: GET, Route: coordinator/dashboard]
+in SYSTEMPATH\Router\RouteCollection.php on line 1383.
+ 1 SYSTEMPATH\Router\RouteCollection.php(1204): CodeIgniter\Router\RouteCollection->buildReverseRoute('coordinator//posting/(:num)', [])
+ 2 SYSTEMPATH\Common.php(953): CodeIgniter\Router\RouteCollection->reverseRoute('posting')
+ 3 APPPATH\Views\content\coordinator\index.php(10): route_to('posting')
+ 4 SYSTEMPATH\View\View.php(234): include('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\app\\Views\\content\\coordinator\\index.php')
+ 5 SYSTEMPATH\View\View.php(237): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 6 SYSTEMPATH\Common.php(1171): CodeIgniter\View\View->render('content/coordinator/index', [], true)
+ 7 APPPATH\Controllers\CoordinatorController\DashboardController.php(20): view('content/coordinator/index', [...])
+ 8 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\DashboardController->dashboard()
+ 9 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\DashboardController))
+10 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+14 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
+INFO - 2025-01-02 18:44:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-01-02 18:44:47 --> InvalidArgumentException: Missing argument for "(:num)" in route "coordinator//posting/(:num)".
+[Method: GET, Route: coordinator/dashboard]
+in SYSTEMPATH\Router\RouteCollection.php on line 1383.
+ 1 SYSTEMPATH\Router\RouteCollection.php(1204): CodeIgniter\Router\RouteCollection->buildReverseRoute('coordinator//posting/(:num)', [])
+ 2 SYSTEMPATH\Common.php(953): CodeIgniter\Router\RouteCollection->reverseRoute('posting')
+ 3 APPPATH\Views\content\coordinator\index.php(10): route_to('posting')
+ 4 SYSTEMPATH\View\View.php(234): include('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\app\\Views\\content\\coordinator\\index.php')
+ 5 SYSTEMPATH\View\View.php(237): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 6 SYSTEMPATH\Common.php(1171): CodeIgniter\View\View->render('content/coordinator/index', [], true)
+ 7 APPPATH\Controllers\CoordinatorController\DashboardController.php(20): view('content/coordinator/index', [...])
+ 8 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\DashboardController->dashboard()
+ 9 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\DashboardController))
+10 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+14 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
+INFO - 2025-01-02 18:44:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-01-02 18:44:55 --> InvalidArgumentException: Missing argument for "(:num)" in route "coordinator//posting/(:num)".
+[Method: GET, Route: coordinator/dashboard/]
+in SYSTEMPATH\Router\RouteCollection.php on line 1383.
+ 1 SYSTEMPATH\Router\RouteCollection.php(1204): CodeIgniter\Router\RouteCollection->buildReverseRoute('coordinator//posting/(:num)', [])
+ 2 SYSTEMPATH\Common.php(953): CodeIgniter\Router\RouteCollection->reverseRoute('posting')
+ 3 APPPATH\Views\content\coordinator\index.php(10): route_to('posting')
+ 4 SYSTEMPATH\View\View.php(234): include('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\app\\Views\\content\\coordinator\\index.php')
+ 5 SYSTEMPATH\View\View.php(237): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 6 SYSTEMPATH\Common.php(1171): CodeIgniter\View\View->render('content/coordinator/index', [], true)
+ 7 APPPATH\Controllers\CoordinatorController\DashboardController.php(20): view('content/coordinator/index', [...])
+ 8 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\DashboardController->dashboard()
+ 9 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\DashboardController))
+10 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+14 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
+INFO - 2025-01-02 18:45:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:46:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:46:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:46:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:46:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:46:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:47:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-01-02 18:47:04 --> InvalidArgumentException: Missing argument for "(:num)" in route "coordinator/posting/(:num)".
+[Method: GET, Route: coordinator/dashboard]
+in SYSTEMPATH\Router\RouteCollection.php on line 1383.
+ 1 SYSTEMPATH\Router\RouteCollection.php(1204): CodeIgniter\Router\RouteCollection->buildReverseRoute('coordinator/posting/(:num)', [])
+ 2 SYSTEMPATH\Common.php(953): CodeIgniter\Router\RouteCollection->reverseRoute('posting')
+ 3 APPPATH\Views\content\coordinator\index.php(10): route_to('posting')
+ 4 SYSTEMPATH\View\View.php(234): include('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\app\\Views\\content\\coordinator\\index.php')
+ 5 SYSTEMPATH\View\View.php(237): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 6 SYSTEMPATH\Common.php(1171): CodeIgniter\View\View->render('content/coordinator/index', [], true)
+ 7 APPPATH\Controllers\CoordinatorController\DashboardController.php(20): view('content/coordinator/index', [...])
+ 8 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\DashboardController->dashboard()
+ 9 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\DashboardController))
+10 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+14 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
+INFO - 2025-01-02 18:47:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-01-02 18:47:05 --> InvalidArgumentException: Missing argument for "(:num)" in route "coordinator/posting/(:num)".
+[Method: GET, Route: coordinator/dashboard]
+in SYSTEMPATH\Router\RouteCollection.php on line 1383.
+ 1 SYSTEMPATH\Router\RouteCollection.php(1204): CodeIgniter\Router\RouteCollection->buildReverseRoute('coordinator/posting/(:num)', [])
+ 2 SYSTEMPATH\Common.php(953): CodeIgniter\Router\RouteCollection->reverseRoute('posting')
+ 3 APPPATH\Views\content\coordinator\index.php(10): route_to('posting')
+ 4 SYSTEMPATH\View\View.php(234): include('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\app\\Views\\content\\coordinator\\index.php')
+ 5 SYSTEMPATH\View\View.php(237): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 6 SYSTEMPATH\Common.php(1171): CodeIgniter\View\View->render('content/coordinator/index', [], true)
+ 7 APPPATH\Controllers\CoordinatorController\DashboardController.php(20): view('content/coordinator/index', [...])
+ 8 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\DashboardController->dashboard()
+ 9 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\DashboardController))
+10 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+14 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
+INFO - 2025-01-02 18:47:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-01-02 18:47:06 --> InvalidArgumentException: Missing argument for "(:num)" in route "coordinator/posting/(:num)".
+[Method: GET, Route: coordinator/dashboard]
+in SYSTEMPATH\Router\RouteCollection.php on line 1383.
+ 1 SYSTEMPATH\Router\RouteCollection.php(1204): CodeIgniter\Router\RouteCollection->buildReverseRoute('coordinator/posting/(:num)', [])
+ 2 SYSTEMPATH\Common.php(953): CodeIgniter\Router\RouteCollection->reverseRoute('posting')
+ 3 APPPATH\Views\content\coordinator\index.php(10): route_to('posting')
+ 4 SYSTEMPATH\View\View.php(234): include('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\app\\Views\\content\\coordinator\\index.php')
+ 5 SYSTEMPATH\View\View.php(237): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 6 SYSTEMPATH\Common.php(1171): CodeIgniter\View\View->render('content/coordinator/index', [], true)
+ 7 APPPATH\Controllers\CoordinatorController\DashboardController.php(20): view('content/coordinator/index', [...])
+ 8 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\DashboardController->dashboard()
+ 9 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\DashboardController))
+10 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+14 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
+INFO - 2025-01-02 18:47:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-01-02 18:47:06 --> InvalidArgumentException: Missing argument for "(:num)" in route "coordinator/posting/(:num)".
+[Method: GET, Route: coordinator/dashboard]
+in SYSTEMPATH\Router\RouteCollection.php on line 1383.
+ 1 SYSTEMPATH\Router\RouteCollection.php(1204): CodeIgniter\Router\RouteCollection->buildReverseRoute('coordinator/posting/(:num)', [])
+ 2 SYSTEMPATH\Common.php(953): CodeIgniter\Router\RouteCollection->reverseRoute('posting')
+ 3 APPPATH\Views\content\coordinator\index.php(10): route_to('posting')
+ 4 SYSTEMPATH\View\View.php(234): include('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\app\\Views\\content\\coordinator\\index.php')
+ 5 SYSTEMPATH\View\View.php(237): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 6 SYSTEMPATH\Common.php(1171): CodeIgniter\View\View->render('content/coordinator/index', [], true)
+ 7 APPPATH\Controllers\CoordinatorController\DashboardController.php(20): view('content/coordinator/index', [...])
+ 8 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\DashboardController->dashboard()
+ 9 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\DashboardController))
+10 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+14 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
+INFO - 2025-01-02 18:47:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:47:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:47:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:47:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:47:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:49:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:49:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:49:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:52:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:52:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:52:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:52:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:52:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:52:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:52:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:52:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:52:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:52:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:52:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:53:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:53:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:53:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-01-02 18:53:09 --> TypeError: print_r(): Argument #2 ($return) must be of type bool, array given
+[Method: GET, Route: coordinator/posting]
+in APPPATH\Controllers\CoordinatorController\DashboardController.php on line 32.
+ 1 APPPATH\Controllers\CoordinatorController\DashboardController.php(32): print_r(null, [])
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\DashboardController->newPost()
+ 3 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\DashboardController))
+ 4 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
+INFO - 2025-01-02 18:53:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:53:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:53:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:54:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-01-02 18:55:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.

@@ -2,20 +2,62 @@
 
 namespace App\Controllers;
 
+use App\Models\Announcement;
+
 class Home extends BaseController
 {
     public function coordinator()
     {
-        return view('content/coordinator/index');
+        $announcement = new Announcement();
+        $data = $announcement->getAnnouncement();
+        require_once APPPATH . 'Libraries/Parsedown.php';
+        $parsedown = new \Parsedown();
+        foreach ($data as &$post) {
+            $post['ann_detail'] = $parsedown->text($post['ann_detail']);
+        }
+        $length = count($data);
+        return view('content/coordinator/index', ['post' => $data, 'length' => $length]);
     }
 
     public function student()
     {
-        return view('content/student/index');
+        $announcement = new Announcement();
+        $data = $announcement->getStudentAnnouncement();
+
+        // Use Parsedown for Markdown to HTML conversion
+        require_once APPPATH . 'Libraries/Parsedown.php';
+        $parsedown = new \Parsedown();
+
+        // Convert Markdown to HTML in each post
+        foreach ($data as &$post) {
+            $post['ann_detail'] = $parsedown->text($post['ann_detail']);
+        }
+
+        // Return view with posts and length directly calculated
+        return view('content/student/index', [
+            'posts' => $data,
+            'length' => count($data)
+        ]);
     }
+
 
     public function supervisor()
     {
-        return view('content/supervisor/index');
-    }
+        $announcement = new Announcement();
+        $data = $announcement->getSupervisorAnnouncement();
+
+        // Use Parsedown for Markdown to HTML conversion
+        require_once APPPATH . 'Libraries/Parsedown.php';
+        $parsedown = new \Parsedown();
+
+        // Convert Markdown to HTML in each post
+        foreach ($data as &$post) {
+            $post['ann_detail'] = $parsedown->text($post['ann_detail']);
+        }
+
+        // Return view with posts and length directly calculated
+        return view('content/supervisor/index', [
+            'posts' => $data,
+            'length' => count($data)
+        ]);    }
 }

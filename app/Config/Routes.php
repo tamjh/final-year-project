@@ -26,7 +26,11 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
         $routes->get('/', 'Home::coordinator', ['as' => 'coordinatorHome']);
 //        dashboard module
         $routes->get('dashboard', [\App\Controllers\CoordinatorController\DashboardController::class, 'dashboard'], ['as' => 'coordinatorDashboard']);
-        $routes->get('posting', [\App\Controllers\CoordinatorController\DashboardController::class, 'newPost'], ['as' => 'posting']);
+        $routes->post('deleteAnnouncement', [\App\Controllers\CoordinatorController\DashboardController::class, 'deletePost'], ['as' => 'deleteAnnouncement']);
+// Optional parameter
+        $routes->get('posting', 'CoordinatorController\DashboardController::newPost', ['as' => 'posting']);
+        $routes->get('postingWithId/(:num)', 'CoordinatorController\DashboardController::newPost/$1   ', ['as' => 'postingWithId']);
+
         $routes->post('posting', [\App\Controllers\CoordinatorController\DashboardController::class, 'submitPost'], ['as' => 'submitPosting']);
 
 //        student list module

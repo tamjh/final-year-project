@@ -7,6 +7,12 @@ $(document).ready(function () {
     previewStyle: "tab",
   });
 
+  if (annContent) {
+    editor.setMarkdown(annContent); // Set content if valid
+  } else {
+    editor.setHTML("");
+  }
+
   // Handle the form submission
   $("#submitContent").on("click", function (e) {
     e.preventDefault();
