@@ -38,6 +38,8 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
 
 //        supervisor list module
         $routes->get('lecturer_list', [\App\Controllers\CoordinatorController\LecturerController::class, 'index'], ['as' => 'coor_lecturerList']);
+        $routes->post('create_single', [\App\Controllers\CoordinatorController\LecturerController::class, 'createSingle'], ['as' => 'createSingle']);
+        $routes->post('create_batch', [\App\Controllers\CoordinatorController\LecturerController::class, 'createBatch'], ['as' => 'createBatch']);
     });
 
     // Routes for Student

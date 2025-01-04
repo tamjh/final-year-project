@@ -1,4 +1,24 @@
 $(document).ready(function () {
+  $("#new-btn").click(function () {
+    // Show the modal
+    $("#myModal").modal("show");
+  });
+
+  $(".cancel-btn").click(function () {
+    // Show the modal
+    $("#myModal").modal("hide");
+  });
+
+  $("#single-lect").click(function () {
+    $(".form-single").show();
+    $(".form-multi").hide();
+  });
+
+  $("#multi-lect").click(function () {
+    $(".form-single").hide();
+    $(".form-multi").show();
+  });
+
   const table = $("#sv-table").DataTable({
     paging: true,
     info: true,

@@ -13,7 +13,7 @@ class Supervisor extends Model
     protected $returnType = 'array';
     protected $useSoftDeletes = false;
     protected $protectFields = true;
-    protected $allowedFields = ['user_id', 'sv_name', 'sv_phone', 'department_id', 'sv_requirement', 'sv_avatarPath'];
+    protected $allowedFields = ['user_id', 'sv_name', 'sv_phone', 'department_id', 'sv_requirement', 'sv_avatarPath', 'sv_office'];
 
     protected bool $allowEmptyInserts = false;
     protected bool $updateOnlyChanged = true;
@@ -27,6 +27,10 @@ class Supervisor extends Model
     protected $createdField = 'created_at';
     protected $updatedField = 'updated_at';
     protected $deletedField = 'deleted_at';
+
+    public function register($data){
+        return $this->insert($data);
+    }
 
     public function SVProfile($id)
     {

@@ -13,7 +13,7 @@ class UsersModel extends Model
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
-    protected $allowedFields    = ['user_email', 'user_password']; 
+    protected $allowedFields    = ['user_email', 'user_password', 'role_id'];
 
     public function findUser($email, $password)
     {  
@@ -34,6 +34,14 @@ class UsersModel extends Model
         }else{
             return "Register Failure";
         }
+    }
+
+    public function registerSV($data) {
+        $res = $this->insert($data); // Perform the insert operation
+        if ($res) {
+            return $this->db->insertID(); // Return the primary key (insert ID)
+        }
+        return false; // Return false if the insert fails
     }
 
     public function getUser($id){

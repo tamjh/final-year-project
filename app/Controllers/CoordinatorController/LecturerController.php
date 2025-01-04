@@ -3,6 +3,10 @@
 namespace App\Controllers\CoordinatorController;
 
 use App\Controllers\BaseController;
+use App\Models\Supervisor;
+use App\Models\UsersModel;
+use Couchbase\User;
+use PhpOffice\PhpSpreadsheet\IOFactory;
 
 class LecturerController extends BaseController
 {
@@ -12,4 +16,156 @@ class LecturerController extends BaseController
 
         return view('content/coordinator/lecturerList');
     }
+
+    public function createSingle(){
+
+        $data = [
+            'sv_name' => $this->request->getPost('sv_name'),
+            'sv_phone' => $this->request->getPost('sv_phone'),
+            'user_email' => $this->request->getPost('sv_email'),
+            'dep_id' => $this->request->getPost('sv_department'),
+            'sv_office' => $this->request->getPost('sv_office'),
+        ];
+
+//        validation ....
+
+        $temp_pwd = explode(' ', $data['sv_name'])[0];
+        $temp_pwd = strtolower($temp_pwd);
+        $temp_pwd = password_hash($temp_pwd, PASSWORD_DEFAULT);
+        $userData = [
+            'user_email' => $data['user_email'],
+            'role_id' => 3,
+            'user_password' => $temp_pwd
+        ];
+        $user = new UsersModel();
+        $uid = $user->registerSV($userData);
+
+        $svData = [
+            'user_id' => $uid,
+            'sv_name' => strtoupper($data['sv_name']),
+            'sv_phone' => $data['sv_phone'],
+            'sv_office' => $data['sv_office'],
+            'department_id' => $data['dep_id'],
+        ];
+        $sv = new Supervisor();
+        $res = $sv->register($svData);
+        if($res){
+            return redirect()->back()->with('success', 'Supervisor created successfully');
+        }else{
+            return redirect()->back()->with('errors', 'Failed to create supervisor');
+        }
+    }
+
+    public function createBatch()
+    {
+        $file = $this->request->getFile('sv_file');
+
+        // Validate the uploaded file
+        if ($file->isValid() && !$file->hasMoved()) {
+            // Get the file path to read from
+            $filePath = $file->getTempName();
+
+            try {
+                // Use IOFactory to automatically detect the file type and load it
+                $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($filePath);
+
+                // Get active sheet and convert to array
+                $sheet = $spreadsheet->getActiveSheet();
+                $data = $sheet->toArray();
+
+                $batchData = [];
+
+                // Adjust the loop to start from row 4 (index 3, because arrays are 0-indexed)
+                for ($i = 3; $i < count($data); $i++) {
+                    $row = $data[$i];
+
+                    // Check if the row has enough data (you can customize this based on your data structure)
+                    if (count($row) < 5) {
+                        continue; // Skip rows that don't have enough data
+                    }
+
+                    $dep_id = 0;
+                    // Set department id based on the 5th column (index 4)
+                    if ($row[4] == 'BIS') {
+                        $dep_id = 1;
+                    } elseif ($row[4] == 'BIM') {
+                        $dep_id = 2;
+                    } elseif ($row[4] == 'BIW') {
+                        $dep_id = 3;
+                    } elseif ($row[4] == 'BIP') {
+                        $dep_id = 4;
+                    } elseif ($row[4] == 'BIT') {
+                        $dep_id = 5;
+                    } else {
+                        return redirect()->back()->with('errors', 'Invalid department in file format');
+                    }
+
+                    $batchData[] = [
+                        'sv_name' => $row[0],
+                        'user_email' => $row[1],
+                        'sv_phone' => $row[2],
+                        'sv_office' => $row[3],
+                        'department_id' => $dep_id,
+                        'user_password' => password_hash(explode(' ', strtolower($row[0]))[0], PASSWORD_DEFAULT),
+                    ];
+                }
+
+                // Insert batch into the database
+                if ($this->insertBatch($batchData)) {
+                    return redirect()->back()->with('success', 'Supervisors created successfully');
+                } else {
+                    return redirect()->back()->with('errors', 'Failed to create supervisors');
+                }
+
+            } catch (\PhpOffice\PhpSpreadsheet\Reader\Exception $e) {
+                return redirect()->back()->with('errors', 'Failed to load file: ' . $e->getMessage());
+            }
+        } else {
+            return redirect()->back()->with('errors', 'No file uploaded or file is invalid');
+        }
+    }
+
+
+
+
+    private function insertBatch(array $batchData)
+    {
+        // Prepare batch data for users
+        $userData = [];
+        foreach ($batchData as $data) {
+            $userData[] = [
+                'user_email' => $data['user_email'],
+                'role_id' => 3,
+                'user_password' => $data['user_password'],
+            ];
+        }
+
+        // Load UsersModel to insert user data
+        $userModel = new UsersModel();
+
+        // Insert the users in batch and get the inserted user IDs
+        $userModel->insertBatch($userData);
+
+        // Now prepare the supervisor data
+        $svData = [];
+        foreach ($batchData as $data) {
+            // Find the corresponding user ID (you may need to modify this logic based on your database)
+            $user = $userModel->where('user_email', $data['user_email'])->first();
+
+            if ($user) {
+                $svData[] = [
+                    'user_id' => $user['user_id'], // Assign the user ID
+                    'sv_name' => $data['sv_name'],
+                    'sv_phone' => $data['sv_phone'],
+                    'sv_office' => $data['sv_office'],
+                    'department_id' => $data['department_id'],
+                ];
+            }
+        }
+
+        // Load Supervisor model and insert supervisor data in batch
+        $svModel = new Supervisor();
+        return $svModel->insertBatch($svData); // Insert supervisors in batch
+    }
+
 }
