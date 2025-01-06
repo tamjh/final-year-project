@@ -3,6 +3,8 @@
 namespace App\Controllers\CoordinatorController;
 
 use App\Controllers\BaseController;
+use App\Models\Student;
+use App\Models\UsersModel;
 
 class undergraduateController extends BaseController
 {
@@ -11,8 +13,27 @@ class undergraduateController extends BaseController
         //step to get all student and non-sv student, then passing to view
 //        ...
 
+        $stu = new Student();
+        $allStudents = $stu->getAllStudent();
+        $students = [];
+        $userModel = new UsersModel();
+        foreach ($allStudents as $student) {
+            $userDetails = $userModel->findUserById($student['user_id']);
 
-        return view('content/coordinator/undergraduateList');
+            $students[] = [
+                'user_id' => $student['user_id'],
+                'stu_id' => $student['stu_id'],
+                'name' => $student['stu_name'],
+                'matric' => $student['stu_matric'],
+                'email' => $userDetails['user_email'],
+                'phone' => $student['stu_phone'],
+                'cgpa' => $student['stu_cgpa'],
+                'department_id' => $student['dep_id'],
+            ];
+        }
+
+
+        return view('content/coordinator/undergraduateList', ['students' => $students]);
     }
 
 

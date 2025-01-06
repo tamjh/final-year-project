@@ -8,7 +8,10 @@ https://cdn.jsdelivr.net/npm/@toast-ui/editor@3.2.2/dist/toastui-editor.min.css
 <?= $this->endSection() ?>
 
 <?= $this->section('main') ?>
+<?= view("shared/backbtn") ?>
 <?= view('shared/page_title', ['title' => 'New Post']) ?>
+
+
 
     <div class="post-content">
         <form id="postForm" data-submit-url="<?= route_to('submitPosting') ?>" data-submit-successurl="<?= route_to('coordinatorDashboard') ?>">

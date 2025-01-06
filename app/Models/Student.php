@@ -90,4 +90,8 @@ class Student extends Model
     {
         return $this->where('user_id', $uid)->set($data)->update();
     }
+
+    public function getAllStudent(){
+        return $this->findAll();
+    }
 }

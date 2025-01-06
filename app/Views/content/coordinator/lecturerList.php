@@ -30,46 +30,44 @@
             <table id="sv-table" class="table table-bordered table-striped table-hover text-center">
                 <thead class="table-dark">
                 <tr>
-                    <th>Supervisor Name</th>
-                    <th>Quota</th>
-                    <th>Student Name</th>
-                    <th>No. Matric</th>
+<!--                    suppose structure-->
+<!--                    <th>Supervisor Name</th>-->
+<!--                    <th>Quota</th>-->
+<!--                    <th>Student Name</th>-->
+<!--                    <th>No. Matric</th>-->
+
+<!--                    current plan-->
+
+                    <th>uid</th>
+                    <th>sid</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Office</th>
+                    <th>Department</th>
                 </tr>
                 </thead>
                 <tbody>
-                <?php
-                // Simulated data (e.g., fetched from the database)
-                $supervisors = [
-                    [
-                        'name' => 'PROF. Ts. Dr. MOHD FARHAN BIN MD. FUDZEE',
-                        'quota' => '5/6',
-                        'students' => [
-                            ['name' => 'Tam Jin Horng', 'matric' => 'AI202222'],
-                            ['name' => 'John Smith', 'matric' => 'AI202223']
-                        ]
-                    ],
-                    [
-                        'name' => 'Dr. Kook Yuin Fong',
-                        'quota' => '3/6',
-                        'students' => [
-                            ['name' => 'Jane Doe', 'matric' => 'AD213341'],
-                            ['name' => 'Emily Tan', 'matric' => 'AD213342']
-                        ]
-                    ]
-                ];
 
-                // Loop through the supervisors and students to create table rows
-                foreach ($supervisors as $supervisor) {
-                    foreach ($supervisor['students'] as $student) {
-                        echo "<tr>
-                                    <td>{$supervisor['name']}</td>
-                                    <td>{$supervisor['quota']}</td>
-                                    <td>{$student['name']}</td>
-                                    <td>{$student['matric']}</td>
-                                  </tr>";
-                    }
-                }
+                <?php
+                    helper('department_helper');
                 ?>
+
+
+                <?php if (!empty($supervisors)) {
+                    foreach ($supervisors as $supervisor): ?>
+                    <tr>
+                        <td><?= $supervisor['user_id'] ?></td>
+                        <td><?= $supervisor['sv_id'] ?></td>
+                        <td><?= $supervisor['name'] ?></td>
+                        <td><?= $supervisor['email'] ?></td>
+                        <td><?= $supervisor['phone'] ?></td>
+                        <td><?= $supervisor['office'] ?></td>
+                        <td><?= getCertainDepartment($supervisor['department_id']) ?></td>
+                        </tr>
+                    <?php endforeach;
+                } ?>
+
                 </tbody>
             </table>
         </div>

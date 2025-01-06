@@ -12,10 +12,35 @@ class LecturerController extends BaseController
 {
     public function index()
     {
-        //get data about relationship student and lecturer
+        // Get all supervisors
+        $sv = new Supervisor();
+        $allSupervisors = $sv->getAllSV();
 
-        return view('content/coordinator/lecturerList');
+        $userModel = new UsersModel();
+        $supervisors = [];
+
+        foreach ($allSupervisors as $supervisor) {
+            // Fetch user details for the supervisor
+            $userDetails = $userModel->findUserById($supervisor['user_id']);
+
+            // Merge supervisor details with user email
+            $supervisors[] = [
+                'user_id' => $supervisor['user_id'],
+                'sv_id' => $supervisor['sv_id'],
+                'name' => $supervisor['sv_name'],
+                'email' => $userDetails['user_email'] ?? null,
+                'phone' => $supervisor['sv_phone'],
+                'office' => $supervisor['sv_office'],
+                'department_id' => $supervisor['department_id'],
+            ];
+        }
+
+//        var_dump($supervisors);
+
+        // Pass the data to the view
+        return view('content/coordinator/lecturerList', ['supervisors' => $supervisors]);
     }
+
 
     public function createSingle(){
 
@@ -124,7 +149,6 @@ class LecturerController extends BaseController
             return redirect()->back()->with('errors', 'No file uploaded or file is invalid');
         }
     }
-
 
 
 

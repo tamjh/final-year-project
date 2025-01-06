@@ -64,4 +64,8 @@ class UsersModel extends Model
         return $this->where('user_id', $uid)->set($data)->update();
     }
 
+    public function findUserById($id){
+        return $this->where('user_id', $id)->first();
+    }
+
 }
