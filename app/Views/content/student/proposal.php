@@ -30,13 +30,13 @@
             <div class="col-md-10 col-sm-12">
                 <input type="text" class="form-control" name="pro_title" id="title"
                        placeholder="Title"
-                       value="<?= isset($proposal['pro_title']) ? esc($proposal['pro_title']) : ''; ?>">
+                       value="<?= isset($proposal['pro_title']) ? esc($proposal['pro_title']) : ''; ?>" required>
             </div>
         </div>
 
         <div class="row mb-5">
             <label for="description" class="mb-2">Please simple describe your idea</label><br>
-            <textarea name="pro_description" class="form-control" id="description" cols="30" rows="10"><?= isset($proposal['pro_description']) ? esc($proposal['pro_description']) : ''; ?></textarea>
+            <textarea name="pro_description" class="form-control" id="description" cols="30" rows="10" required><?= isset($proposal['pro_description']) ? esc($proposal['pro_description']) : ''; ?></textarea>
         </div>
 
         <div class="row mb-3">

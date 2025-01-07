@@ -33,6 +33,9 @@ class ProposalController extends BaseController
 
         //拿到proposal file
         $file = $this->request->getFile('pro_filePath');
+        if($file->getExtension() != 'pdf'){
+            return redirect()->back()->with('errors', 'Please upload a PDF file');
+        }
         $model = new Proposal();
 
         // 创建data
