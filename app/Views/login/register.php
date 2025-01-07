@@ -39,8 +39,8 @@ Register
             <div class="row mb-3">
                 <div class="col-md-6">
                     <label for="course" class="form-label">Course</label>
-                    <select name="course" id="course" class="form-control">
-                        <option value="0">Please Select your course</option>
+                    <select name="course" id="course" class="form-select">
+                        <option value="0">Select course</option>
                         <?php
                         $departments = getDepartment();
                         foreach ($departments as $dep_id => $dep_name):

@@ -131,7 +131,7 @@ class LecturerController extends BaseController
                         'sv_phone' => $row[2],
                         'sv_office' => $row[3],
                         'department_id' => $dep_id,
-                        'user_password' => password_hash(explode(' ', strtolower($row[0]))[0], PASSWORD_DEFAULT),
+                        'user_password' => password_hash(explode('@', strtolower($row[1]))[0], PASSWORD_DEFAULT),
                     ];
                 }
 

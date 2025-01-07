@@ -30,10 +30,10 @@
     </div>
     <div class="mobile_nav_items">
         <a href="<?= route_to('studentHome') ?>"><i class="fas fa-desktop"></i><span>Dashboard</span></a>
-        <a href="<?= route_to("studentProfile") ?>"><i class="fas fa-desktop"></i><span>Profile</span></a>
-        <a href="<?= route_to('proposal') ?>"><i class="fas fa-desktop"></i><span>Proposal</span></a>
-        <a href="<?= route_to('stu_lecturerList') ?>"><i class="fas fa-desktop"></i><span>Supervisor</span></a>
-        <a href="#"><i class="fas fa-desktop"></i><span>Chat</span></a>
+        <a href="<?= route_to("studentProfile") ?>"><i class="fas fa-user"></i><span>Profile</span></a>
+        <a href="<?= route_to('proposal') ?>"><i class="fas fa-file"></i><span>Proposal</span></a>
+        <a href="<?= route_to('stu_lecturerList') ?>"><i class="fas fa-chalkboard-user"></i><span>Supervisor</span></a>
+        <a href="#"><i class="fa-brands fa-rocketchat"></i><span>Chat</span></a>
         <a href="<?= route_to('logout') ?>" class="logout_btn"><i class="fa fa-sign-out" aria-hidden="true"></i><span>Logout</span></a>
     </div>
 </div>
@@ -41,10 +41,10 @@
 <!--sidebar start-->
 <div class="sidebar">
     <a href="<?= route_to('studentHome') ?>"><i class="fas fa-desktop"></i><span>Dashboard</span></a>
-    <a href="<?= route_to("studentProfile") ?>"><i class="fas fa-desktop"></i><span>Profile</span></a>
-    <a href="<?= route_to('proposal') ?>"><i class="fas fa-desktop"></i><span>Proposal</span></a>
-    <a href="<?= route_to('stu_lecturerList') ?>"><i class="fas fa-desktop"></i><span>Supervisor</span></a>
-    <a href="#"><i class="fas fa-desktop"></i><span>Chat</span></a>
+    <a href="<?= route_to("studentProfile") ?>"><i class="fas fa-user"></i><span>Profile</span></a>
+    <a href="<?= route_to('proposal') ?>"><i class="fas fa-file"></i><span>Proposal</span></a>
+    <a href="<?= route_to('stu_lecturerList') ?>"><i class="fas fa-chalkboard-user"></i><span>Supervisor</span></a>
+    <a href="#"><i class="fa-brands fa-rocketchat"></i><span>Chat</span></a>
     <a href="<?= route_to('logout') ?>" class="logout_btn"><i class="fa fa-sign-out" aria-hidden="true"></i><span>Logout</span></a>
 </div>
 
