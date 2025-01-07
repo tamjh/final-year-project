@@ -11,7 +11,7 @@ https://cdn.jsdelivr.net/npm/@toast-ui/editor@3.2.2/dist/toastui-editor.min.css
 <?= view("shared/backbtn") ?>
 <?= view('shared/page_title', ['title' => 'New Post']) ?>
 
-
+<div class="alert alert-danger err-msg" style="display: none;"></div>
 
     <div class="post-content">
         <form id="postForm" data-submit-url="<?= route_to('submitPosting') ?>" data-submit-successurl="<?= route_to('coordinatorDashboard') ?>">
@@ -45,9 +45,9 @@ https://cdn.jsdelivr.net/npm/@toast-ui/editor@3.2.2/dist/toastui-editor.min.css
 <?= $this->section('scriptPattern') ?>
 
     <script>
-        console.log("Hello World");
+        // console.log("Hello World");
         var annContent = <?= json_encode($annContent ?? '') ?>;
-        console.log("AnnContent = ", annContent);
+        // console.log("AnnContent = ", annContent);
     </script>
     <script src="https://uicdn.toast.com/editor/latest/toastui-editor-all.min.js"></script>
     <script src="<?= base_url('assets/script/coordinator/new_post.js'); ?>"></script>

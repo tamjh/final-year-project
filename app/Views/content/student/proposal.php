@@ -25,7 +25,7 @@
     <form action="<?= route_to("submitProposal")?>" method="post" enctype="multipart/form-data">
         <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>">
 
-        <div class="row mb-5">
+        <div class="row mb-5 mt-1">
             <label for="title" class="ptitle col-md-2 col-sm-12 col-form-label">Title:</label>
             <div class="col-md-10 col-sm-12">
                 <input type="text" class="form-control" name="pro_title" id="title"

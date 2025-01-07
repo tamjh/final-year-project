@@ -8,23 +8,39 @@ $(document).ready(function () {
   });
 
   if (annContent) {
-    editor.setMarkdown(annContent); // Set content if valid
+    editor.setMarkdown(annContent);
   } else {
     editor.setHTML("");
   }
+
+  // Function to update CSRF token
+  function updateCsrfToken(xhr) {
+    const newToken = xhr.getResponseHeader('X-CSRF-TOKEN');
+    if (newToken) {
+      // Update the CSRF token in the form
+      $('input[name="csrf_test_name"]').val(newToken);
+    }
+  }
+
+  // Store editor content before submission
+  let lastEditorContent = '';
 
   // Handle the form submission
   $("#submitContent").on("click", function (e) {
     e.preventDefault();
 
+    const $errorDisplay = $(".err-msg");
+    $errorDisplay.empty().hide();
+
     const $form = $("#postForm");
-    const editorContent = editor.getMarkdown(); // Get editor content
+    const editorContent = editor.getMarkdown();
+    // Store content before submission
+    lastEditorContent = editorContent;
 
-    // Create a FormData object
-    const formData = new FormData($form[0]); // jQuery form to DOM element
-    formData.append("content", editorContent); // Add editor content to the form data
+    const formData = new FormData($form[0]);
+    formData.append("content", editorContent);
 
-    const submitUrl = $form.data("submit-url"); // Get the submit URL
+    const submitUrl = $form.data("submit-url");
     const successUrl = $form.data("submit-successurl");
 
     $.ajax({
@@ -33,24 +49,35 @@ $(document).ready(function () {
       data: formData,
       contentType: false,
       processData: false,
-      success: function (response) {
-        console.log("Success:", response);
+      success: function (response, status, xhr) {
+        updateCsrfToken(xhr);
+
         if (response.success) {
-          const msg = response.message;
-
-          alert(msg);
-
+          alert(response.message);
           $("#postForm")[0].reset();
-
+          editor.setHTML(""); // Clear editor on success
           window.location.href = successUrl;
         } else {
-          alert("Failed to create post.");
+          const display = $(".err-msg");
+          const errors = response.message;
+          window.scrollTo(0, 0);
+
+          for (var key in errors) {
+            display.append("<p>" + errors[key] + "</p>");
+          }
+          display.show();
+          
+          // Restore editor content on validation failure
+          editor.setMarkdown(lastEditorContent);
         }
       },
       error: function (xhr, status, error) {
-        console.error("Error:", error);
+        updateCsrfToken(xhr);
         alert("An error occurred: " + error);
-      },
+        
+        // Restore editor content on error
+        editor.setMarkdown(lastEditorContent);
+      }
     });
   });
 });

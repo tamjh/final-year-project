@@ -4,6 +4,9 @@ namespace App\Controllers\CoordinatorController;
 
 use App\Controllers\BaseController;
 use App\Models\Announcement;
+use App\Validation\AnnouncementValidation;
+use Config\Services;
+
 
 class DashboardController extends BaseController
 {
@@ -13,6 +16,7 @@ class DashboardController extends BaseController
         $data = $announcement->getAnnouncement();
         require_once APPPATH . 'Libraries/Parsedown.php';
         $parsedown = new \Parsedown();
+        $parsedown->setSafeMode(true);
         foreach ($data as &$post) {
             $post['ann_detail'] = $parsedown->text($post['ann_detail']);
         }
@@ -20,7 +24,8 @@ class DashboardController extends BaseController
         return view('content/coordinator/index', ['post' => $data, 'length' => $length]);
     }
 
-    public function studentDashboard(){
+    public function studentDashboard()
+    {
         $announcement = new Announcement();
         $data = $announcement->getStudentAnnouncement();
         require_once APPPATH . 'Libraries/Parsedown.php';
@@ -45,49 +50,67 @@ class DashboardController extends BaseController
         return view('content/coordinator/new_post', ['annContent' => $announcementContent, 'data' => $data, 'action' => $action]);
     }
 
-    public function submitPost(){
-//        $data = [
-//            'title' => $this->request->getPost('post-title'),
-//            'audience' => $this->request->getPost('post-audience'),
-//            'content' => $this->request->getPost('content'),
-//        ];
-//
-//        return $this->response->setJSON(['success' => true, 'message' => 'Post created successfully', 'data' => $data]);
-        $data = [
-            'ann_id' => $this->request->getPost('post_id'),
-            'ann_title' => $this->request->getPost('post-title'),
-            'ann_view' => $this->request->getPost('post-audience'),
-            'ann_detail' => $this->request->getPost('content'),
-        ];
-        $action = $this->request->getPost('action');
-        //semester 2 增加validation
-        //。。。。。。。。。。。
-        $announcement = new Announcement();
+    public function submitPost()
+{
+    $validation = \Config\Services::validation();
+    $request = new AnnouncementValidation();
+    $data = [
+        'ann_id' => $this->request->getPost('post_id'),
+        'ann_title' => $this->request->getPost('post-title'),
+        'ann_view' => $this->request->getPost('post-audience'),
+        'ann_detail' => $this->request->getPost('content'),
+    ];
+    $action = $this->request->getPost('action');
 
-        if($action == "insert"){
-            $announcement->updateAnnouncement($data['ann_id'], $data);
-            return $this->response->setJSON(['success' => true, 'message' => 'Post updated successfully', 'data' => $data]);
+    // Set the validation rules and messages
+    Services::validation()->setRules($request->getRules(), $request->getMessages());
 
-        }else{
-            $announcement->insert($data);
-            return $this->response->setJSON(['success' => true, 'message' => 'Post created successfully', 'data' => $data]);
-        }
-
+    // Run the validation
+    if (!Services::validation()->run($data)) {
+        $response = $this->response->setJSON([
+            'success' => false,
+            'message' => Services::validation()->getErrors(),
+        ]);
+        // Add new CSRF token to response header
+        $response->setHeader('X-CSRF-TOKEN', csrf_hash());
+        return $response;
     }
 
-    public function editPost(){
+    $announcement = new Announcement();
+
+    if ($action == "insert") {
+        $announcement->updateAnnouncement($data['ann_id'], $data);
+        $response = $this->response->setJSON([
+            'success' => true,
+            'message' => 'Post updated successfully',
+            'data' => $data
+        ]);
+    } else {
+        $announcement->insert($data);
+        $response = $this->response->setJSON([
+            'success' => true,
+            'message' => 'Post created successfully',
+            'data' => $data
+        ]);
+    }
+
+    // Add new CSRF token to response header
+    $response->setHeader('X-CSRF-TOKEN', csrf_hash());
+    return $response;
+}
+
+    public function editPost()
+    {
         print_r("Edit Post");
     }
 
-    public function deletePost(){
+    public function deletePost()
+    {
         $id = $this->request->getPost('ann_id');
         $announcement = new Announcement();
         $res = $announcement->deleteAnnouncement($id);
-        if($res){
+        if ($res) {
             return redirect()->back()->with('success', 'Post deleted successfully');
         }
     }
-
-
 }
-
