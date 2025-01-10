@@ -18,7 +18,7 @@ https://cdn.jsdelivr.net/npm/@toast-ui/editor@3.2.2/dist/toastui-editor.min.css
             <?= csrf_field() ?>
 
             <?php if(isset($data['ann_id'])): ?>
-                <input type="hidden" name="action" value="insert">
+                <input type="hidden" name="action" value="update">
                 <input type="hidden" name="post_id" value="<?= $data['ann_id'] ?>">
             <?php endif; ?>
 

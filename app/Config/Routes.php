@@ -21,67 +21,113 @@ $routes->group('', function ($routes) {
 });
 
 $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
-    // Routes for coordinator
+    /**
+     * ----------------------------------------------------
+     *                    COORDINATOR                     |
+     * ----------------------------------------------------
+     */
     $routes->group('coordinator', function ($routes) {
         $routes->get('/', 'Home::coordinator', ['as' => 'coordinatorHome']);
-//        dashboard module
+        /***************************
+         *  dashboard management
+         * *************************
+         */
         $routes->get('dashboard', [\App\Controllers\CoordinatorController\DashboardController::class, 'dashboard'], ['as' => 'coordinatorDashboard']);
         $routes->post('deleteAnnouncement', [\App\Controllers\CoordinatorController\DashboardController::class, 'deletePost'], ['as' => 'deleteAnnouncement']);
-// Optional parameter
+//          new post
         $routes->get('posting', 'CoordinatorController\DashboardController::newPost', ['as' => 'posting']);
+        //  edit post
         $routes->get('postingWithId/(:num)', 'CoordinatorController\DashboardController::newPost/$1   ', ['as' => 'postingWithId']);
-
+//          submit post
         $routes->post('posting', [\App\Controllers\CoordinatorController\DashboardController::class, 'submitPost'], ['as' => 'submitPosting']);
 
-//        student list module
+        /***************************
+         *  student management
+         * *************************
+         */
         $routes->get('undergraduate_list', [\App\Controllers\CoordinatorController\undergraduateController::class, 'index'], ['as' => 'undergraduateList']);
 
-//        supervisor list module
+        /***************************
+         *  supervisor management
+         * *************************
+         */
         $routes->get('lecturer_list', [\App\Controllers\CoordinatorController\LecturerController::class, 'index'], ['as' => 'coor_lecturerList']);
         $routes->post('create_single', [\App\Controllers\CoordinatorController\LecturerController::class, 'createSingle'], ['as' => 'createSingle']);
         $routes->post('create_batch', [\App\Controllers\CoordinatorController\LecturerController::class, 'createBatch'], ['as' => 'createBatch']);
     });
 
-    // Routes for Student
+    /**
+     * ----------------------------------------------------
+     *                    STUDENT                         |
+     * ----------------------------------------------------
+     */
     $routes->group('student', function ($routes) {
-//        dashboard module
+        /***************************
+         *  dashboard management
+         * *************************
+         */
         $routes->get('/', 'Home::student', ['as' => 'studentHome']);
         //Display announcement
         $routes->get('announcement/(:num)', [\App\Controllers\StudentController\StudentAnnouncmentController::class, 'index'], ['as' => 'studentAnnouncement']);
 
-//        profile module
+        /***************************
+         *  profile management
+         * *************************
+         */
         $routes->get('profile', [\App\Controllers\StudentController\StudentProfileController::class, 'studentProfile'] ,['as' => 'studentProfile']);
         $routes->post('update_student_avatar', [\App\Controllers\StudentController\StudentProfileController::class, 'updateStudentAvatar'], ['as' => 'updateStudentAvatar']);
         $routes->post('update_student_profile', [\App\Controllers\StudentController\StudentProfileController::class, 'updateStudentProfile'], ['as' => 'updateStudentProfile']);
 
-//        proposal module
+        /***************************
+         *  proposal management
+         * *************************
+         */
         $routes->get('proposal', [\App\Controllers\StudentController\ProposalController::class, 'index'], ['as' => 'proposal']);
         $routes->post('submit_proposal', [\App\Controllers\StudentController\ProposalController::class, 'submitProposal'], ['as' => 'submitProposal']);
         $routes->delete('delete_proposal', [\App\Controllers\StudentController\ProposalController::class, 'deleteProposal'], ['as' => 'deleteProposal']);
 
-//        supervisor module / application module
+        /*************************************************
+         *  supervisor management / application module
+         * **********************************************
+         */
         $routes->get('lecturer_list', [\App\Controllers\StudentController\ApplicationController::class, 'index'], ['as' => 'stu_lecturerList']);
         $routes->get('lecturer/(:num)', [\App\Controllers\StudentController\ApplicationController::class, 'lecturerDetail'], ['as' => 'lecturerDetail']);
         $routes->get('student_application', [\App\Controllers\StudentController\ApplicationController::class, 'undergraduateApplication'], ['as' => 'undergraduateApplication']);
         $routes->get('result', [\App\Controllers\StudentController\ApplicationController::class, 'applicationDetail'], ['as' => 'applicationDetail']);
     });
 
-    // Routes for Supervisor
+    /**
+     * ----------------------------------------------------
+     *                    SUPERVISOR                      |
+     * ----------------------------------------------------
+     */
     $routes->group('supervisor', function ($routes) {
-        //dashboard module
+        /***************************
+         *  dashboard management
+         * *************************
+         */
         $routes->get('/', 'Home::supervisor', ['as' => 'supervisorHome']);
         $routes->get('announcement/(:num)', [\App\Controllers\SupervisorController\SupervisorAnnouncementController::class, 'index'], ['as' => 'supervisorAnnouncement']);
 
-        // profile module
+        /***************************
+         *  profile management
+         * *************************
+         */
         $routes->get('profile', [\App\Controllers\SupervisorController\SVProfileController::class, "svProfile"], ['as' => 'supervisorProfile']);
         $routes->post('update_sv_avatar', [\App\Controllers\SupervisorController\SVProfileController::class, "updateSVAvatar"], ['as' => 'updateSVAvatar']);
         $routes->post('update_sv_profile', [\App\Controllers\SupervisorController\SVProfileController::class, "updateSVProfile"], ['as' => 'updateSVProfile']);
 
-        //application module
+        /***************************
+         *  application management
+         * *************************
+         */
         $routes->get('application', [\App\Controllers\SupervisorController\SVApplicationController::class, 'index'], ['as' => 'applicationList']);
         $routes->get('stu/(:num)', [\App\Controllers\SupervisorController\SVApplicationController::class, 'studentDetail'], ['as' => 'studentDetail']);
 
-        //accepted student
+        /********************************
+         *  accepted student management
+         * ******************************
+         */
         $routes->get('accepted', [\App\Controllers\SupervisorController\AcceptedStudentController::class, 'index'], ['as' => 'acceptedStudentList']);
     });
 });

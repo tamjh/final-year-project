@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use CodeIgniter\Model;
 use App\Models\UsersModel;
+use CodeIgniter\Model;
 
 class Supervisor extends Model
 {
@@ -78,6 +78,17 @@ class Supervisor extends Model
 
     public function getAllSV(){
         return $this->findAll();
+    }
+
+    public function getAllSVEmails(){
+        $svs = $this->findAll();
+        $user = new UsersModel();
+        $svEmail = [];
+        foreach ($svs as $sv) {
+            $users = $user->getUser($sv['user_id']);
+            $svEmail[] = $users['user_email'];
+        }
+        return $svEmail;
     }
 
 }

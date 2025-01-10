@@ -94,4 +94,15 @@ class Student extends Model
     public function getAllStudent(){
         return $this->findAll();
     }
+
+    public function getAllStudentEmail(){
+        $students = $this->findAll();
+        $user = new UsersModel();
+        $studentEmail = [];
+        foreach ($students as $student) {
+            $users = $user->getUser($student['user_id']);
+            $studentEmail[] = $users['user_email'];
+        }
+        return $studentEmail;
+    }
 }

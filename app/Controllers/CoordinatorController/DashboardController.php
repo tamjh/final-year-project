@@ -4,9 +4,12 @@ namespace App\Controllers\CoordinatorController;
 
 use App\Controllers\BaseController;
 use App\Models\Announcement;
+use App\Models\Student;
+use App\Models\Supervisor;
 use App\Validation\AnnouncementValidation;
 use Config\Services;
 
+helper("notification");
 
 class DashboardController extends BaseController
 {
@@ -51,53 +54,78 @@ class DashboardController extends BaseController
     }
 
     public function submitPost()
-{
-    $validation = \Config\Services::validation();
-    $request = new AnnouncementValidation();
-    $data = [
-        'ann_id' => $this->request->getPost('post_id'),
-        'ann_title' => $this->request->getPost('post-title'),
-        'ann_view' => $this->request->getPost('post-audience'),
-        'ann_detail' => $this->request->getPost('content'),
-    ];
-    $action = $this->request->getPost('action');
+    {
+        $validation = \Config\Services::validation();
+        $request = new AnnouncementValidation();
+        $data = [
+            'ann_id' => $this->request->getPost('post_id'),
+            'ann_title' => $this->request->getPost('post-title'),
+            'ann_view' => $this->request->getPost('post-audience'),
+            'ann_detail' => $this->request->getPost('content'),
+        ];
+        $action = $this->request->getPost('action') ?? "insert";
 
-    // Set the validation rules and messages
-    Services::validation()->setRules($request->getRules(), $request->getMessages());
+        // Set the validation rules and messages
+        Services::validation()->setRules($request->getRules(), $request->getMessages());
 
-    // Run the validation
-    if (!Services::validation()->run($data)) {
-        $response = $this->response->setJSON([
-            'success' => false,
-            'message' => Services::validation()->getErrors(),
-        ]);
+        // Run the validation
+        if (!Services::validation()->run($data)) {
+            $response = $this->response->setJSON([
+                'success' => false,
+                'message' => Services::validation()->getErrors(),
+            ]);
+            // Add new CSRF token to response header
+            $response->setHeader('X-CSRF-TOKEN', csrf_hash());
+            return $response;
+        }
+
+        $announcement = new Announcement();
+
+        if ($action == "update") {
+            $announcement->updateAnnouncement($data['ann_id'], $data);
+            $response = $this->response->setJSON([
+                'success' => true,
+                'message' => 'Post updated successfully',
+                'data' => $data
+            ]);
+        } else {
+            $announcement->insert($data);
+
+//            if ($data['ann_view'] == 1) {
+//                $students = new Student();
+//                $emails = $students->getAllStudentEmail();
+//                $failedEmails = [];
+//
+//                foreach ($emails as $email) {
+//                    if (!sendEmails($email, $data['ann_title'], $data['ann_detail'])) {
+//                        log_message('error', 'Failed to send email to: ' . $email);
+//                        $failedEmails[] = $email;
+//                    }
+//                }
+//
+//                if (!empty($failedEmails)) {
+//                    // Handle failed emails - maybe add to a retry queue or notify admin
+//                    log_message('error', 'Failed to send emails to: ' . implode(', ', $failedEmails));
+//                }
+//            } elseif ($data['ann_view'] == 2) {
+//                $svs = new Supervisor();
+//                $emails = $svs->getAllSVEmails();
+//                foreach ($emails as $email) {
+//                    sendEmails($email, $data['ann_title'], $data['ann_detail']);
+//                }
+//            }
+
+            $response = $this->response->setJSON([
+                'success' => true,
+                'message' => 'Post created successfully',
+                'data' => $data
+            ]);
+        }
+
         // Add new CSRF token to response header
         $response->setHeader('X-CSRF-TOKEN', csrf_hash());
         return $response;
     }
-
-    $announcement = new Announcement();
-
-    if ($action == "insert") {
-        $announcement->updateAnnouncement($data['ann_id'], $data);
-        $response = $this->response->setJSON([
-            'success' => true,
-            'message' => 'Post updated successfully',
-            'data' => $data
-        ]);
-    } else {
-        $announcement->insert($data);
-        $response = $this->response->setJSON([
-            'success' => true,
-            'message' => 'Post created successfully',
-            'data' => $data
-        ]);
-    }
-
-    // Add new CSRF token to response header
-    $response->setHeader('X-CSRF-TOKEN', csrf_hash());
-    return $response;
-}
 
     public function editPost()
     {
