@@ -1,372 +1,0 @@
-INFO - 2025-01-04 13:31:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 13:32:15 --> CSRF token verified.
-INFO - 2025-01-04 13:32:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 13:32:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 13:32:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 13:32:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 13:33:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 13:34:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 13:34:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 13:34:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 13:34:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 13:35:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 13:35:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 13:35:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 13:36:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 13:36:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 13:36:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 13:36:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 13:36:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 13:38:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 13:39:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 13:40:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 13:41:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 13:41:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 13:41:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 13:41:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 13:41:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 13:41:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 13:41:57 --> CSRF token verified.
-INFO - 2025-01-04 13:41:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 13:41:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 13:41:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 13:43:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 13:43:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 13:43:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 13:55:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 14:02:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 14:03:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 14:03:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:18:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:18:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:19:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:19:27 --> CSRF token verified.
-INFO - 2025-01-04 16:19:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:19:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:19:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:19:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:20:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:21:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:22:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:22:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:23:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:23:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:24:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:24:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:25:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:25:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:26:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:27:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:28:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:28:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:30:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:30:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:31:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:42:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-CRITICAL - 2025-01-04 16:42:18 --> CodeIgniter\Security\Exceptions\SecurityException: The action you requested is not allowed.
-[Method: POST, Route: coordinator/create_single]
-in SYSTEMPATH\Security\Security.php on line 262.
- 1 SYSTEMPATH\Security\Security.php(262): CodeIgniter\Security\Exceptions\SecurityException::forDisallowedAction()
- 2 SYSTEMPATH\Filters\CSRF.php(52): CodeIgniter\Security\Security->verify(Object(CodeIgniter\HTTP\IncomingRequest))
- 3 SYSTEMPATH\Filters\Filters.php(203): CodeIgniter\Filters\CSRF->before(Object(CodeIgniter\HTTP\IncomingRequest), null)
- 4 SYSTEMPATH\Filters\Filters.php(184): CodeIgniter\Filters\Filters->runBefore([...])
- 5 SYSTEMPATH\CodeIgniter.php(481): CodeIgniter\Filters\Filters->run('coordinator/create_single', 'before')
- 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
- 7 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
- 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
- 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
-10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
-CRITICAL - 2025-01-04 16:42:59 --> CodeIgniter\Security\Exceptions\SecurityException: The action you requested is not allowed.
-[Method: POST, Route: coordinator/create_single]
-in SYSTEMPATH\Security\Security.php on line 262.
- 1 SYSTEMPATH\Security\Security.php(262): CodeIgniter\Security\Exceptions\SecurityException::forDisallowedAction()
- 2 SYSTEMPATH\Filters\CSRF.php(52): CodeIgniter\Security\Security->verify(Object(CodeIgniter\HTTP\IncomingRequest))
- 3 SYSTEMPATH\Filters\Filters.php(203): CodeIgniter\Filters\CSRF->before(Object(CodeIgniter\HTTP\IncomingRequest), null)
- 4 SYSTEMPATH\Filters\Filters.php(184): CodeIgniter\Filters\Filters->runBefore([...])
- 5 SYSTEMPATH\CodeIgniter.php(481): CodeIgniter\Filters\Filters->run('coordinator/create_single', 'before')
- 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
- 7 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
- 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
- 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
-10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
-INFO - 2025-01-04 16:43:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:43:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:43:12 --> CSRF token verified.
-INFO - 2025-01-04 16:43:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:43:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:43:25 --> CSRF token verified.
-INFO - 2025-01-04 16:43:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:44:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:50:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:51:23 --> CSRF token verified.
-INFO - 2025-01-04 16:51:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-CRITICAL - 2025-01-04 16:51:23 --> CodeIgniter\Database\Exceptions\DataException: There is no data to insert.
-[Method: POST, Route: coordinator/create_single]
-in SYSTEMPATH\BaseModel.php on line 826.
- 1 SYSTEMPATH\BaseModel.php(826): CodeIgniter\Database\Exceptions\DataException::forEmptyDataset('insert')
- 2 SYSTEMPATH\Model.php(802): CodeIgniter\BaseModel->insert([], true)
- 3 APPPATH\Models\UsersModel.php(40): CodeIgniter\Model->insert(Object(App\Models\UsersModel))
- 4 APPPATH\Controllers\CoordinatorController\LecturerController.php(40): App\Models\UsersModel->registerSV(Object(App\Models\UsersModel))
- 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\LecturerController->createSingle()
- 6 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\LecturerController))
- 7 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
- 8 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
- 9 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
-10 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
-11 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
-INFO - 2025-01-04 16:52:00 --> CSRF token verified.
-INFO - 2025-01-04 16:52:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-CRITICAL - 2025-01-04 16:52:00 --> CodeIgniter\Database\Exceptions\DataException: There is no data to insert.
-[Method: POST, Route: coordinator/create_single]
-in SYSTEMPATH\BaseModel.php on line 826.
- 1 SYSTEMPATH\BaseModel.php(826): CodeIgniter\Database\Exceptions\DataException::forEmptyDataset('insert')
- 2 SYSTEMPATH\Model.php(802): CodeIgniter\BaseModel->insert([], true)
- 3 APPPATH\Models\UsersModel.php(40): CodeIgniter\Model->insert(Object(App\Models\UsersModel))
- 4 APPPATH\Controllers\CoordinatorController\LecturerController.php(40): App\Models\UsersModel->registerSV(Object(App\Models\UsersModel))
- 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\LecturerController->createSingle()
- 6 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\LecturerController))
- 7 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
- 8 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
- 9 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
-10 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
-11 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
-INFO - 2025-01-04 16:52:29 --> CSRF token verified.
-INFO - 2025-01-04 16:52:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-CRITICAL - 2025-01-04 16:52:29 --> CodeIgniter\Database\Exceptions\DataException: There is no data to insert.
-[Method: POST, Route: coordinator/create_single]
-in SYSTEMPATH\BaseModel.php on line 826.
- 1 SYSTEMPATH\BaseModel.php(826): CodeIgniter\Database\Exceptions\DataException::forEmptyDataset('insert')
- 2 SYSTEMPATH\Model.php(802): CodeIgniter\BaseModel->insert([], true)
- 3 APPPATH\Models\UsersModel.php(40): CodeIgniter\Model->insert(Object(App\Models\UsersModel))
- 4 APPPATH\Controllers\CoordinatorController\LecturerController.php(40): App\Models\UsersModel->registerSV(Object(App\Models\UsersModel))
- 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\LecturerController->createSingle()
- 6 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\LecturerController))
- 7 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
- 8 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
- 9 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
-10 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
-11 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
-INFO - 2025-01-04 16:52:37 --> CSRF token verified.
-INFO - 2025-01-04 16:52:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-CRITICAL - 2025-01-04 16:52:37 --> CodeIgniter\Database\Exceptions\DataException: There is no data to insert.
-[Method: POST, Route: coordinator/create_single]
-in SYSTEMPATH\BaseModel.php on line 826.
- 1 SYSTEMPATH\BaseModel.php(826): CodeIgniter\Database\Exceptions\DataException::forEmptyDataset('insert')
- 2 SYSTEMPATH\Model.php(802): CodeIgniter\BaseModel->insert([], true)
- 3 APPPATH\Models\UsersModel.php(40): CodeIgniter\Model->insert(Object(App\Models\UsersModel))
- 4 APPPATH\Controllers\CoordinatorController\LecturerController.php(40): App\Models\UsersModel->registerSV(Object(App\Models\UsersModel))
- 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\LecturerController->createSingle()
- 6 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\LecturerController))
- 7 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
- 8 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
- 9 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
-10 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
-11 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
-INFO - 2025-01-04 16:53:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:53:20 --> CSRF token verified.
-INFO - 2025-01-04 16:53:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-CRITICAL - 2025-01-04 16:53:20 --> CodeIgniter\Database\Exceptions\DataException: There is no data to insert.
-[Method: POST, Route: coordinator/create_single]
-in SYSTEMPATH\BaseModel.php on line 826.
- 1 SYSTEMPATH\BaseModel.php(826): CodeIgniter\Database\Exceptions\DataException::forEmptyDataset('insert')
- 2 SYSTEMPATH\Model.php(802): CodeIgniter\BaseModel->insert([], true)
- 3 APPPATH\Models\UsersModel.php(40): CodeIgniter\Model->insert(Object(App\Models\UsersModel))
- 4 APPPATH\Controllers\CoordinatorController\LecturerController.php(40): App\Models\UsersModel->registerSV(Object(App\Models\UsersModel))
- 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\LecturerController->createSingle()
- 6 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\LecturerController))
- 7 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
- 8 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
- 9 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
-10 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
-11 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
-INFO - 2025-01-04 16:53:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:53:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:53:34 --> CSRF token verified.
-INFO - 2025-01-04 16:53:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-CRITICAL - 2025-01-04 16:53:35 --> CodeIgniter\Database\Exceptions\DataException: There is no data to insert.
-[Method: POST, Route: coordinator/create_single]
-in SYSTEMPATH\BaseModel.php on line 826.
- 1 SYSTEMPATH\BaseModel.php(826): CodeIgniter\Database\Exceptions\DataException::forEmptyDataset('insert')
- 2 SYSTEMPATH\Model.php(802): CodeIgniter\BaseModel->insert([], true)
- 3 APPPATH\Models\UsersModel.php(40): CodeIgniter\Model->insert(Object(App\Models\UsersModel))
- 4 APPPATH\Controllers\CoordinatorController\LecturerController.php(40): App\Models\UsersModel->registerSV(Object(App\Models\UsersModel))
- 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\LecturerController->createSingle()
- 6 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\LecturerController))
- 7 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
- 8 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
- 9 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
-10 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
-11 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
-INFO - 2025-01-04 16:54:24 --> CSRF token verified.
-INFO - 2025-01-04 16:54:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-CRITICAL - 2025-01-04 16:54:24 --> CodeIgniter\Database\Exceptions\DataException: There is no data to insert.
-[Method: POST, Route: coordinator/create_single]
-in SYSTEMPATH\BaseModel.php on line 826.
- 1 SYSTEMPATH\BaseModel.php(826): CodeIgniter\Database\Exceptions\DataException::forEmptyDataset('insert')
- 2 SYSTEMPATH\Model.php(802): CodeIgniter\BaseModel->insert([], true)
- 3 APPPATH\Models\Supervisor.php(32): CodeIgniter\Model->insert(Object(App\Models\Supervisor))
- 4 APPPATH\Controllers\CoordinatorController\LecturerController.php(50): App\Models\Supervisor->registerSV(Object(App\Models\Supervisor))
- 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\LecturerController->createSingle()
- 6 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\LecturerController))
- 7 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
- 8 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
- 9 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
-10 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
-11 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
-INFO - 2025-01-04 16:54:40 --> CSRF token verified.
-INFO - 2025-01-04 16:54:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:54:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:56:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:56:46 --> CSRF token verified.
-INFO - 2025-01-04 16:56:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:56:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:56:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:57:04 --> CSRF token verified.
-INFO - 2025-01-04 16:57:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:57:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:57:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:57:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-CRITICAL - 2025-01-04 16:57:50 --> ErrorException: Trying to access array offset on value of type null
-[Method: GET, Route: supervisor/profile]
-in APPPATH\Models\Supervisor.php on line 43.
- 1 APPPATH\Models\Supervisor.php(43): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Trying to access array offset on value of type null', 'C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\app\\Models\\Supervisor.php', 43)
- 2 APPPATH\Controllers\SupervisorController\SVProfileController.php(17): App\Models\Supervisor->SVProfile('14')
- 3 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\SupervisorController\SVProfileController->svProfile()
- 4 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\SupervisorController\SVProfileController))
- 5 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
- 6 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
- 7 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
- 8 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
- 9 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
-INFO - 2025-01-04 16:57:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:57:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:57:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:59:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:59:11 --> CSRF token verified.
-INFO - 2025-01-04 16:59:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 16:59:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 17:00:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 17:01:03 --> CSRF token verified.
-INFO - 2025-01-04 17:01:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 17:01:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 17:01:17 --> CSRF token verified.
-INFO - 2025-01-04 17:01:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 17:01:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 17:01:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 17:01:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 17:01:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 17:01:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 17:03:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 17:03:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-CRITICAL - 2025-01-04 17:03:28 --> CodeIgniter\Security\Exceptions\SecurityException: The action you requested is not allowed.
-[Method: POST, Route: coordinator/create_batch]
-in SYSTEMPATH\Security\Security.php on line 262.
- 1 SYSTEMPATH\Security\Security.php(262): CodeIgniter\Security\Exceptions\SecurityException::forDisallowedAction()
- 2 SYSTEMPATH\Filters\CSRF.php(52): CodeIgniter\Security\Security->verify(Object(CodeIgniter\HTTP\IncomingRequest))
- 3 SYSTEMPATH\Filters\Filters.php(203): CodeIgniter\Filters\CSRF->before(Object(CodeIgniter\HTTP\IncomingRequest), null)
- 4 SYSTEMPATH\Filters\Filters.php(184): CodeIgniter\Filters\Filters->runBefore([...])
- 5 SYSTEMPATH\CodeIgniter.php(481): CodeIgniter\Filters\Filters->run('coordinator/create_batch', 'before')
- 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
- 7 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
- 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
- 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
-10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
-CRITICAL - 2025-01-04 17:03:37 --> CodeIgniter\Security\Exceptions\SecurityException: The action you requested is not allowed.
-[Method: POST, Route: coordinator/create_batch]
-in SYSTEMPATH\Security\Security.php on line 262.
- 1 SYSTEMPATH\Security\Security.php(262): CodeIgniter\Security\Exceptions\SecurityException::forDisallowedAction()
- 2 SYSTEMPATH\Filters\CSRF.php(52): CodeIgniter\Security\Security->verify(Object(CodeIgniter\HTTP\IncomingRequest))
- 3 SYSTEMPATH\Filters\Filters.php(203): CodeIgniter\Filters\CSRF->before(Object(CodeIgniter\HTTP\IncomingRequest), null)
- 4 SYSTEMPATH\Filters\Filters.php(184): CodeIgniter\Filters\Filters->runBefore([...])
- 5 SYSTEMPATH\CodeIgniter.php(481): CodeIgniter\Filters\Filters->run('coordinator/create_batch', 'before')
- 6 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
- 7 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
- 8 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
- 9 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
-10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
-INFO - 2025-01-04 17:03:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 17:03:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 17:04:02 --> CSRF token verified.
-INFO - 2025-01-04 17:04:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 17:04:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 17:09:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 17:09:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 17:11:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 17:49:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 17:49:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 17:49:45 --> CSRF token verified.
-INFO - 2025-01-04 17:49:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 17:49:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 17:49:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 17:50:14 --> CSRF token verified.
-INFO - 2025-01-04 17:50:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-CRITICAL - 2025-01-04 17:50:14 --> Error: Call to undefined method PhpOffice\PhpSpreadsheet\IOFactory::loadFromString()
-[Method: POST, Route: coordinator/create_batch]
-in APPPATH\Controllers\CoordinatorController\LecturerController.php on line 65.
- 1 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\LecturerController->createBatch()
- 2 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\LecturerController))
- 3 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
- 4 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
- 5 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
- 6 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
- 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
-INFO - 2025-01-04 18:03:00 --> CSRF token verified.
-INFO - 2025-01-04 18:03:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-CRITICAL - 2025-01-04 18:03:00 --> PhpOffice\PhpSpreadsheet\Reader\Exception: Failed to load content as a DOM Document
-[Method: POST, Route: coordinator/create_batch]
-in VENDORPATH\phpoffice\phpspreadsheet\src\PhpSpreadsheet\Reader\Html.php on line 826.
- 1 APPPATH\Controllers\CoordinatorController\LecturerController.php(67): PhpOffice\PhpSpreadsheet\Reader\Html->loadFromString('PK' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '!' . "\0" . 'bÓùh^' . "\0" . '' . "\0" . 'ê' . "\0" . '' . "\0" . '' . "\0" . '[Content_Types].xml ¢(†' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '¨îÀN√0E˜H¸C‰-J‹≤@5ÌÇ«*Q>¿ƒì∆™c[ûiiˇûâ˚B°j7±œ‹{2ÒÕh≤nm∂Çà∆ªRãÅ»¿U^7/≈«Ï%øírZYÔ†@1__çfõ' . "\0" . 'òq∑√R4D·AJ¨h>Ä„ù⁄«Vﬂ∆π™Z®9»€¡‡NVﬁ8 ©”„—‘ji){^Û„-Iã"{‹v^•P!XS)bRπr˙óKæs(∏3’`cﬁ0ÜêΩ›Œﬂªæ7M4≤©äÙ™Z∆êk+ø|\\|zø(éãÙP˙∫6h_-[û@Å!Ç“ÿ' . "\0" . 'Pkã¥≠2nœ}ƒ?£LÀ¬ ›˚%·ƒﬂd∫ûèêdN"m,‡•«ûDO97*Ç~ß»…∏8¿OÌc|n¶—‰E¯ˇˆÈ∫Û¿B…¿!$}áÌ‡»È;{Ï–Â[ÉÓÒñÈ2˛' . "\0" . '' . "\0" . 'ˇˇ' . "\0" . 'PK' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '!' . "\0" . 'µU0#Ù' . "\0" . '' . "\0" . '' . "\0" . 'L' . "\0" . '' . "\0" . '' . "\0" . '_rels/.rels ¢(†' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '¨íMO√0ÜÔH¸á»˜’›êBKwAHª!T~ÄI‹µç£$›ø\'TÉGΩ~¸ €›<çÍ»!ˆ‚4¨ã;#∂w≠Üó˙qu*&rñFq¨·ƒv’ı’ˆôGJy(vΩè*´∏®°K…ﬂ#F”ÒD±œ.W	•Ü=ôÅZ∆MYﬁb¯Æ’BSÌ≠Ü∞∑7†Íìœõ◊ñ¶È?à9LÏ“ô»sbgŸÆ|»l!ı˘USh9i∞bûr:"y_dl¿ÛDõø˝|-Nú»R"4¯2œG«%†ıZ¥4ÒÀùyƒ7	√´»…Çã®ﬁ' . "\0" . '' . "\0" . 'ˇˇ' . "\0" . 'PK' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '!' . "\0" . 'ºı?º}' . "\0" . '' . "\0" . '¬' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . 'xl/workbook.xml¨Umoõ:˛>iˇÒùbÉI*ù^¥NÌT•Yª+U™\\päU¿ô1M™jˇ}«“vôÆrª%vl?ÁúÁé?m™“xd≤·¢M|ÑLÉ’ô»y}öﬂ©51çF—:ß•®Yh>±∆¸tÚÒ√ÒZ»á;!' . "\0" . '®õ–,îZ∂›d´hs$V¨Üì•êU∞î˜v≥íåÊM¡ò™J€AhdWî◊fè»C0ƒr…3ã¨≠X≠z…J™Ä~SU3†UŸ!pïÌ  Dµà;^rı‘ÅöFïß˜µêÙÆ∑7ÿ36æ#¯aÉ3‹G{WU<ì¢Ku–vOzœålåﬂÑ`≥É√êà-Ÿ#◊9‹±í£w≤Ì∞F/`˝5iuZ	 xÔDÛv‹Û‰x…Kv’K◊†´’WZÈLï¶Q“F%9W,Õ1,≈öΩŸêÌj÷ÚNùâ„åM˚d\'Ái‰lI€R-@»<"«EH[Ç0¶•b≤¶äE¢V†√≠_´π;*(‹ò≥-ó
-Ùæ¬H≥Äﬁ5TF+À–åÇõo∏ÛÖ◊ü≈M,÷u)†¿n^)ìÓó¡–&Õ¥√6x‹≥ÍˇˇÓ=êì¡†ø%¯üA.È#dÚûoˆBé›€:ìæ}ˆí8rR/∂∆ÿÛ-ªâ5•3+ä\\ë9æÎ¸g‰(»mU±M∂ÜMô›;:ßõ·£†Â˘çg¥˝Xz˛mŒ~jáu[ª‚l›º»B/çÕ5Øs±Mó@W|VÜBYwG◊<WÖÚ†?Ù{üø/Ä/F>!ö≤£yÖÊs?uì±Â˚àXƒÛ∞Â«$±“ƒù‚d:A)Ò;>ˆ+B]˚b›l‘ù‰/uK≈–ßı‹Öÿ4d†Ôêß9ÓR8<ñ—2âÎ©3Ù1DY[∞ç:kT7É∫8–√M«¿ŸBâÎYd‚;÷Ñ∏éëÿIºq\'3OgG∑ˇ‡ˇhÇù»É·Ω¢YT™Ö§ŸºçÊl9£»©w¯æ&;Û&3‰Eí‚‘"ÿG÷l6"ñßÆ7∆qîxÈYÌ˛Úù-hbwO3™Z(O]ô›:–c∫››m.˚çmûﬁT^0èu‹∑Oˇõ·%x_≤ç”´£ØÁãÛmœí≈Ìuz®ÒÙ|O∑üŒÁ”…˜·
-˚èµªÑÎ±ì©=»‰‰' . "\0" . '' . "\0" . '' . "\0" . 'ˇˇ' . "\0" . 'PK' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '!' . "\0" . 'Å>îóÛ' . "\0" . '' . "\0" . '' . "\0" . '∫' . "\0" . '' . "\0" . '' . "\0" . 'xl/_rels/workbook.xml.rels ¢(†' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '¨RMKƒ0Ω˛á0wõvŸt/"ÏUÎ…¥)€&!3~Ùﬂ*∫]X÷K/oÜyÔÕ«v˜5‚ı¡+®äzlÔ;oÕÛÕbÌ≠ÇGÏÍÎ´Ìösπ>í»,û8Ê¯(%á£¶"DÙπ“Ü4jŒ0u2js– MYﬁÀ¥‰Ä˙ÑSÏ≠Ç¥∑∑ ö)fÂˇπC€ˆüÇy—Û	I<y' . "\0" . '—Ë‘!+¯¡EˆÚº¸fMyŒk¡£˙Â´K™5=|Üt á»G)ísÂ¢ôªUÔ·tB˚ )ø€Ú,ÀÙÔf‰…«’ﬂ' . "\0" . '' . "\0" . '' . "\0" . 'ˇˇ' . "\0" . 'PK' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '!' . "\0" . '™ß' . "\0" . '' . "\0" . 'ƒ' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . 'xl/worksheets/sheet1.xmlúìKèõ0«Ôï˙,ﬂ¡º	
-Y%ÕF›[’ÁŸ1C∞Ç1µù«™ÍwÔ' . "\0" . 'õÏJ94Z	`{~ˇœx˛pV9Ç±R∑˝ÄhÖ.eª+ËèÔoJâuº-y£[(Ë3X˙∞¯¯a~“fok' . "\0" . 'Gê–⁄Ç÷Œu9cV‘†∏ıu-ÆT⁄(Ó◊ÏòÌrpRãÇ eäÀñéÑ‹‹√–U%¨µ8(h›1–páÒ€ZvˆBS‚ú‚fË<°Uáà≠l§{†î(ë?ÌZm¯∂¡ºœa¬9|"|„ãÃ0£§§0⁄Í ˘HfcÃ∑Èœÿåqq%›Ê&LòÅ£Ï¯ääﬁR8π≤¢WX¸NXzÖı«eÚÉ,˙gù.£,ﬁƒﬁ*ùÆΩ$]∆ﬁt:õzÎYl¬$|ú≠VÈb^J¨pü1PtÊè Û°~J8Ÿ76q|˚P#§§oœ≠÷˚~„NH¥√Üû»ÖìG¯MS–UÜ˛{–@ÿU·≠}Q€˝≈ê*~h‹W}˙rW;îM¸Ì;%/ü◊`∂(J˚qè∫A~âí˝U√„Á1VY∫∫†ﬁΩ-X∑ë=ãq∞N´_„b¯Çù±8É3éßã≥ü$a§—‰n
-Ve†‡¯B¡≤,ãì8ªüÇ)Ù∏P&~GA˛?6ú ?' . "\0" . '' . "\0" . '' . "\0" . 'ˇˇ' . "\0" . '' . "\0" . '' . "\0" . 'ˇˇîì[É E∑bX@}HZu!ƒöÙÀ6blª˚“Ä~‘C»…‹9√»ıΩÎ∆ZçJÚ·ÒJAIÙSıNÁí$oV®ˆ|˚‘ùnª~$›ÂDÚ÷†√
-‹k∏ù$À8ù$ßÌπÆ πC(d∫‡|C∞aÁV]pärcÇÖD®˜:&|ÎÛ' . "\0" . 'öïÿÏ+H∂kÅÏ,_?xÑTqë2,R[\\ë}H4ÀÄ√˙´¡„ˇΩ.ÜΩé»ÀÅÍ∫äãúêó%ñ^mG≥\\Y,F˝?Ò' . "\0" . '' . "\0" . 'ˇˇ' . "\0" . '' . "\0" . '' . "\0" . 'ˇˇdéﬂ
-Ç0Ö_eÏ~ÈÙßS—`”	]ÙÜÛVìπ®àﬁ=°ªÛùãÔú¥{é ú˚Î0Ì”_FF5ÄëI˙:√ÊPSå&π}È≤XÅ__–úÄ(Äà»u	œ=^ üÚ7v˛Ö¡FËmÑÖ]Úí»Ä' . "\0" . 'ì%·2")£4dRxQæùÌ›±j’±2mù–Y56√ÓéÕ}€≠ŸÍqiÁ·ì∂V_VÍTU+Û%£Fkª¬¸⁄πk3LùRvˇ' . "\0" . '' . "\0" . 'ˇˇ' . "\0" . 'PK' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '!' . "\0" . 'ˆ`¥A∏' . "\0" . '' . "\0" . '"' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . 'xl/theme/theme1.xmlÏZÕè∑ø»ˇ@Ã]÷ÃË{a9–ß7ˆÓz·ï]‰HIîÜ^Œp@Rª+
-Á‘KÅi—KÅﬁz(ähÄπ‰è1`#Mˇà<rFö·ääΩ˛@íbw/3‘Ô=˛ÊΩ««7ès˜ì´ò°"$ÂI◊Ó¯"…åœi≤ÏzO&„J€CR·déOH◊[È}rÔ„èÓ‚ëò êO‰ÓzëRÈAµ*g0åÂûí~[pc∑bYù|	zcV}øYç1M<î‡‘>Z,Ëå†âVÈ›€(1∏Mî‘3&Œ¥jbIÏ¸<–πñ&–f]ÊôÛÀ	πRbX*¯°Î˘Êœ´ﬁª[≈πS{dKrcÛóÀÂÛÛ–Ã)ñ”Ì§˛(l◊É≠~`j7jÎˇ≠>¿≥<i∆•¨3h4˝vòcK†Ï“°ª”
-j6æ§ø∂√9Ë4˚a›“o@ô˛˙Ó3é;£a√¬PÜoÏ‡{~ÿÔ‘,ºe¯Êæ>Íµ¬ëÖ7†à—‰|›lµ€ÕΩÖ,8;t¬;Õ¶ﬂÊ—∞ç.=≈Ç\'j_¨≈¯c' . "\0" . 'h √ä&H≠S≤¿3à‚^™∏DC*SÜ◊Jq¬%˚a@Ë’˝p˚o,é.Ik^¿DÓi>HŒMU◊{' . "\0" . 'ZΩ‰Â7ﬂºx˛ıãÁˇyÒ≈/ûˇ—e§2Uñ‹!Nñeπ˛˛«ˇ˝ıwËøˇ˛€_˛…çóe¸´˛˛’∑ﬂ˝îzXjÖ)^˛˘´W_ıÚ/¯˛_:¥˜ûñ·âN»%zÃcx@c
-õ?ôäõIL"L-	ÅnáÍëä,‡…3ÆOl>êe\\¿˚´g◊≥H¨uÃ¸0ä-‡1Á¨œÖ”' . "\0" . 'ı\\%OV…“=πXïqè1æpÕ=¿âÂ‡—*ÖÙJ]*±hû2ú(º$	QHˇ∆œ	q<›gîZv=¶3¡%_(ÙE}Lù&ô–©HÖ–!ç¡/kApµeõ„ß®œôÎ©á‰¬F¬≤¿ÃA~Bòe∆˚x•pÏR9¡1+¸´»EÚl-fe‹H*Ùí0éFs"•KÊëÄÁ-9˝!ÜƒÊt˚1[«6R(zÓ“yÑ9/#á¸|·8ur¶IT∆~*œ!D1:Â ?Êˆ
-—˜‡úÏu˜SJ,wø><ÅW¶Tà˛e%æºO∏Ω◊lÅâ+ÀÙDle◊û†ŒËËØñVh¬%ûÇû|Í`–Á©eÛÇÙÉ≤ !q÷l«™æOàÑ2I◊5ª)ÚàJ+dœ»íÔ·sºæñx÷8â±ÿß˘ºnÖÓT¿btPxƒfÁe‡	ÖÚ‚≈iîGtîÇ{¥OÎiÑ≠ΩKﬂKwºÆÖÂø7Yc∞.ü›t]Çπ±$ˆ7∂Õ3kÇ"`&ò¢#W∫À˝ÖàﬁWçÿ )∑∞m·(å¨z\'¶…Îäü,ø¸yjüVı∏øKΩ≥/Ø^´rˆ·~ÖµÕØíS€…n‚∫-mnKÔˇæ¥Ÿ∑ñoö€ÇÊ∂†qΩÇ}êÇ¶®a†º)Z=¶ÒÔÌ˚,(cgjÕ»ë4≠	Ø5Û1öûîiLn˚Äió˙y`∑ÿ» ¡’o®äŒ"úB(0]Ã•ÃU/%JπÑ∂ë6˝TrM∑i>≠‚c>œ⁄ù¶ø‰g&îX„~OŸ8¥™TÜn∂ÚAÕoC›∞]öVÎÜÄñΩ	â“d6âöÉDk3¯∫sˆ~Xt,⁄Z˝∆U;¶' . "\0" . 'j[Ø¿{7Ç∑ıÆ◊®gå†#5˙\\˚)sı∆ª⁄9Ô’”˚å… ' . "\0" . '≠≈]Ow4◊Ωèßü.µ7¥E¬8%+õÑÒï)do√ytñ˚Ó?p7ıußp©EOõb≥
-≠ˆáµN"◊rK ôÇ%Ë÷xãŒC3úvΩÙç·2N!x§~˜¬l	á/3%≤ˇ6©%R±å2ãõ¨ì˘\'¶äƒh‹ıÙÛo√Å%&âd‰:∞t©‰BΩ‡~i‰¿Î∂ó…bAf™Ï˜“à∂tv)>KŒ_ç¯€Éµ$_Åªœ¢˘%ö≤ïxå!ƒ≠@{wN%ô´ÁŒ√∂ô¨àøk;Sû˝≠CÆ"cñF8ﬂR Ÿ<ÉõeK«‹mmP∫Àü∫k¬ÈRÔ∞ÔºÌæ~Ø÷ñ+ˆ«N±iZiEoõÓl˙·v˘´bµXeπ˚zŒÌlí™sõx˜ΩøD≠òÃ¢¶ÔÊaù¥ÛQõ⁄{¨JªOsè›∂õÑ”oªıÉ‹ı®’;ƒ¶∞4ÅoŒÀg€|˙í«NW,;Ìf	‹ô“2=∆∑S>_ÁóLfâ&Ûπ.J≥T˛ò,ù_uΩ–U9Êá«y5¿@õöVÿV–YÌŸÇz≥ÀE≥ªŒ ÿkı™-ºïÿ≥nÖMk—E[]mN‘u≠nf÷Àû⁄§ac)∏⁄µ"¥…Ü“9;ÃÕr/‰ô+ïW⁄pÖVÇvΩﬂ˙ç^}6ø›UÍµ∫_i7zµJØ—®£F‡˚·Á@OEq–»æ|√i[Áﬂ?òÒùo ‚ÕÅ◊ùè´‹|„P5ﬁ7ﬂ@·˛o ¿ë@+ı∞*Éa–¨‘√a≥“n’zïAÿÜ=ÿ¥õ„ﬁÁ∫0‡†?é«ç∞“' . "\0" . 'ÆÓ˜ï^ø6®4€£~8Fı°‡|˚πÇ∑ùss[¿•·uÔG' . "\0" . '' . "\0" . '' . "\0" . 'ˇˇ' . "\0" . 'PK' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '!' . "\0" . 'Nmù^Ï' . "\0" . '' . "\0" . '˚' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . 'xl/styles.xmlºV€n„6}/– ¯ÆËbÀµÀã8é–∂¡NÅæ“e·E†®Dﬁ¢ˇﬁ!%EÚn≤Òf—˙≈‚eÜÁÃôrı°=R]1%^Qô©ú…CÇˇºOΩ9Fï!2\'\\Iö‡≠áıØø¨*s‚tw§‘ p!´ç)óæ_eG*Hu•J*a•PZC}´RSíW÷Hp?
-Çô/ì∏ı∞Ÿ%N—uÈeJîƒ∞=„Ãúú/åD∂¸xêJì=®M8%j¬ôéP£˚C‹Ï7ÁñiU©¬\\Å__ÀË∑p˛¬\'Ÿ‡	<øœS˚At∆Ω—ÔÙ4ı5}dV>º^Jö
-e™ñ&¡S' . "\0" . 'jC∞|êÍI¶v	Óv≠W’ÙH8ÃÑÿ_Ø2≈ïF§É»πImw\\óFUËéh≠ûÏﬁÇ∆OÌZd\'ú‰›f¡@' . "\0" . ';È[0-§ıjow˝üˆáÕr˙∞OpöN‹œNw™÷E;"+ÙY´IûÒ©ﬂ‡ú˚ˇ©∫É+à$„|$n;±^A™e
-´®˚æ?ï†¢ÑÇmÖÄ•7w49ÖQ|πA•8Àm6n\\Ót·M›œ∫ŸwLÊ¥°yÇgSÁ}ÿf…%‡æsV‡B˝#gπ#!û{•sh|}πD¿•ùZØ8-0–Ïp¥ˇFïñè2ö√zï3rPípõ‰Ω≈ÿ&Ù∆õ#Ù∂æ¥∫ÓÁ‚`ÈŒ∏–¬·qp.4' . "\0" . '‡=Ó-Zí/sÏ»BË2 ˘Œí¸´8ã_S YãTòè 7\\%∂Ùü†s˜Ÿ∆™@_3öÄ˝ÀFàî%?›’bOuÍÓwöõµu0å6N„a|ÕŸA
-j€#¿sPÔÜf∆›.ó¸1ªñÎàÊ˝qö®)ﬁ‰æŒ∑∑n€Vﬁ5È◊êDˇç/p;àx_∆’°tB¿&Â^à~<¬^I§◊ïf_Ä†Ωö2ä¬ÕÔ√≤ÒÃì&Â=m˙0¯MÒÆ<jÒªÎÓM!!«©˚5˚éØÌ
-6É gFÖrV&œ	ÜÏî‡ﬂ°_kŒ‰CQà“æf‹0i≥¶Ω√˙íÎlÓlﬁÛë#ÉØ“p‰ÕP®n’ÿ7í+·gdP9-HÕÕ˝ÛbÇáÔ?hŒj)–Ì˙Ãïq.<|≤=3úŸ˙|™†≈¡?™5Kﬂ∑õﬂ€€4ÚÊ¡fÓM\'4ˆÒfÎ≈”õÕvõ.Ç(∏˘gÙR˚âwö{XBRÑ”e≈·5ß;≤¯›0ó‡—†ÖÔ˙3¿c_D≥‡:/ù°7ùëπ7üMb/ç√h;õnn„4aèﬂ˘û¸0l_Ü|º4LPHç^´^°Ò,à√Ôê{%¸·’æ˛' . "\0" . '' . "\0" . 'ˇˇ' . "\0" . 'PK' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '!' . "\0" . 'Œ≈•a' . "\0" . '' . "\0" . '≠' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . 'xl/sharedStrings.xml|íﬂoÇ0«ﬂóÏ∏Ùä¯c∆' . "\0" . 'NE#Çôﬂ:<Öƒ÷3˜◊Øò%K¿Ì•iÔÛΩ˚^zÁç?˘Æ(U^ütlá' . "\0" . 'ä¥8Ê‚Ïì›va	(Õƒë]
-Å>π°"„‡˘…SJÉ… \'ô÷ÂàRïf»ô≤ãÖ!ßBr¶ÕSû©*%≤£ 5øP◊qî≥\\HãJh„˚B†˘GÖ≥ü¿Äû Oõ™DyÕU!!f=™è÷®ÖÁ¶Ê•…gÖ–,’W¸Â?Ÿ…Èîß≠Ú´d¬bÚ∂úƒ0çbXÖ6,v·a>oñr^¨^ø›Aø€DÎ©’s:Vgÿ”h’≈IRõEáIÌ∑ç`?YF·üfC˜°ôkπ-b…§Ê(t#•û„Hï,5Û5ÉRÊªëørHJm÷cÌˆ7' . "\0" . '‘Ùπ:çˆ˜Î˙~nõ“ìØïŒ∏ç« Ê∑¶Bû±«j÷-¯' . "\0" . '' . "\0" . 'ˇˇ' . "\0" . 'PK' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '!' . "\0" . 'ºc=≤‚' . "\0" . '' . "\0" . '' . "\0" . 'Ï' . "\0" . '' . "\0" . '#' . "\0" . '' . "\0" . '' . "\0" . 'xl/worksheets/_rels/sheet1.xml.relsºë¡J1ÜÔÇÔÊÓf€ÉHi∂l°/R`Hf7°…$$YÈ˙ÙÊ"X(Ë…„0Ûˇ≥›]Çîãã¨`’ı àu4é\'Ôß√√àRë˙»§`°ª·˛n˚FkÎRç¬EÅ≠5m§,⁄R¿“≈D‹6cÃkÛ$Í3N$◊}ˇ(ÛOWLq4
-Ú—¨Aúñ‘ög«qtö^¢ûqΩQ!m#eÔ¯‹†ò\'™
-:_„Ü-≤˚ƒÁπ⁄–ëôª∞|ﬂºF”Í˜óJô—ÉºÌπ˙œs3˝õ¶º˙—' . "\0" . '' . "\0" . 'ˇˇ' . "\0" . 'PK' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '!' . "\0" . '1F·kG' . "\0" . '' . "\0" . 'k' . "\0" . '' . "\0" . '' . "\0" . 'docProps/core.xml ¢(†' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . 'åí]K√0ÖÔˇC…}õv´SK€Å q XQº…ª.ÿ|êDª˝{”v´ı„¬À‰ú˜…9/…ó;—`,W≤@I£' . "\0" . '$UåÀ∫@O’*º@ÅuD2“(	⁄ÉEÀÚÙ$ß:£ ¿ÉQå„`Oí6£∫@[ÁtÜ±•[ƒFﬁ!Ω∏QFÁè¶∆ö–7Rû≈ÒpÑGpıHD$£#Røõ¶0ä°“YúD	˛Ú:0¬˛9–+ß‡nØ}ßC‹)õ—A›;ÀGc€∂Q;Ôc¯¸	~Yﬂ?ˆUC.ª]Q@eŒhFßLY‹q‹*#ÎOînã±nÌæ·¿Æˆ?Õøû‹¿-äïÁ˘ıMµBÂ,ûùÖq∆iïúgqöÕØ›˚ﬂÊª®√Ö8§¯71ΩÃ“dB< ˇ˙Â\'' . "\0" . '' . "\0" . '' . "\0" . 'ˇˇ' . "\0" . 'PK' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '!' . "\0" . 'aI	â' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . 'docProps/app.xml ¢(†' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . 'úíAo€0ÖÔ˙›9›PÅ¨bHWÙ∞aí∂gM¶c°≤$à¨ëÏ◊è∂—‘ŸzÍç‰{x˙DI›:_Ùê—≈PâÂ¢kˆïxÿ›]~í	µÒ1@%éÄ‚F_|RõdrÄG¨DKîVR¢m°3∏`9∞“ƒ‹‚6Ôelg·6⁄ó…´≤ºñp 5‘óÈ(¶ƒUO≠£¯qwL¨’∑îº≥Ü¯ñ˙ß≥9bl®¯~∞‡ïúãäÈ∂`_≤££.ïú∑jkçá5Î∆x%ﬂÍÃ∞¥çqµÍi’É•òtxmW¢¯múJÙ&;à±€‘åµOHY?≈¸å-' . "\0" . '°ílòÜc9˜Œk˜E/GÁ∆!`a·qÁ»˛j6&”;ƒÀ9Ò»0ÒN8€Åo:sŒ7^ôO˙\'{ªd¬ëÖSı√Ög|Hªxk^◊y>T€÷d®˘NÎ>‘=o2˚!d›ö∞á˙’Ûø0<˛„Ù√ıÚzQ~.˘]g3%ﬂ˛≤˛' . "\0" . '' . "\0" . 'ˇˇ' . "\0" . 'PK-' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '!' . "\0" . 'bÓùh^' . "\0" . '' . "\0" . 'ê' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '[Content_Types].xmlPK-' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '!' . "\0" . 'µU0#Ù' . "\0" . '' . "\0" . '' . "\0" . 'L' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . 'ó' . "\0" . '' . "\0" . '_rels/.relsPK-' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '!' . "\0" . 'ºı?º}' . "\0" . '' . "\0" . '¬' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . 'º' . "\0" . '' . "\0" . 'xl/workbook.xmlPK-' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '!' . "\0" . 'Å>îóÛ' . "\0" . '' . "\0" . '' . "\0" . '∫' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . 'f
-' . "\0" . '' . "\0" . 'xl/_rels/workbook.xml.relsPK-' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '!' . "\0" . '™ß' . "\0" . '' . "\0" . 'ƒ' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . 'ô' . "\0" . '' . "\0" . 'xl/worksheets/sheet1.xmlPK-' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '!' . "\0" . 'ˆ`¥A∏' . "\0" . '' . "\0" . '"' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . 'v' . "\0" . '' . "\0" . 'xl/theme/theme1.xmlPK-' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '!' . "\0" . 'Nmù^Ï' . "\0" . '' . "\0" . '˚' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '_' . "\0" . '' . "\0" . 'xl/styles.xmlPK-' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '!' . "\0" . 'Œ≈•a' . "\0" . '' . "\0" . '≠' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . 'v' . "\0" . '' . "\0" . 'xl/sharedStrings.xmlPK-' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '!' . "\0" . 'ºc=≤‚' . "\0" . '' . "\0" . '' . "\0" . 'Ï' . "\0" . '' . "\0" . '#' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '	' . "\0" . '' . "\0" . 'xl/worksheets/_rels/sheet1.xml.relsPK-' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '!' . "\0" . '1F·kG' . "\0" . '' . "\0" . 'k' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . ',' . "\0" . '' . "\0" . 'docProps/core.xmlPK-' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '!' . "\0" . 'aI	â' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '™!' . "\0" . '' . "\0" . 'docProps/app.xmlPK' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '—' . "\0" . '' . "\0" . 'i$' . "\0" . '' . "\0" . '' . "\0" . '' . "\0" . '')
- 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\LecturerController->createBatch()
- 3 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\LecturerController))
- 4 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
- 5 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
- 6 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
- 7 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
- 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
-INFO - 2025-01-04 18:06:38 --> CSRF token verified.
-INFO - 2025-01-04 18:06:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-CRITICAL - 2025-01-04 18:06:38 --> Error: Call to undefined method PhpOffice\PhpSpreadsheet\Reader\Xlsx::loadFromString()
-[Method: POST, Route: coordinator/create_batch]
-in APPPATH\Controllers\CoordinatorController\LecturerController.php on line 67.
- 1 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\LecturerController->createBatch()
- 2 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\LecturerController))
- 3 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
- 4 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
- 5 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
- 6 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
- 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
-INFO - 2025-01-04 18:10:33 --> CSRF token verified.
-INFO - 2025-01-04 18:10:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-CRITICAL - 2025-01-04 18:10:33 --> Error: Call to undefined method PhpOffice\PhpSpreadsheet\Reader\Xlsx::loadFromString()
-[Method: POST, Route: coordinator/create_batch]
-in APPPATH\Controllers\CoordinatorController\LecturerController.php on line 74.
- 1 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\CoordinatorController\LecturerController->createBatch()
- 2 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\CoordinatorController\LecturerController))
- 3 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
- 4 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
- 5 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
- 6 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
- 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
-INFO - 2025-01-04 18:14:09 --> CSRF token verified.
-INFO - 2025-01-04 18:14:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
-INFO - 2025-01-04 18:14:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
