@@ -18,6 +18,7 @@ class StudentAnnouncmentController extends BaseController
             $parsedown = new \Parsedown();
 
             // Convert markdown to HTML
+            $data['ann_detail'] = nl2br($data['ann_detail']);
             $data['ann_detail'] = $parsedown->text($data['ann_detail']);
         }
 

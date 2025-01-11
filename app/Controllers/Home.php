@@ -13,6 +13,7 @@ class Home extends BaseController
         require_once APPPATH . 'Libraries/Parsedown.php';
         $parsedown = new \Parsedown();
         foreach ($data as &$post) {
+            $post['ann_detail'] = nl2br($post['ann_detail']);
             $post['ann_detail'] = $parsedown->text($post['ann_detail']);
         }
         $length = count($data);
@@ -30,6 +31,7 @@ class Home extends BaseController
 
         // Convert Markdown to HTML in each post
         foreach ($data as &$post) {
+            $post['ann_detail'] = nl2br($post['ann_detail']);
             $post['ann_detail'] = $parsedown->text($post['ann_detail']);
         }
 
@@ -52,6 +54,7 @@ class Home extends BaseController
 
         // Convert Markdown to HTML in each post
         foreach ($data as &$post) {
+            $post['ann_detail'] = nl2br($post['ann_detail']);
             $post['ann_detail'] = $parsedown->text($post['ann_detail']);
         }
 

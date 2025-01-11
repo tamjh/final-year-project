@@ -15,7 +15,7 @@ $(document).ready(function () {
 
   // Function to update CSRF token
   function updateCsrfToken(xhr) {
-    const newToken = xhr.getResponseHeader('X-CSRF-TOKEN');
+    const newToken = xhr.getResponseHeader("X-CSRF-TOKEN");
     if (newToken) {
       // Update the CSRF token in the form
       $('input[name="csrf_test_name"]').val(newToken);
@@ -23,7 +23,7 @@ $(document).ready(function () {
   }
 
   // Store editor content before submission
-  let lastEditorContent = '';
+  let lastEditorContent = "";
 
   // Handle the form submission
   $("#submitContent").on("click", function (e) {
@@ -34,6 +34,7 @@ $(document).ready(function () {
 
     const $form = $("#postForm");
     const editorContent = editor.getMarkdown();
+
     // Store content before submission
     lastEditorContent = editorContent;
 
@@ -66,7 +67,7 @@ $(document).ready(function () {
             display.append("<p>" + errors[key] + "</p>");
           }
           display.show();
-          
+
           // Restore editor content on validation failure
           editor.setMarkdown(lastEditorContent);
         }
@@ -74,10 +75,10 @@ $(document).ready(function () {
       error: function (xhr, status, error) {
         updateCsrfToken(xhr);
         alert("An error occurred: " + error);
-        
+
         // Restore editor content on error
         editor.setMarkdown(lastEditorContent);
-      }
+      },
     });
   });
 });

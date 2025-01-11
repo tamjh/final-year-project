@@ -19,12 +19,18 @@ function getAvatar($userId = null, $userRole = null)
             $studentModel = new \App\Models\Student();
             $user = $studentModel->select('stu_avatarPath')->where('user_id', $uid)->first();
             $avatarPath = $user['stu_avatarPath'] ?? 'default_user.jpg';
+            if($avatarPath == ''){
+                $avatarPath = 'default_user.jpg';
+            }
             break;
 
         case 'supervisor':
             $supervisorModel = new \App\Models\Supervisor();
             $user = $supervisorModel->select('sv_avatarPath')->where('user_id', $uid)->first();
             $avatarPath = $user['sv_avatarPath'] ?? 'default_user.jpg';
+            if($avatarPath == ''){
+                $avatarPath = 'default_user.jpg';
+            }
             break;
 
         default:

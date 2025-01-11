@@ -25,9 +25,13 @@
             <div class="db-row">
                 <div class="db-left">
                     <p class="db-title"><?= $post[$i]['ann_title'] ?></p>
-                    <p class="db-content"><?= $post[$i]['ann_detail'] ?></p>
+                    <div class="db-content">
+                        <p><?= $post[$i]['ann_detail'] ?></p>
+
+                    </div>
                     <p class="db-date"><i><?= $post[$i]['created_at'] ?></i></p>
                 </div>
+
                 <div class="db-right">
                     <button
                             class="btn btn-danger btn-control dlt-btn"

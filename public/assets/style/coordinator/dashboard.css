@@ -24,11 +24,14 @@
 .db-row{
     display: flex;
     height: fit-content;
-    padding: .5vw 1vw;
+    padding: 1vw 2vw;
     border: 1px solid lightgrey;
+    border-radius: 50px;
     margin-left: 3vw;
     width: 95%;
     margin-bottom: 1vw;
+    max-height: 200px;
+    overflow: hidden;
 }
 
 .db-row{
@@ -37,7 +40,7 @@
 }
 
 .db-left{
-    width: 50%;
+    width: 80%;
 }
 
 .db-title{
@@ -45,10 +48,25 @@
     font-size: 32px;
 }
 
-.db-content{
-    overflow: hidden;
-    text-overflow: ellipsis;
+.db-content {
+    max-height: 50px;
+    font-size: 0.8vw;
+    text-overflow: ellipsis; /* Add ellipsis for overflowing text */
+    overflow: hidden; /* Hide overflowing content */
+    white-space: normal; /* Allow multiple lines */
+    display: -webkit-box; /* Use for multiline ellipsis */
+    -webkit-line-clamp: 2; /* Limit to 2 lines */
+    -webkit-box-orient: vertical; /* Set vertical orientation for box */
+    margin-bottom: 10px; /* Add space between content and date */
 }
+
+.db-date {
+    font-size: 0.7vw;
+    color: gray;
+    display: block;
+    margin-top: 5px;
+}
+
 
 .db-right{
     align-content: center;
@@ -61,57 +79,79 @@
     display: block;
 }
 
-
-
-@media (max-width: 321px){
-    .db-title{
-        font-size: 16px !important;
-    }
-
-    .db-content,
-    .db-date{
-        font-size: 16px !important;
-    }
-
-    .btn-danger{
-        margin-bottom: 10px;
-    }
-
-    .btn-control{
-        font-size: 12px !important;
+@media (max-width: 1025px) {
+    .db-content{
+        font-size: 1.5vw;
+        text-overflow: ellipsis;
+        overflow: hidden;
     }
 }
 
-@media (max-width: 426px){
-    .db-right{
-        display: grid;
-        grid-template-columns: 1fr;
-    }
-
-    .db-left{
-        width: 70%;
-    }
-
-    .db-title{
-        font-size: 25px;
-    }
-    .btn-danger{
-        margin-bottom: 10px;
-    }
-
-}
-
-@media (max-width: 780px){
-    .top{
+@media (max-width: 780px) {
+    .top {
         display: block;
-        margin-bottom: 3vw ;
+        margin-bottom: 3vw;
     }
 
+    .db-row {
+        flex-direction: column; /* Stack elements vertically */
+        padding: 1.5vw;
+        max-height: 200px;
+        margin-bottom: 3vw;
+    }
 
-}
+    .db-left {
+        width: 100%; /* Take full width */
+        margin-bottom: 1vw; /* Add spacing below */
+    }
 
-@media (max-width: 870px){
-    .post-btn{
-        width: 80px;
+    .db-title {
+        font-size: 20px;
+    }
+
+    .db-content {
+        display: none;
+        font-size: 3vw; /* Adjust for readability on smaller screens */
+        max-height: none; /* Allow content to grow naturally */
+        -webkit-line-clamp: none; /* Disable line clamping */
+        overflow: visible;
+    }
+
+    .db-date {
+        font-size: 2.5vw;
+        margin-top: 5px;
+    }
+
+    .db-right {
+        width: 100%; /* Take full width */
+        text-align: center; /* Center-align buttons */
+    }
+
+    .btn-control {
+        margin-top: 10px;
+        width: 80%; /* Adjust button size for smaller screens */
+        font-size: 14px;
     }
 }
+
+@media (max-width: 426px) {
+    .db-title{
+        padding: 2vw 5vw;
+        font-size: 18px;
+    }
+
+    .db-row{
+        border-radius: 5px;
+        padding: 1vw;
+        margin-bottom: 5vw;
+    }
+
+    .db-content {
+        font-size: 3.5vw;
+    }
+
+    .db-date {
+        font-size: 3vw;
+    }
+}
+

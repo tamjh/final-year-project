@@ -19,7 +19,7 @@
                     <div class="announcement">
                         <div class="announ-title"><h1><?= esc($post['ann_title']) ?></h1></div>
                         <div class="announ-time"><i>From FSKTM: <?= esc($post['created_at']) ?></i></div>
-                        <div class="announ-details"><?= $post['ann_detail']  ?></div>
+                        <div class="announ-details"><p><?= $post['ann_detail']  ?></p></div>
                     </div>
                 </a>
             <?php endforeach; ?>

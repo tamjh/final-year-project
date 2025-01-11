@@ -29,12 +29,12 @@ class Announcement extends Model
 
 
     public function getStudentAnnouncement(){
-        $res = $this->whereIn("ann_view", [1, 3])->orderBy("created_at")->findAll();
+        $res = $this->whereIn("ann_view", [1, 3])->orderBy("created_at", "desc")->findAll();
         return $res;
     }
 
     public function getSupervisorAnnouncement(){
-        $res = $this->whereIn("ann_view", [2,3])->orderBy("created_at")->findAll();
+        $res = $this->whereIn("ann_view", [2,3])->orderBy("created_at", "desc")->findAll();
         return $res;
     }
 

@@ -17,6 +17,8 @@ class SupervisorAnnouncementController extends BaseController
             require_once APPPATH . 'Libraries/Parsedown.php';
             $parsedown = new \Parsedown();
 
+            $data['ann_detail'] = nl2br($data['ann_detail']);
+
             // Convert markdown to HTML
             $data['ann_detail'] = $parsedown->text($data['ann_detail']);
         }
