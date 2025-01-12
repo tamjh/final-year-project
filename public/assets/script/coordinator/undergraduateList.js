@@ -4,11 +4,43 @@ let nonSvTable = new DataTable("#non-sv-table", {
 });
 
 // Initialize DataTable for the second table
-let allStudentTable = new DataTable("#all-student-id", {
-  paging: true, // Enables pagination
-  searching: true, // Enables search
+let allStudentTable = $("#all-student-id").DataTable({
+  paging: true,
+  searching: true,
+  initComplete: function (settings, json) {
+    var api = this.api();
+    // Add dropdown filter to Department column
+    api.columns(4).every(function () {
+      var column = this;
+      var select = $(
+        '<select class="form-select input-sm"><option value="">Course</option></select>',
+      )
+        .appendTo($(column.header()).empty())
+        .on("change", function () {
+          var val = $.fn.dataTable.util.escapeRegex($(this).val());
+          column.search(val ? "^" + val + "$" : "", true, false).draw();
+        });
+
+      column
+        .data()
+        .unique()
+        .sort()
+        .each(function (d) {
+          select.append('<option value="' + d + '">' + d + "</option>");
+        });
+    });
+  },
+  columnDefs: [{ targets: [4], orderable: false }],
 });
 
+// set datatable
+$(".dataTables_filter").css("margin-block", "20px");
+$(".dataTables_length").css("margin-block", "20px");
+
+/********************
+ * download button
+ ********************
+ */
 $("#download_all").click(function () {
   // Create a new row with your custom message
   var customRow = $("<tr>")
@@ -30,7 +62,7 @@ $("#download_all").click(function () {
   customRow.remove();
 });
 
-$("#download_non").click(function(){
+$("#download_non").click(function () {
   var customRow = $("<tr>")
     .append(
       $("<td>")

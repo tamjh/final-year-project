@@ -19,7 +19,7 @@ Login
             <?= $this->include('shared/msg') ?>
             <!-- Email Input -->
             <div class="mb-3">
-                <label for="email" class="form-label">Email</label>
+                    <label for="email" class="form-label">Email</label>
                 <input type="email" id="email" name="email" class="form-control" value="<?= old('email') ?>" required autofocus>
             </div>
 

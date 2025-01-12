@@ -16,7 +16,7 @@ class UsersModel extends Model
     protected $allowedFields    = ['user_email', 'user_password', 'role_id'];
 
     public function findUser($email, $password)
-    {  
+    {
         $user = $this->where('user_email', $email)->first();
         
         if ($user && password_verify($password, $user['user_password'])) {
@@ -66,6 +66,10 @@ class UsersModel extends Model
 
     public function findUserById($id){
         return $this->where('user_id', $id)->first();
+    }
+
+    public function findUserByEmail($email){
+        return $this->where('user_email', $email)->first();
     }
 
 }

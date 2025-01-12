@@ -105,15 +105,24 @@ class LoginController extends BaseController
             return redirect()->back()->with('errors', Services::validation()->getErrors())->withInput();
         }
 
+        $user = new UsersModel();
+        $batch = new Batch();
+        $student = new Student();
+
+        if($user->findUserByEmail($userData['email']) || $student->getStudentByMatric($userData['matric_number'])) {
+            return redirect()->back()->with('errors', 'User already exists.')->withInput();
+        }
+
+
         // User data for user registration (keeping the full $userData for later use)
         $userRegData = [
             'user_email' => $userData['email'],
             'user_password' => password_hash($userData['password'], PASSWORD_DEFAULT),
         ];
 
-        $user = new UsersModel();
+
         $userId = $user->registerStudent($userRegData);
-        $batch = new Batch();
+
         $batch_id = $batch->getLatestBatch()['batch_id'];
         // Check registration status and proceed to register student details
         if (is_numeric($userId)) {
@@ -127,7 +136,7 @@ class LoginController extends BaseController
             ];
 
             // Register student-specific data
-            $student = new Student();
+
             $result = $student->register($studentData);
 
             if ($result === "Register Failure") {

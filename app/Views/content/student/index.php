@@ -16,7 +16,10 @@
             <?php foreach ($posts as $post): ?>
                 <a href="<?= route_to("studentAnnouncement", $post['ann_id']) ?>">
                     <div class="announcement">
-                        <div class="announ-title"><h1><?= esc($post['ann_title']) ?></h1></div>
+                        <div class="ann_hint">
+                            <div class="announ-title"><h1><?= esc($post['ann_title']) ?></h1></div>
+                            <p>(Click to view more...)</p>
+                        </div>
                         <div class="announ-time"><i>From FSKTM: <?= esc($post['created_at']) ?></i></div>
                         <div class="announ-details"><p><?= $post['ann_detail']  ?></p></div>
                     </div>

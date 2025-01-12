@@ -15,7 +15,7 @@ class Student extends Model
     protected $protectFields    = true;
     protected $allowedFields    = ['user_id', 'stu_name', 'stu_matric', 'stu_phone', 'stu_cgpa', 'batch_id', 'dep_id', 'stu_avatarPath'];
 
-    protected bool $allowEmptyInserts = false;
+    protected bool $allowEmptyInserts = true;
     protected bool $updateOnlyChanged = true;
 
     protected array $casts = [];
@@ -79,6 +79,13 @@ class Student extends Model
         return $this->update($student['stu_id'], $data);
     }
 
+    public function deleteAvatar($uid)
+    {
+        $builder = $this->builder();
+        return $builder->where('user_id', $uid)
+            ->update(['stu_avatarPath' => null]);
+    }
+
     public function checkAvatar($uid): ?string
     {
         $avatar = $this->select('stu_avatarPath')->where('user_id', $uid)->first();
@@ -104,5 +111,9 @@ class Student extends Model
             $studentEmail[] = $users['user_email'];
         }
         return $studentEmail;
+    }
+
+    public function getStudentByMatric($matric){
+        return $this->where('stu_matric', $matric)->first();
     }
 }

@@ -25,8 +25,8 @@ class LecturerController extends BaseController
 
             // Merge supervisor details with user email
             $supervisors[] = [
-                'user_id' => $supervisor['user_id'],
-                'sv_id' => $supervisor['sv_id'],
+//                'user_id' => $supervisor['user_id'],
+//                'sv_id' => $supervisor['sv_id'],
                 'name' => $supervisor['sv_name'],
                 'email' => $userDetails['user_email'] ?? null,
                 'phone' => $supervisor['sv_phone'],
@@ -58,7 +58,7 @@ class LecturerController extends BaseController
         $temp_pwd = strtolower($temp_pwd);
         $temp_pwd = password_hash($temp_pwd, PASSWORD_DEFAULT);
         $userData = [
-            'user_email' => $data['user_email'],
+            'user_email' => trim($data['user_email']),
             'role_id' => 3,
             'user_password' => $temp_pwd
         ];
@@ -67,7 +67,7 @@ class LecturerController extends BaseController
 
         $svData = [
             'user_id' => $uid,
-            'sv_name' => strtoupper($data['sv_name']),
+            'sv_name' => $data['sv_name'],
             'sv_phone' => $data['sv_phone'],
             'sv_office' => $data['sv_office'],
             'department_id' => $data['dep_id'],

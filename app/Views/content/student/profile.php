@@ -17,7 +17,15 @@
 
     <div class="top container">
         <div class="avatar col-12">
-            <img src="<?= getAvatar(); ?>" alt="">
+            <div class="avatar-area">
+                <?php if (getAvatar() != base_url("assets/image/user_avatar/default_user.jpg")): ?>
+                    <form id="deleteAva" action="" data-submit-url="<?= route_to('deleteStudentAvatar') ?>">
+                        <i class="fa-solid fa-circle-xmark avatar-delete-btn"></i>
+                    </form>
+                <?php endif; ?>
+                <img src="<?= getAvatar(); ?>" alt="">
+            </div>
+
             <button type="button" class="btn btn-primary btn-lg avatar_btn" data-toggle="modal" data-target="#myModal">
                 Update Avatar
             </button>
@@ -89,7 +97,7 @@
                 <div class="col-12 profile">
                     <div class="input-container">
                         <!-- if have sv, display sv name, else display N/A -->
-                        <input type="text" name="sv_name" id="" class="form-control" value="Code havent assign"
+                        <input type="text" name="sv_name" id="" class="form-control" value="N/A"
                                readonly>
                         <label for="">FYP Supervisor</label>
                     </div>

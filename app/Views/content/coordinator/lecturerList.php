@@ -38,8 +38,6 @@
 
 <!--                    current plan-->
 
-                    <th>uid</th>
-                    <th>sid</th>
                     <th>Name</th>
                     <th>Email</th>
                     <th>Phone</th>
@@ -57,8 +55,7 @@
                 <?php if (!empty($supervisors)) {
                     foreach ($supervisors as $supervisor): ?>
                     <tr>
-                        <td><?= $supervisor['user_id'] ?></td>
-                        <td><?= $supervisor['sv_id'] ?></td>
+
                         <td><?= $supervisor['name'] ?></td>
                         <td><?= $supervisor['email'] ?></td>
                         <td><?= $supervisor['phone'] ?></td>
@@ -101,7 +98,7 @@
                                 <option value="5">BIT</option>
                             </select>
                             <input type="text" name="sv_office" class="form-control" placeholder="Supervisor Office" required/>
-                            <input type="submit" class="btn btn-primary" value="Submit">
+                            <input type="submit" class="btn btn-primary" style="float: right" value="Submit">
                         </form>
                     </div>
 

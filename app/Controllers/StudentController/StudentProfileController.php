@@ -58,6 +58,26 @@ class StudentProfileController extends BaseController
         return view('content/student/profile', ['data' => $data]);
     }
 
+    public function deleteStudentAvatar()
+    {
+        helper('auth_helper');
+        helper('avatar_helper');
+        $uid = user_id();
+        $student = new Student();
+        $existingAvatar = $student->checkAvatar($uid);
+        if($student->deleteAvatar($uid)){
+            $oldPath = FCPATH . 'assets/image/user_avatar/' . $existingAvatar;
+            if (file_exists($oldPath)) {
+                unlink($oldPath);
+            }
+            return api_response(200, 'Avatar deleted successfully', ['avatar_url' => getAvatar($uid)]);
+        }else{
+            return api_response(200, 'failed...');
+        }
+
+    }
+
+
     public function updateStudentProfile()
     {
         helper('auth_helper');

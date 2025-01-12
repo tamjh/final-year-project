@@ -3,6 +3,7 @@
 namespace App\Controllers\SupervisorController;
 
 use App\Controllers\BaseController;
+use App\Models\Student;
 use App\Models\Supervisor;
 use App\Models\UsersModel;
 use App\Validation\svProfileValidation;
@@ -44,6 +45,23 @@ class SVProfileController extends BaseController
             }
         }
         return redirect()->back()->withInput()->with('errors', 'The file is not a valid image. Please upload a valid image file.');
+    }
+
+    public function deleteSVAvatar(){
+        helper('auth_helper');
+        helper('avatar_helper');
+        $uid = user_id();
+        $sv = new Supervisor();
+        $existingAvatar = $sv->checkAvatar($uid);
+        if($sv->deleteAvatar($uid)){
+            $oldPath = FCPATH . 'assets/image/user_avatar/' . $existingAvatar;
+            if (file_exists($oldPath)) {
+                unlink($oldPath);
+            }
+            return api_response(200, 'Avatar deleted successfully', ['avatar_url' => getAvatar($uid)]);
+        }else{
+            return api_response(200, 'failed...');
+        }
     }
 
     public function updateSVProfile()

@@ -16,6 +16,11 @@
     color: black;
 }
 
+.ann_hint{
+    display: flex;
+    justify-content: space-between;
+}
+
 .announ-title h1 {
     font-weight: bold;
     font-size: 2vw;
@@ -30,7 +35,7 @@
 .announ-details {
     position: relative;
     max-height: 100px;
-    font-size: 0.8vw;
+    font-size: 1vw;
     padding: 1vw;
     margin-top: 1vw;
     word-wrap: break-word;

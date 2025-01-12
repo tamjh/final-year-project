@@ -10,4 +10,8 @@ $(document).ready(function () {
     // Show the modal
     $("#myModal").modal("show");
   });
+
+  $(".cancel-btn").click(function () {
+    $("#myModal").modal("hide");
+  });
 });

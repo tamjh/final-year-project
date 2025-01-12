@@ -14,6 +14,29 @@
     align-items: center; /* Horizontally centers the image and button */
 }
 
+.avatar-area {
+    position: relative;
+    display: inline-block; /* Ensures the image and button are grouped together */
+}
+
+.avatar-area .avatar-delete-btn {
+    position: absolute;
+    top: 5px; /* Adjust as needed for spacing */
+    right: -15px; /* Adjust as needed for spacing */
+    background-color: rgba(255, 255, 255, 0.8); /* Optional: To make the button more visible */
+    padding: 0px; /* Optional: Add some padding for a better look */
+    border-radius: 50%; /* Optional: Make it circular */
+    cursor: pointer; /* Make it clickable */
+    z-index: 10; /* Ensure it stays above the image */
+    font-size: 16px; /* Adjust the size of the icon */
+    font-size: 30px;
+}
+
+.avatar-area .avatar-delete-btn:hover{
+    color: white;
+    background-color: black;
+}
+
 .avatar img {
     border-radius: 50%;
     width: 150px;

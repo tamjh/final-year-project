@@ -3,11 +3,11 @@
 <?= $this->section('stylePattern') ?>
 <link rel="stylesheet" href="<?= base_url('assets/style/coordinator/undergraduateList.css') ?>">
 
-<link
-    rel="stylesheet"
-    type="text/css"
-    href="http://cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css" />
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css"/>
+
 <?= $this->endSection() ?>
+
+
 
 <?= $this->section('main') ?>
 
@@ -101,21 +101,17 @@
 
 <?= $this->section('scriptPattern') ?>
 
-<!--    pass batch number to undergraduateList.js-->
-<script>
-    var start_year = 2026;
-    var end_year = 2027;
-    var batch = start_year + "/" + end_year;
-</script>
+    <!--    pass batch number to undergraduateList.js-->
+    <script>
+        var start_year = 2026;
+        var end_year = 2027;
+        var batch = start_year + "/" + end_year;
+    </script>
 
-<script src="<?= base_url('assets/library/table2excel/dist/table2excel.js') ?>"></script>
+    <script src="<?= base_url('assets/library/table2excel/dist/table2excel.js') ?>"></script>
 
-<script
-    type="text/javascript"
-    charset="utf8"
-    src="http://cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
 
-
-<script src="<?= base_url('assets/script/coordinator/undergraduateList.js'); ?>"></script>
+    <script src="<?= base_url('assets/script/coordinator/undergraduateList.js'); ?>"></script>
 
 <?= $this->endSection() ?>

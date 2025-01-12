@@ -15,7 +15,7 @@ class Supervisor extends Model
     protected $protectFields = true;
     protected $allowedFields = ['user_id', 'sv_name', 'sv_phone', 'department_id', 'sv_requirement', 'sv_avatarPath', 'sv_office'];
 
-    protected bool $allowEmptyInserts = false;
+    protected bool $allowEmptyInserts = true;
     protected bool $updateOnlyChanged = true;
 
     protected array $casts = [];
@@ -69,6 +69,12 @@ class Supervisor extends Model
     {
         $avatar = $this->select('sv_avatarPath')->where('user_id', $uid)->first();
         return $avatar['sv_avatarPath'] ?? null;
+    }
+
+    public function deleteAvatar($uid){
+        $builder = $this->builder();
+        return $builder->where('user_id', $uid)
+            ->update(['sv_avatarPath' => null]);
     }
 
     public function updateProfile($uid, $data)
