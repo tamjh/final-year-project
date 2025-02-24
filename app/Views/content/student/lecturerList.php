@@ -2,10 +2,12 @@
 
 <?= $this->section('stylePattern') ?>
 <link rel="stylesheet" href="<?= base_url('assets/style/student/lecturerList.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/library/pagination/simplePagination.css') ?>">
 <?= $this->endSection() ?>
 
 <?= $this->section('scriptPattern') ?>
 <script src="<?= base_url('assets/script/student/lecturerList.js'); ?>"></script>
+<script src="<?= base_url('assets/library/pagination/jquery.simplePagination.js'); ?>"></script>
 <?= $this->endSection() ?>
 
 <?= $this->section('main') ?>
@@ -17,21 +19,29 @@
         <a href="<?= route_to('undergraduateApplication') ?>"><p>Application</p></a>
     </div>
 
-    <?php for ($i = 0; $i < 7; $i++): ?>
-        <a href="<?= route_to('lecturerDetail', $i) ?>">
-            <div class="row lec-cont">
-                <div class="lect col-md-10 col-sm-12 d-flex justify-content-between align-items-center">
-                    <div>
-                        <div class="lect-name">DR.XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</div>
-                        <div class="lect_quota">(5 / 6)</div>
-                    </div>
-                </div>
-                <div class="col-md-2 col-sm-12 d-flex justify-content-center align-items-center">
-                    <button class="btn btn-primary">Apply</button>
-                </div>
-            </div>
-        </a>
-    <?php endfor; ?>
+    <div class="lect-list">
+        <div class="paginated-items">
+
+            <?php if (isset($supervisors)) {
+                foreach ($supervisors as $supervisor): ?>
+                    <a href="<?= route_to('lecturerDetail', $supervisor['sv_id']) ?>">
+                        <div class="row lec-cont">
+                            <div class="lect col-md-10 col-sm-12 ">
+                                <div>
+                                    <div class="lect-name">DR.<?= esc($supervisor['sv_name']) ?></div>
+                                    <div class="lect_quota">(5 / 6)</div>
+                                </div>
+                            </div>
+                            <div class="col-md-2 col-sm-12 d-flex justify-content-center align-items-center">
+                                <button class="btn btn-primary">Apply</button>
+                            </div>
+                        </div>
+                    </a>
+                <?php endforeach;
+            } ?>
+        </div>
+        <div class="pagination-controls"></div>
+    </div>
 </div>
 
 <?= $this->endSection() ?>

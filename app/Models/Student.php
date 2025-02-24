@@ -28,7 +28,41 @@ class Student extends Model
     protected $updatedField  = 'updated_at';
     protected $deletedField  = 'deleted_at';
 
-    //add new student
+    /**
+     * READ
+     */
+    public function getStudentByMatric($matric){
+        return $this->where('stu_matric', $matric)->first();
+    }
+
+    public function getStudentByUserId($id){
+        return $this->where('user_id', $id)->first();
+    }
+
+    public function getStudentByStuID($stuid){
+        return $this->where('stu_id', $stuid)->first();
+    }
+
+    public function getBatch($id){
+        $batch = new Batch();
+        $batchData = $batch->getBatch($id);
+        return $batchData;
+    }
+
+    public function checkAvatar($uid): ?string
+    {
+        $avatar = $this->select('stu_avatarPath')->where('user_id', $uid)->first();
+        return $avatar['stu_avatarPath'] ?? null; // Return null if no avatar is found.
+    }
+
+    public function getAllStudent(){
+        return $this->findAll();
+    }
+
+    /**
+     * CREATE
+     */
+
     public function register($data){
         $res = $this->insert($data);
         if($res){
@@ -38,32 +72,11 @@ class Student extends Model
         }
     }
 
-    //get student's profile
-    public function studentProfile($id){
-        $student = new UsersModel();
-        $studentData = $student->getStudent(user_id());
-        $userData = $student->getUser(user_id());
+    /**
+     * UPDATE
+     */
 
-        $data = [
-            'email' => $userData['user_email'],
-            'role' => $userData['role_id'],
-            'name' => $studentData['stu_name'],
-            'matric' => $studentData['stu_matric'],
-            'phone' => $studentData['stu_phone'],
-            'cgpa' => $studentData['stu_cgpa'],
-            'department' => $studentData['dep_id'],
-            'batch' => $this->getBatch($studentData['batch_id']),
-            'avatarPath' => $userData['stu_avatarPath'] ?? 'default_user.jpg',
-        ];
 
-        return $data;
-    }
-
-    public function getBatch($id){
-        $batch = new Batch();
-        $batchData = $batch->getBatch($id);
-        return $batchData;
-    }
 
     public function uploadsAvatar($avatarPath)
     {
@@ -79,6 +92,16 @@ class Student extends Model
         return $this->update($student['stu_id'], $data);
     }
 
+    //update student profile
+    public function updateProfile($uid, $data)
+    {
+        return $this->where('user_id', $uid)->set($data)->update();
+    }
+
+
+    /**
+     * DELETE
+     */
     public function deleteAvatar($uid)
     {
         $builder = $this->builder();
@@ -86,34 +109,9 @@ class Student extends Model
             ->update(['stu_avatarPath' => null]);
     }
 
-    public function checkAvatar($uid): ?string
-    {
-        $avatar = $this->select('stu_avatarPath')->where('user_id', $uid)->first();
-        return $avatar['stu_avatarPath'] ?? null; // Return null if no avatar is found.
-    }
 
-    //update student profile
-    public function updateProfile($uid, $data)
-    {
-        return $this->where('user_id', $uid)->set($data)->update();
-    }
 
-    public function getAllStudent(){
-        return $this->findAll();
-    }
 
-    public function getAllStudentEmail(){
-        $students = $this->findAll();
-        $user = new UsersModel();
-        $studentEmail = [];
-        foreach ($students as $student) {
-            $users = $user->getUser($student['user_id']);
-            $studentEmail[] = $users['user_email'];
-        }
-        return $studentEmail;
-    }
 
-    public function getStudentByMatric($matric){
-        return $this->where('stu_matric', $matric)->first();
-    }
+
 }

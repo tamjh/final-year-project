@@ -15,35 +15,36 @@
 
 <div class="top container">
     <div class="avatar col-12">
-        <img src="<?= getAvatar(); ?>" alt="">
-        <p class="lect-name">DR.xxxxxxxxxxxxxxxxxxxxxxxxxx</p>
+        <img src="<?= getAvatar(isset($SVProfile['user_id']) ? $SVProfile['user_id'] : '', 'supervisor'); ?>" alt="">
+        <p class="lect-name">DR. <?= isset($SVProfile['sv_name']) ? $SVProfile['sv_name'] : 'N/A' ?></p>
     </div>
     <div class="information">
         <table class="lect-info">
             <tr>
                 <td>Department</td>
                 <td>:</td>
-                <td>BIW</td>
+                <td><?= isset($SVProfile['department_id']) ? $SVProfile['department_id'] : 'N/A' ?></td>
             </tr>
             <tr>
                 <td>Office</td>
                 <td>:</td>
-                <td>FSKTM Layer 5</td>
+                <td><?= isset($SVProfile['sv_office']) ? $SVProfile['sv_office'] : 'N/A' ?></td>
             </tr>
             <tr>
                 <td>Phone</td>
                 <td>:</td>
-                <td>01234567889</td>
+                <td><?= isset($SVProfile['sv_phone']) ? $SVProfile['sv_phone'] : 'N/A' ?></td>
             </tr>
             <tr>
                 <td>Email</td>
                 <td>:</td>
-                <td>xxxxxxx@gmail.com</td>
+                <td><?= isset($email) ? $email : 'N/A' ?></td>
             </tr>
+
         </table>
         <p class="lect-req">Student Requirement: </p>
         <div class="alert alert-secondary" role="alert" style="width: 100%;">
-            Need know laravel, need discipline to self-study
+            <?= isset($SVProfile['sv_requirement']) ? $SVProfile['sv_requirement'] : 'No Specific Requirement' ?>
         </div>
     </div>
 </div>

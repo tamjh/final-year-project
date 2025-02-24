@@ -13,6 +13,7 @@
 <?= view('shared/page_title', ['title' => 'Dashboard', 'role' => 'Supervisor']) ?>
 
     <div class="container">
+
         <?php if (!empty($posts)): ?>
             <?php foreach ($posts as $post): ?>
                 <a href="<?= route_to("supervisorAnnouncement", $post['ann_id']) ?>">

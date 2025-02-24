@@ -18,7 +18,7 @@ class undergraduateController extends BaseController
         $students = [];
         $userModel = new UsersModel();
         foreach ($allStudents as $student) {
-            $userDetails = $userModel->findUserById($student['user_id']);
+            $userDetails = $userModel->getUser($student['user_id']);
 
             $students[] = [
                 'user_id' => $student['user_id'],

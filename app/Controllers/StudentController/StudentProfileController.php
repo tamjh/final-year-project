@@ -13,9 +13,21 @@ class StudentProfileController extends BaseController
     public function studentProfile()
     {
         $student = new Student();
+        $user = new UsersModel();
         $id = user_id();
-        $data = $student->studentProfile($id);
-//        var_dump($data);
+        $userProfile = $user->getUser($id);
+        $studentProfile = $student->getStudentByUserId($id);
+        $data = [
+            'email' => $userProfile['user_email'],
+            'role' => $userProfile['role_id'],
+            'name' => $studentProfile['stu_name'],
+            'matric' => $studentProfile['stu_matric'],
+            'phone' => $studentProfile['stu_phone'],
+            'cgpa' => $studentProfile['stu_cgpa'],
+            'department' => $studentProfile['dep_id'],
+            'batch' => $student->getBatch($studentProfile['batch_id']),
+            'avatarPath' => $userData['stu_avatarPath'] ?? 'default_user.jpg',
+        ];
         return view('content/student/profile', ['student' => $data]);
     }
 

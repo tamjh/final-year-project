@@ -28,12 +28,29 @@ class Batch extends Model
     protected $updatedField  = 'updated_at';
     protected $deletedField  = 'deleted_at';
 
+
+    /**
+     * READ
+     */
     public function getStudent($id){
         $student = new Student();
         $students = $student->where('batch_id', $id)->findAll();
         return $students;
     }
 
+    public function getLatestBatch(){
+        $res = $this->orderBy('end_year', 'desc')->first();
+        return $res;
+    }
+
+    public function getBatch($id){
+        $res = $this->where('batch_id', $id)->first();
+        return $res['start_year']. "/" .$res['end_year'];
+    }
+
+    /**
+     * CREATE
+     */
     public function createBatch(){
         $last_year = $this->orderBy('batch_id','desc')->limit(1)->first();
         $start_year = $last_year['start_year']++;
@@ -48,13 +65,5 @@ class Batch extends Model
         return $res ? $res : "Error occur";
     }
 
-    public function getLatestBatch(){
-        $res = $this->orderBy('end_year', 'desc')->first();
-        return $res;
-    }
 
-    public function getBatch($id){
-        $res = $this->where('batch_id', $id)->first();
-        return $res['start_year']. "/" .$res['end_year'];
-    }
 }

@@ -28,6 +28,9 @@ class Announcement extends Model
     protected $deletedField  = 'deleted_at';
 
 
+    /**
+     * READ
+     */
     public function getStudentAnnouncement(){
         $res = $this->whereIn("ann_view", [1, 3])->orderBy("created_at", "desc")->findAll();
         return $res;
@@ -38,12 +41,8 @@ class Announcement extends Model
         return $res;
     }
 
-    public function posting($data){
-        return $this->insert($data);
-    }
-
     public function getAnnouncement(){
-            $res = $this->orderBy('created_at', 'desc')->findAll();
+        $res = $this->orderBy('created_at', 'desc')->findAll();
         return $res;
     }
 
@@ -52,10 +51,25 @@ class Announcement extends Model
         return $res;
     }
 
+    /**
+     * CREATE
+     */
+    public function posting($data){
+        return $this->insert($data);
+    }
+
+
+    /**
+     * UPDATE
+     */
+
     public function updateAnnouncement($id, $data){
         return $this->update($id, $data);
     }
 
+    /**
+     * DELETE
+     */
     public function deleteAnnouncement($id){
         return $this->where('ann_id', $id)->delete();
     }

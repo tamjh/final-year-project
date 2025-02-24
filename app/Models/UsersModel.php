@@ -15,6 +15,9 @@ class UsersModel extends Model
     protected $protectFields    = true;
     protected $allowedFields    = ['user_email', 'user_password', 'role_id'];
 
+    /**
+     * READ
+     */
     public function findUser($email, $password)
     {
         $user = $this->where('user_email', $email)->first();
@@ -26,6 +29,17 @@ class UsersModel extends Model
         return false;
     }
 
+    public function getUser($id){
+        return $this->where('user_id', $id)->first();
+    }
+
+    public function findUserByEmail($email){
+        return $this->where('user_email', $email)->first();
+    }
+
+    /**
+     * CREATE
+     */
     public function registerStudent($data){
         // print_r($data); 
         $res = $this->insert($data);
@@ -44,32 +58,16 @@ class UsersModel extends Model
         return false; // Return false if the insert fails
     }
 
-    public function getUser($id){
-        $user = $this->where('user_id', $id)->first();
-        return $user;
-    }
 
-    public function getStudent($id){
-        $student = new Student();
-        return $student->where('user_id', $id)->first();
-    }
-
-    public function getSupervisor($id){
-        $sv = new Supervisor();
-        return $sv->where('user_id', $id)->first();
-    }
+    /**
+     * UPDATE
+     */
 
     public function updateUser($uid, $data)
     {
         return $this->where('user_id', $uid)->set($data)->update();
     }
 
-    public function findUserById($id){
-        return $this->where('user_id', $id)->first();
-    }
 
-    public function findUserByEmail($email){
-        return $this->where('user_email', $email)->first();
-    }
 
 }

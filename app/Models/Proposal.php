@@ -27,11 +27,22 @@ class Proposal extends Model
     protected $updatedField  = 'updated_at';
     protected $deletedField  = 'deleted_at';
 
+    /**
+     * READ
+     */
     public function getProposal($stu_id)
     {
         return $this->where('stu_id', $stu_id)->first();
     }
 
+    public function checkFile($stu_id)
+    {
+        return $this->select('pro_filePath')->where('stu_id', $stu_id)->first();
+    }
+
+    /**
+     * CREATE
+     */
     public function submitProposal($stu_id, $data)
     {
         $existingProposal = $this->getProposal($stu_id);
@@ -43,11 +54,9 @@ class Proposal extends Model
         }
     }
 
-    public function checkFile($stu_id)
-    {
-        return $this->select('pro_filePath')->where('stu_id', $stu_id)->first();
-    }
-
+    /**
+     * DELETE
+     */
     public function deleteProposal($stu_id)
     {
         return $this->where('stu_id', $stu_id)->set(['pro_filePath' => null])->update();

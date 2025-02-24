@@ -41,21 +41,21 @@ https://cdn.jsdelivr.net/npm/@toast-ui/editor@3.2.2/dist/toastui-editor.min.css
             <div class="col-md-8 col-sm-12 profile">
                 <div class="input-container">
                     <input type="text" name="user_name" id="user_name" class="form-control"
-                           value="<?= $sv['name'] ?? '' ?>" placeholder="Supervisor Name" required>
+                           value="<?= $sv['name'] ?? '' ?>" required>
                     <label for="user_name">Username</label>
                 </div>
             </div>
             <div class="col-md-2 col-sm-12 profile">
                 <div class="input-container">
                     <input type="text" name="user_office" id="user_office" class="form-control"
-                           value="<?= $sv['office'] ?>" placeholder="Supervisor Office Location" required>
+                           value="<?= $sv['office'] ?>" required>
                     <label for="user_office">Office</label>
                 </div>
             </div>
             <div class="col-md-2 col-sm-12 profile">
                 <div class="input-container">
                     <input type="text" name="user_department" id="user_department" class="form-control"
-                           value="<?= getCertainDepartment($sv['dep']) ?>" placeholder="Supervisor Department" readonly>
+                           value="<?= getCertainDepartment($sv['dep']) ?>" readonly>
                     <label for="user_phone">Department</label>
                 </div>
             </div>
@@ -65,14 +65,14 @@ https://cdn.jsdelivr.net/npm/@toast-ui/editor@3.2.2/dist/toastui-editor.min.css
             <div class="col-md-8 col-sm-12 profile">
                 <div class="input-container">
                     <input type="text" name="user_email" id="user_email" class="form-control"
-                           value="<?= $sv['email'] ?>" placeholder="Supervisor Email Address" required>
+                           value="<?= $sv['email'] ?>" required>
                     <label for="user_email">Email</label>
                 </div>
             </div>
             <div class="col-md-4 col-sm-12 profile">
                 <div class="input-container">
                     <input type="text" name="user_phone" id="user_phone" class="form-control"
-                           value="<?= $sv['phone'] ?>" placeholder="Supervisor Phone Number" required>
+                           value="<?= $sv['phone'] ?>" required>
                     <label for="user_phone">Phone</label>
                 </div>
             </div>

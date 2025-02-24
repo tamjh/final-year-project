@@ -13,9 +13,22 @@ class SVProfileController extends BaseController
 {
     public function svProfile()
     {
-        $sv = new Supervisor();
+        $data = [];
         $id = user_id();
-        $data = $sv->SVProfile($id);
+        $usersModel = new UsersModel();
+        $userById = $usersModel->getUser($id);
+        $sv = new Supervisor();
+        $supervisorInfo = $sv->SVProfileByUserId($id);
+
+        $data = [
+            'name' => $supervisorInfo['sv_name'] ?? '',
+            'office' => $supervisorInfo['sv_office'] ?? '',
+            'email' => $userById['user_email'],
+            'phone' => $supervisorInfo['sv_phone'] ?? '',
+            'dep' => $supervisorInfo['department_id'] ?? '',
+            'sv_requirement' => $supervisorInfo['sv_requirement'] ?? '',
+        ];
+
         return view("content/supervisor/profile", ["sv" => $data, "svRequirement" => $data['sv_requirement'] ?? '']);
     }
 

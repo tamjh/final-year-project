@@ -21,7 +21,7 @@ class LecturerController extends BaseController
 
         foreach ($allSupervisors as $supervisor) {
             // Fetch user details for the supervisor
-            $userDetails = $userModel->findUserById($supervisor['user_id']);
+            $userDetails = $userModel->getUser($supervisor['user_id']);
 
             // Merge supervisor details with user email
             $supervisors[] = [
