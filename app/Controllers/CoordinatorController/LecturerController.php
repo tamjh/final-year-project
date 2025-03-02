@@ -3,6 +3,7 @@
 namespace App\Controllers\CoordinatorController;
 
 use App\Controllers\BaseController;
+use App\Models\Quota;
 use App\Models\Supervisor;
 use App\Models\UsersModel;
 use Couchbase\User;
@@ -10,18 +11,25 @@ use PhpOffice\PhpSpreadsheet\IOFactory;
 
 class LecturerController extends BaseController
 {
+    private $supervisor, $usermodel, $quota;
+
+    public function __construct(){
+        $this->supervisor = new Supervisor();
+        $this->usermodel = new UsersModel();
+        $this->quota = new Quota();
+    }
     public function index()
     {
-        // Get all supervisors
-        $sv = new Supervisor();
-        $allSupervisors = $sv->getAllSV();
 
-        $userModel = new UsersModel();
+        $allSupervisors = $this->supervisor->getAllSV();
+        helper('batch_helper');
+
         $supervisors = [];
 
         foreach ($allSupervisors as $supervisor) {
             // Fetch user details for the supervisor
-            $userDetails = $userModel->getUser($supervisor['user_id']);
+            $userDetails = $this->usermodel->getUser($supervisor['user_id']);
+            $quota1 = $this->quota->getQuota($supervisor['sv_id'], getCurrentBatch()['batch_id']);
 
             // Merge supervisor details with user email
             $supervisors[] = [
@@ -32,11 +40,10 @@ class LecturerController extends BaseController
                 'phone' => $supervisor['sv_phone'],
                 'office' => $supervisor['sv_office'],
                 'department_id' => $supervisor['department_id'],
+                'quota' => $quota1['qt_total'],
+                'quota_leave' => $quota1['qt_leave'],
             ];
         }
-
-//        var_dump($supervisors);
-
         // Pass the data to the view
         return view('content/coordinator/lecturerList', ['supervisors' => $supervisors]);
     }
@@ -62,8 +69,7 @@ class LecturerController extends BaseController
             'role_id' => 3,
             'user_password' => $temp_pwd
         ];
-        $user = new UsersModel();
-        $uid = $user->registerSV($userData);
+        $uid = $this->usermodel->registerSV($userData);
 
         $svData = [
             'user_id' => $uid,
@@ -72,8 +78,7 @@ class LecturerController extends BaseController
             'sv_office' => $data['sv_office'],
             'department_id' => $data['dep_id'],
         ];
-        $sv = new Supervisor();
-        $res = $sv->register($svData);
+        $res = $this->supervisor->register($svData);
         if($res){
             return redirect()->back()->with('success', 'Supervisor created successfully');
         }else{
@@ -165,16 +170,15 @@ class LecturerController extends BaseController
         }
 
         // Load UsersModel to insert user data
-        $userModel = new UsersModel();
 
         // Insert the users in batch and get the inserted user IDs
-        $userModel->insertBatch($userData);
+        $this->usermodel->insertBatch($userData);
 
         // Now prepare the supervisor data
         $svData = [];
         foreach ($batchData as $data) {
             // Find the corresponding user ID (you may need to modify this logic based on your database)
-            $user = $userModel->where('user_email', $data['user_email'])->first();
+            $user = $this->usermodel->where('user_email', $data['user_email'])->first();
 
             if ($user) {
                 $svData[] = [
@@ -188,8 +192,7 @@ class LecturerController extends BaseController
         }
 
         // Load Supervisor model and insert supervisor data in batch
-        $svModel = new Supervisor();
-        return $svModel->insertBatch($svData); // Insert supervisors in batch
+        return $this->supervisor->insertBatch($svData); // Insert supervisors in batch
     }
 
 }

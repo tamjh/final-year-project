@@ -24,4 +24,21 @@ $(function () {
       $(".lec-cont").hide().slice(0, itemsPerPage).show();
     },
   });
+
+  const applyA = $("#submit-application");
+  const applyButton = $(".applyButton");
+
+  if (
+    isRequest.app_status === "pending" ||
+    isRequest.app_status === "accepted"
+  ) {
+    // Check specific status
+    //applyButton.prop("disabled", true);
+    applyButton
+      .removeClass("btn-primary")
+      .addClass("btn-warning")
+      .html("Waiting for reply")
+      .prop("disabled", true);
+    applyA.attr("onclick", "return false");
+  }
 });

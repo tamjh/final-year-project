@@ -4,16 +4,21 @@ namespace App\Controllers\StudentController;
 
 use App\Controllers\BaseController;
 use App\Models\Proposal;
+use App\Models\Student;
 
 class ProposalController extends BaseController
 {
+    private $proposal, $student;
+
+    public function __construct(){
+        $this->proposal = new Proposal();
+        $this->student = new Student();
+    }
+
     public function index()
     {
-        helper('auth_helper');
-        $stu_id = user_id();
-
-        $model = new Proposal();
-        $proposal = $model->getProposal($stu_id);
+        $stu_id = $this->student->getStudentByUserId(user_id())['stu_id'];
+        $proposal = $this->proposal->getProposal($stu_id);
 
         if ($proposal === null) {
             $proposal = [
@@ -28,13 +33,9 @@ class ProposalController extends BaseController
 
     public function submitProposal()
     {
-        helper('auth_helper');
-        $stu_id = user_id();
-
+        $stu_id = $this->student->getStudentByUserId(user_id())['stu_id'];
         //拿到proposal file
         $file = $this->request->getFile('pro_filePath');
-        
-        $model = new Proposal();
 
         // 创建data
         $data = [
@@ -53,7 +54,7 @@ class ProposalController extends BaseController
             $data['pro_filePath'] = $fileName;
 
             // 检查之前有没有proposal
-            $existingProposal = $model->checkFile($stu_id);
+            $existingProposal = $this->proposal->checkFile($stu_id);
             //如果有
             if ($existingProposal && !empty($existingProposal['pro_filePath'])) {
                 //删掉proposal
@@ -66,7 +67,7 @@ class ProposalController extends BaseController
         }
 
         // 提交且成功
-        if ($model->submitProposal($stu_id, $data)) {
+        if ($this->proposal->submitProposal($stu_id, $data)) {
             if (isset($fileName)) {
                 $file->move(FCPATH . 'assets/pdf/', $fileName);
             }
@@ -81,9 +82,8 @@ class ProposalController extends BaseController
     {
         helper('auth_helper');
         $stu_id = user_id();
-        $model = new Proposal();
 
-        $res = $model->deleteProposal($stu_id);
+        $res = $this->proposal->deleteProposal($stu_id);
         if ($res) {
             $fileName = "user_" . $stu_id . "_proposal.pdf";
             $oldPath = FCPATH . 'assets/pdf/' . $fileName;

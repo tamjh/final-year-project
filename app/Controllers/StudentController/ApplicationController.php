@@ -3,49 +3,96 @@
 namespace App\Controllers\StudentController;
 
 use App\Controllers\BaseController;
+use App\Models\Application;
+use App\Models\Quota;
 use App\Models\Student;
 use App\Models\Supervisor;
 use App\Models\UsersModel;
 
 class ApplicationController extends BaseController
 {
+    private $userModel, $student, $supervisor, $quota, $application;
+
+    public function __construct(){
+        $this->userModel = new UsersModel();
+        $this->student = new Student();
+        $this->supervisor = new Supervisor();
+        $this->quota = new Quota();
+        $this->application = new Application();
+    }
+
     public function index()
     {
         helper("auth_helper");
-        $userModel = new UsersModel();
-        $student = new Student();
-        $supervisor = new Supervisor();
-
-        $studentProfile = $student->getStudentByUserId(user_id());
-        $userProfile = $userModel->getUser(user_id());
-        //var_dump($studentProfile);
+        helper("batch_helper");
 
 
+        $studentProfile = $this->student->getStudentByUserId(user_id());
+        $isRequest = $this->application->checkApplicationNow($studentProfile['stu_id']);
+        if($isRequest){
+            $isRequest['sv_name'] = $this->supervisor->SVProfileById($isRequest['sv_id'])['sv_name'];
+        }
 
         $dep_id = $studentProfile['dep_id'];
 
-        $supervisors = $supervisor->getSVByCourse($dep_id);
+        $supervisors = $this->supervisor->getSVByCourse($dep_id);
         // Use reference (&) to modify the array directly
         foreach ($supervisors as &$sv) {
-            $sv['user'] = $userModel->getUser($sv['user_id']);
+            $sv['user'] = $this->userModel->getUser($sv['user_id'])['user_id'];
+            $sv['quota'] = $this->quota->getQuota($sv['sv_id'], getCurrentBatch()['batch_id']);
         }
-        return view('content/student/lecturerList', ["supervisors" => $supervisors]);
+        return view('content/student/lecturerList', ["supervisors" => $supervisors, "isRequest" => $isRequest]);
     }
 
-    public function undergraduateApplication(){
-        return view('content/student/stuApplication');
+    public function undergraduateApplication()
+    {
+        $uid = user_id();
+        $stuid = $this->student->getStudentByUserId($uid)['stu_id'];
+        $applicationHistory = $this->application->getApplicationHistory($stuid);
+        foreach ($applicationHistory as &$history) {
+            $history['sv'] = $this->supervisor->SVProfileById($history['sv_id']);
+        }
+        unset($history);
+//        var_dump($applicationHistory);
+//        exit();
+        return view('content/student/stuApplication', ["history" => $applicationHistory]);
     }
 
-    public function applicationDetail(){
+    public function applicationDetail()
+    {
         return view('content/student/applicationDetail');
     }
 
-    public function lecturerDetail($id){
-        $supervisor = new Supervisor();
-        $usersModel = new UsersModel();
-        $SVProfile = $supervisor->SVProfileById($id);
-        $useremail = $usersModel->getUser($SVProfile['user_id'])['user_email'];
-        print_r($SVProfile['sv_requirement']);
+    public function lecturerDetail($id)
+    {
+        $SVProfile = $this->supervisor->SVProfileById($id);
+        $useremail = $this->userModel->getUser($SVProfile['user_id'])['user_email'];
         return view('content/student/lecturerDetail', ['id' => $id, 'SVProfile' => $SVProfile, 'email' => $useremail]);
     }
+
+    public function sendApplication($svid)
+    {
+        $stu = $this->student->getStudentByUserId(user_id());
+        $batch_id = getCurrentBatch()['batch_id'];
+        $res = $this->application->addApplication($svid, $stu['stu_id'], $batch_id);
+        if ($res) {
+            return redirect()->to("/student/lecturer_list")->with("success", "Application sent!");
+        } else {
+            return redirect()->to("/student/lecturer_list")->with("error", "Application not sent!");
+        }
+    }
+
+    public function getApplicationHistory(){
+        $stuid = user_id();
+        $this->application->getStudentApplications($stuid);
+
+        //return ... ...
+    }
+
+    public function checkApplication(){
+
+    }
+
+
+
 }

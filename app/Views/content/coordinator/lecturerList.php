@@ -15,9 +15,14 @@
 <?= view('shared/page_title', ['title' => 'Supervisor List']) ?>
 <?= view("shared/msg") ?>
 
+<?php
+helper('department_helper');
+helper('batch_helper');
+?>
+
 <div class="supervisorList">
     <div class="header">
-        <p class="title-batch">Batch 2024/2025</p>
+        <p class="title-batch">Batch <?= getCurrentBatch()['start_year'] ?>/<?= getCurrentBatch()['end_year'] ?></p>
         <div class="btn-grp">
             <button class="btn btn-primary" id="new-btn" data-toggle="modal" data-target="#myModal">Add New Supervisor
             </button>
@@ -43,13 +48,12 @@
                     <th>Phone</th>
                     <th>Office</th>
                     <th>Department</th>
+                    <th>Quota</th>
                 </tr>
                 </thead>
                 <tbody>
 
-                <?php
-                    helper('department_helper');
-                ?>
+
 
 
                 <?php if (!empty($supervisors)) {
@@ -61,6 +65,7 @@
                         <td><?= $supervisor['phone'] ?></td>
                         <td><?= $supervisor['office'] ?></td>
                         <td><?= getCertainDepartment($supervisor['department_id']) ?></td>
+                        <td><?= $supervisor['quota'] - $supervisor['quota_leave'] ?>/<?= $supervisor['quota'] ?></td>
                         </tr>
                     <?php endforeach;
                 } ?>

@@ -8,17 +8,22 @@ use App\Models\UsersModel;
 
 class undergraduateController extends BaseController
 {
+    private $student, $userModel;
+
+    public function __construct(){
+        $this->student = new Student();
+        $this->userModel = new UsersModel();
+    }
+
     public function index()
     {
         //step to get all student and non-sv student, then passing to view
 //        ...
 
-        $stu = new Student();
-        $allStudents = $stu->getAllStudent();
+        $allStudents = $this->student->getAllStudent();
         $students = [];
-        $userModel = new UsersModel();
         foreach ($allStudents as $student) {
-            $userDetails = $userModel->getUser($student['user_id']);
+            $userDetails = $this->userModel->getUser($student['user_id']);
 
             $students[] = [
                 'user_id' => $student['user_id'],

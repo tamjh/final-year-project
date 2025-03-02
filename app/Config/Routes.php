@@ -94,6 +94,7 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
         $routes->get('lecturer/(:num)', [\App\Controllers\StudentController\ApplicationController::class, 'lecturerDetail'], ['as' => 'lecturerDetail']);
         $routes->get('student_application', [\App\Controllers\StudentController\ApplicationController::class, 'undergraduateApplication'], ['as' => 'undergraduateApplication']);
         $routes->get('result', [\App\Controllers\StudentController\ApplicationController::class, 'applicationDetail'], ['as' => 'applicationDetail']);
+        $routes->get('send_application/(:num)', [\App\Controllers\StudentController\ApplicationController::class, 'sendApplication'], ['as' => 'sendApplication']);
     });
 
     /**

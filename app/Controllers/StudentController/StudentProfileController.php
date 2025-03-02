@@ -10,13 +10,17 @@ use CodeIgniter\Config\Services;
 
 class StudentProfileController extends BaseController
 {
+    private $student, $user;
+
+    public function __construct(){
+        $this->student = new Student();
+        $this->user = new UsersModel();
+    }
     public function studentProfile()
     {
-        $student = new Student();
-        $user = new UsersModel();
         $id = user_id();
-        $userProfile = $user->getUser($id);
-        $studentProfile = $student->getStudentByUserId($id);
+        $userProfile = $this->user->getUser($id);
+        $studentProfile = $this->student->getStudentByUserId($id);
         $data = [
             'email' => $userProfile['user_email'],
             'role' => $userProfile['role_id'],
@@ -25,7 +29,7 @@ class StudentProfileController extends BaseController
             'phone' => $studentProfile['stu_phone'],
             'cgpa' => $studentProfile['stu_cgpa'],
             'department' => $studentProfile['dep_id'],
-            'batch' => $student->getBatch($studentProfile['batch_id']),
+            'batch' => $this->student->getBatch($studentProfile['batch_id']),
             'avatarPath' => $userData['stu_avatarPath'] ?? 'default_user.jpg',
         ];
         return view('content/student/profile', ['student' => $data]);
@@ -128,18 +132,8 @@ class StudentProfileController extends BaseController
             'stu_phone' => $userData['user_phone'],
             'stu_cgpa' => (float)$userData['user_cgpa']
         ];
-
-        // Debug: Check if the data is actually different from current values
-        //var_dump($userData);
-        //var_dump($stu_data, $user_data);
-
-
-        // Create instances of the models
-        $student = new Student();
-        $user = new UsersModel();
-
         // Check if the student exists before updating
-        $studentExists = $student->where('user_id', $uid)->first();
+        $studentExists = $this->student->where('user_id', $uid)->first();
         if (!$studentExists) {
             return redirect()->back()->with('error', 'Student not found.');
         }
@@ -149,8 +143,8 @@ class StudentProfileController extends BaseController
         }
 
         // Update the profiles in the database
-        $stu_res = $student->updateProfile($uid, $stu_data);
-        $user_res = $user->updateUser($uid, $user_data);
+        $stu_res = $this->student->updateProfile($uid, $stu_data);
+        $user_res = $this->user->updateUser($uid, $user_data);
 
         // Check if both updates were successful
         if ($stu_res && $user_res) {

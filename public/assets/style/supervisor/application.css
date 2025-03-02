@@ -15,7 +15,6 @@
 /* Right section for the main content */
 /* Ensure the .right container uses its full width */
 .stu-application .right {
-    background-color: #f28c82;
     padding: 20px;
     border-radius: 10px;
     width: 100%; /* Ensures the container spans full width */
@@ -92,23 +91,34 @@
 }
 
 .stu-application {
-    position: relative; /* Necessary for positioning the ::after pseudo-element */
-    padding-bottom: 15px; /* Creates space for the timeline at the bottom */
+    background-color: #f5f5f5; /* Light gray background for contrast */
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 10px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-/* Adding the timeline using the ::after pseudo-element */
 .stu-application .right::after {
     content: "";
     position: absolute;
-    bottom: 0px; /* Adjusts the position below the .right container */
+    bottom: 0px;
     left: 0;
-    height: 10px; /* Sleek height for the gradient bar */
-    width: 100%; /* Matches the width of the .right container */
-    background: linear-gradient(90deg, #ff0505, #28a745); /* Left red (#ff0000), right green (#28a745) */
-    border-radius: 15px; /* Rounded ends */
-    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1); /* Adds depth */
-    z-index: 0; /* Ensures it appears below content */
+    height: 8px;
+    width: var(--progress-width, 100%);
+    background: linear-gradient(90deg,
+    hsl(0, 80%, 50%) 0%,   /* Red */
+    hsl(30, 90%, 55%) 50%, /* Orange */
+    hsl(140, 70%, 40%) 100% /* Muted Green */
+    );
+    border-radius: 15px;
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
 }
+
+.button-group{
+    margin-top: 10px;
+    float: right;
+}
+
 
 @media (max-width: 769px) {
 

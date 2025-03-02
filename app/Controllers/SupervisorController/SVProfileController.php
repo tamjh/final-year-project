@@ -11,14 +11,21 @@ use CodeIgniter\Config\Services;
 
 class SVProfileController extends BaseController
 {
+    private $supervisor, $usermodel;
+
+    public function __construct(){
+        $this->supervisor = new Supervisor();
+        $this->usermodel = new UsersModel();
+    }
+
     public function svProfile()
     {
         $data = [];
         $id = user_id();
-        $usersModel = new UsersModel();
-        $userById = $usersModel->getUser($id);
-        $sv = new Supervisor();
-        $supervisorInfo = $sv->SVProfileByUserId($id);
+
+        $userById = $this->usermodel->getUser($id);
+
+        $supervisorInfo = $this->supervisor->SVProfileByUserId($id);
 
         $data = [
             'name' => $supervisorInfo['sv_name'] ?? '',
@@ -64,9 +71,8 @@ class SVProfileController extends BaseController
         helper('auth_helper');
         helper('avatar_helper');
         $uid = user_id();
-        $sv = new Supervisor();
-        $existingAvatar = $sv->checkAvatar($uid);
-        if($sv->deleteAvatar($uid)){
+        $existingAvatar = $this->supervisor->checkAvatar($uid);
+        if($this->supervisor->deleteAvatar($uid)){
             $oldPath = FCPATH . 'assets/image/user_avatar/' . $existingAvatar;
             if (file_exists($oldPath)) {
                 unlink($oldPath);
@@ -119,10 +125,9 @@ class SVProfileController extends BaseController
         ];
 
         // Proceed with profile update logic here
-        $sv = new Supervisor();
-        $user = new UsersModel();
-        $sv_res = $sv->updateProfile($uid, $sv_data);
-        $user_res = $user->updateUser($uid, $user_data);
+
+        $sv_res = $this->supervisor->updateProfile($uid, $sv_data);
+        $user_res = $this->usermodel->updateUser($uid, $user_data);
 
         // Check if both updates were successful
         if ($sv_res && $user_res) {

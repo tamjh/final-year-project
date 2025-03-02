@@ -7,10 +7,15 @@ use App\Models\Announcement;
 
 class StudentAnnouncmentController extends BaseController
 {
+    private $announcement;
+
+    public function __construct(){
+        $this->announcement = new Announcement();
+    }
+
     public function index($id)
     {
-        $ann = new Announcement();
-        $data = $ann->find($id);
+        $data = $this->announcement->find($id);
 
         // Ensure 'ann_detail' exists and then parse it
         if (!empty($data['ann_detail'])) {

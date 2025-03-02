@@ -13,10 +13,15 @@ helper("notification");
 
 class DashboardController extends BaseController
 {
+    private $announcement;
+
+    public function __construct(){
+        $this->announcement = new Announcement();
+    }
+
     public function dashboard()
     {
-        $announcement = new Announcement();
-        $data = $announcement->getAnnouncement();
+        $data = $this->announcement->getAnnouncement();
         require_once APPPATH . 'Libraries/Parsedown.php';
         $parsedown = new \Parsedown();
         $parsedown->setSafeMode(true);
@@ -29,8 +34,7 @@ class DashboardController extends BaseController
 
     public function studentDashboard()
     {
-        $announcement = new Announcement();
-        $data = $announcement->getStudentAnnouncement();
+        $data = $this->announcement->getStudentAnnouncement();
         require_once APPPATH . 'Libraries/Parsedown.php';
         $parsedown = new \Parsedown();
         foreach ($data as &$post) {
@@ -46,8 +50,7 @@ class DashboardController extends BaseController
         $data = [];
         if ($id != null) {
             $action = "update";
-            $announcement = new Announcement();
-            $data = $announcement->selectAnnouncetion($id);
+            $data = $this->announcement->selectAnnouncetion($id);
         }
         $announcementContent = $data['ann_detail'] ?? "";
         return view('content/coordinator/new_post', ['annContent' => $announcementContent, 'data' => $data, 'action' => $action]);
@@ -79,17 +82,15 @@ class DashboardController extends BaseController
             return $response;
         }
 
-        $announcement = new Announcement();
-
         if ($action == "update") {
-            $announcement->updateAnnouncement($data['ann_id'], $data);
+            $this->announcement->updateAnnouncement($data['ann_id'], $data);
             $response = $this->response->setJSON([
                 'success' => true,
                 'message' => 'Post updated successfully',
                 'data' => $data
             ]);
         } else {
-            $announcement->insert($data);
+            $this->announcement->insert($data);
 
 //            if ($data['ann_view'] == 1) {
 //                $students = new Student();
@@ -135,8 +136,7 @@ class DashboardController extends BaseController
     public function deletePost()
     {
         $id = $this->request->getPost('ann_id');
-        $announcement = new Announcement();
-        $res = $announcement->deleteAnnouncement($id);
+        $res = $this->announcement->deleteAnnouncement($id);
         if ($res) {
             return redirect()->back()->with('success', 'Post deleted successfully');
         }

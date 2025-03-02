@@ -8,6 +8,9 @@
 <?= $this->section('scriptPattern') ?>
 <script src="<?= base_url('assets/script/student/lecturerList.js'); ?>"></script>
 <script src="<?= base_url('assets/library/pagination/jquery.simplePagination.js'); ?>"></script>
+<script>
+    var isRequest = <?= json_encode($isRequest) ?>;
+</script>
 <?= $this->endSection() ?>
 
 <?= $this->section('main') ?>
@@ -19,6 +22,16 @@
         <a href="<?= route_to('undergraduateApplication') ?>"><p>Application</p></a>
     </div>
 
+    <?php
+        if ($isRequest) {
+            ?>
+        <div class="alert alert-warning">
+            You are request to DR.<?= esc($isRequest['sv_name']) ?>. Please waiting for approval.
+        </div>
+    <?php
+        }
+    ?>
+
     <div class="lect-list">
         <div class="paginated-items">
 
@@ -29,11 +42,11 @@
                             <div class="lect col-md-10 col-sm-12 ">
                                 <div>
                                     <div class="lect-name">DR.<?= esc($supervisor['sv_name']) ?></div>
-                                    <div class="lect_quota">(5 / 6)</div>
+                                    <div class="lect_quota">(<?= esc($supervisor['quota']['qt_leave']) ?> / <?= esc($supervisor['quota']['qt_total']) ?>)</div>
                                 </div>
                             </div>
                             <div class="col-md-2 col-sm-12 d-flex justify-content-center align-items-center">
-                                <button class="btn btn-primary">Apply</button>
+                                <a id="submit-application" href="<?= route_to("sendApplication", $supervisor['sv_id']) ?>" onclick=""><button  class="applyButton btn btn-primary">Apply</button></a>
                             </div>
                         </div>
                     </a>

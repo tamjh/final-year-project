@@ -40,6 +40,7 @@ class Batch extends Model
 
     public function getLatestBatch(){
         $res = $this->orderBy('end_year', 'desc')->first();
+
         return $res;
     }
 
