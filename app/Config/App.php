@@ -199,4 +199,18 @@ class App extends BaseConfig
      * @see http://www.w3.org/TR/CSP/
      */
     public bool $CSPEnabled = false;
+
+    /**
+     * --------------------------------------------------------------------------
+     * CSRF Protection
+     * --------------------------------------------------------------------------
+     *
+     * Cross-Site Request Forgery (CSRF) settings.
+     */
+    public $csrfProtection = 'session'; // or 'cookie'
+    public $tokenName = 'csrf_token_name';
+    public $headerName = 'X-CSRF-TOKEN';
+    public $cookieName = 'csrf_cookie_name';
+    public $expires = 7200; // Token expiration time in seconds
+    public $regenerate = true;
 }

@@ -1,10 +1,11 @@
 <?= $this->extend('layout/student_nav') ?>
 
 <?= $this->section('stylePattern') ?>
-<link rel="stylesheet" href="<?= base_url('assets/style/student/studentApplication.css') ?>"></link>
+<link rel="stylesheet" href="<?= base_url('assets/style/student/studentApplication.css') ?>"/>
 <?= $this->endSection() ?>
 
 <?= $this->section('scriptPattern') ?>
+    <script src="<?= base_url('assets/script/student/stuApplication.js'); ?>"></script>
 <?= $this->endSection() ?>
 
 <?= $this->section('main') ?>
@@ -17,26 +18,42 @@
     </div>
     <?php if (!empty($history)) {
         foreach ($history as $historyItem): ?>
-        <a href="<?= route_to('applicationDetail') ?>">
-            <div class="row lec-cont">
-                <div class="lect col-md-10 col-sm-12 d-flex justify-content-between align-items-center">
-                    <div>
-                        <div class="lect-name">DR.<?= $historyItem['sv']['sv_name'] ?></div>
+            <?php if($historyItem['app_status'] == "pending"): ?>
+                <div class="row lec-cont">
+                        <div class="lect col-md-10 col-sm-12 d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="lect-name">DR.<?= $historyItem['sv']['sv_name'] ?></div>
+                            </div>
+                        </div>
+                    <div class="col-md-2 col-sm-12 d-flex justify-content-center align-items-center">
+                            <button class="btn btn-warning" id="pending-btn" disabled>Pending</button>
                     </div>
                 </div>
-                <div class="col-md-2 col-sm-12 d-flex justify-content-center align-items-center">
-                    <?php if($historyItem['app_status'] == "pending"): ?>
-                <button class="btn btn-warning">Pending</button>
-            <?php elseif($historyItem['app_status'] == "rejected"): ?>
-            <button class="btn btn-danger">Rejected</button>
             <?php else: ?>
-                <button class="btn btn-success">Success</button>
-            <?php endif; ?>
+                <div class="row lec-cont">
+                    <a href="<?= route_to('applicationDetail') ?>">
+
+                        <div class="lect col-md-10 col-sm-12 d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="lect-name">DR.<?= $historyItem['sv']['sv_name'] ?></div>
+                            </div>
+                        </div>
+
+
+                    </a>
+                    <div class="col-md-2 col-sm-12 d-flex justify-content-center align-items-center">
+                        <?php if ($historyItem['app_status'] == "rejected"): ?>
+                            <button class="btn btn-danger">Rejected</button>
+                        <?php else: ?>
+                            <button class="btn btn-success">Success</button>
+                        <?php endif; ?>
+                    </div>
                 </div>
-            </div>
-        </a>
+            <?php endif; ?>
+
         <?php endforeach;
     } ?>
 </div>
+
 
 <?= $this->endSection() ?>

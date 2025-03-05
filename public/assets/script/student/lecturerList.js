@@ -28,17 +28,34 @@ $(function () {
   const applyA = $("#submit-application");
   const applyButton = $(".applyButton");
 
-  if (
-    isRequest.app_status === "pending" ||
-    isRequest.app_status === "accepted"
-  ) {
-    // Check specific status
-    //applyButton.prop("disabled", true);
-    applyButton
-      .removeClass("btn-primary")
-      .addClass("btn-warning")
-      .html("Waiting for reply")
-      .prop("disabled", true);
-    applyA.attr("onclick", "return false");
+  if (isRequest && isRequest.app_status) {
+    if (
+      isRequest.app_status === "pending" ||
+      isRequest.app_status === "accepted"
+    ) {
+      $(".applyButton")
+        .removeClass("btn-primary")
+        .addClass("btn-warning")
+        .text("Waiting for reply")
+        .prop("disabled", true);
+      $("#submit-application").attr("onclick", "return false");
+    }
   }
+
+  $(".applyButton").click(function (event) {
+    event.stopPropagation();
+    event.preventDefault();
+
+    const svName = $(this).data("name");
+    const svId = $(this).data("id");
+    console.log(svName);
+    console.log(svId);
+    $("#myModal").modal("show");
+    $("#nameplaceholder").text(svName);
+    $("#submitId").val(svId);
+  });
+
+  $(".cancel-btn").click(function () {
+    $("#myModal").modal("hide");
+  });
 });

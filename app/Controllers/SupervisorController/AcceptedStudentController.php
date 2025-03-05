@@ -10,4 +10,5 @@ class AcceptedStudentController extends BaseController
     {
         return view('content/supervisor/acceptedStudent');
     }
+
 }

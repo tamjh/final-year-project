@@ -34,26 +34,53 @@
 
     <div class="lect-list">
         <div class="paginated-items">
-
             <?php if (isset($supervisors)) {
                 foreach ($supervisors as $supervisor): ?>
-                    <a href="<?= route_to('lecturerDetail', $supervisor['sv_id']) ?>">
-                        <div class="row lec-cont">
-                            <div class="lect col-md-10 col-sm-12 ">
+                    <div class="row lec-cont">
+                        <div class="lect col-md-10 col-sm-12">
+                            <a href="<?= route_to('lecturerDetail', $supervisor['sv_id']) ?>" class="lect-link">
                                 <div>
                                     <div class="lect-name">DR.<?= esc($supervisor['sv_name']) ?></div>
                                     <div class="lect_quota">(<?= esc($supervisor['quota']['qt_leave']) ?> / <?= esc($supervisor['quota']['qt_total']) ?>)</div>
                                 </div>
-                            </div>
-                            <div class="col-md-2 col-sm-12 d-flex justify-content-center align-items-center">
-                                <a id="submit-application" href="<?= route_to("sendApplication", $supervisor['sv_id']) ?>" onclick=""><button  class="applyButton btn btn-primary">Apply</button></a>
-                            </div>
+                            </a>
                         </div>
-                    </a>
+                        <div class="col-md-2 col-sm-12 d-flex justify-content-center align-items-center">
+                            <button class="applyButton btn btn-primary" data-id="<?= $supervisor['sv_id'] ?>" data-name="<?= $supervisor['sv_name'] ?>">Apply</button>
+                        </div>
+                    </div>
                 <?php endforeach;
             } ?>
         </div>
         <div class="pagination-controls"></div>
+    </div>
+
+</div>
+
+<div class="modal fade" id="myModal" role="dialog">
+    <div class="modal-dialog">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Confirm Application DR. <span id="nameplaceholder"></span></h4>
+            </div>
+            <form action="<?= route_to('sendApplication') ?>" method="post">
+                <!--enable csrf-->
+                <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>" />
+                <input id="submitId" type="hidden" name="svid" />
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Are you sure to apply?</label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <input type="submit" class="btn btn-success" value="Yes">
+                    <button type="button" class="btn btn-secondary cancel-btn" data-dismiss="modal">Cancel</button>
+                </div>
+            </form>
+
+
+        </div>
     </div>
 </div>
 

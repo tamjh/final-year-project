@@ -1,7 +1,5 @@
 <?= $this->extend('layout/app') ?>
 
-
-
 <?= $this->section('stylePattern') ?>
 <link rel="stylesheet" href="<?= base_url('assets/style/shared/nav.css') ?>">
 <?= $this->endSection() ?>

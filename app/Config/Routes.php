@@ -94,7 +94,7 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
         $routes->get('lecturer/(:num)', [\App\Controllers\StudentController\ApplicationController::class, 'lecturerDetail'], ['as' => 'lecturerDetail']);
         $routes->get('student_application', [\App\Controllers\StudentController\ApplicationController::class, 'undergraduateApplication'], ['as' => 'undergraduateApplication']);
         $routes->get('result', [\App\Controllers\StudentController\ApplicationController::class, 'applicationDetail'], ['as' => 'applicationDetail']);
-        $routes->get('send_application/(:num)', [\App\Controllers\StudentController\ApplicationController::class, 'sendApplication'], ['as' => 'sendApplication']);
+        $routes->post('send_application', [\App\Controllers\StudentController\ApplicationController::class, 'sendApplication'], ['as' => 'sendApplication']);
     });
 
     /**
@@ -125,6 +125,7 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
          */
         $routes->get('application', [\App\Controllers\SupervisorController\SVApplicationController::class, 'index'], ['as' => 'applicationList']);
         $routes->get('stu/(:num)', [\App\Controllers\SupervisorController\SVApplicationController::class, 'studentDetail'], ['as' => 'studentDetail']);
+        $routes->post('result', [\App\Controllers\SupervisorController\SVApplicationController::class, 'applicationResult'], ['as' => 'result']);
 
         /********************************
          *  accepted student management

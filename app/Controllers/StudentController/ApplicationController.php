@@ -23,10 +23,6 @@ class ApplicationController extends BaseController
 
     public function index()
     {
-        helper("auth_helper");
-        helper("batch_helper");
-
-
         $studentProfile = $this->student->getStudentByUserId(user_id());
         $isRequest = $this->application->checkApplicationNow($studentProfile['stu_id']);
         if($isRequest){
@@ -41,6 +37,8 @@ class ApplicationController extends BaseController
             $sv['user'] = $this->userModel->getUser($sv['user_id'])['user_id'];
             $sv['quota'] = $this->quota->getQuota($sv['sv_id'], getCurrentBatch()['batch_id']);
         }
+//        var_dump($supervisors);
+//        exit();
         return view('content/student/lecturerList', ["supervisors" => $supervisors, "isRequest" => $isRequest]);
     }
 
@@ -70,8 +68,9 @@ class ApplicationController extends BaseController
         return view('content/student/lecturerDetail', ['id' => $id, 'SVProfile' => $SVProfile, 'email' => $useremail]);
     }
 
-    public function sendApplication($svid)
+    public function sendApplication()
     {
+        $svid = $this->request->getVar('svid');
         $stu = $this->student->getStudentByUserId(user_id());
         $batch_id = getCurrentBatch()['batch_id'];
         $res = $this->application->addApplication($svid, $stu['stu_id'], $batch_id);

@@ -67,12 +67,34 @@ class Application extends Model
         return $this->where(['sv_id' => $svid, 'batch_id' => $batch_id, "app_status" => "pending"])->findAll();
     }
 
+    public function acceptApplication($sv_id, $stu_ids) {
+        $data = [];
+
+        foreach ($stu_ids as $stu_id) {
+            $data[] = [
+                'stu_id' => $stu_id,
+                'sv_id' => $sv_id,
+                'app_status' => 'accepted'
+            ];
+        }
+
+        return $this->updateBatch($data, 'stu_id');
+    }
+
+
     public function rejectApplication($app_id, $reason) {
         $data = [
             'app_status' => 'rejected',
             'app_rejected_reason' => $reason
         ];
         return $this->update($app_id, $data);
+    }
+
+    public function rejectMultiple($svid, $stu_ids, $reason){
+        return $this->where('sv_id', $svid)
+            ->whereIn('stu_id', $stu_ids)
+            ->set(['app_rejected_reason' => $reason, 'app_status' => 'rejected'])
+            ->update();
     }
 
 
