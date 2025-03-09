@@ -29,14 +29,22 @@ $(function () {
   const applyButton = $(".applyButton");
 
   if (isRequest && isRequest.app_status) {
-    if (
-      isRequest.app_status === "pending" ||
-      isRequest.app_status === "accepted"
-    ) {
+    if (isRequest.app_status === "pending") {
       $(".applyButton")
         .removeClass("btn-primary")
         .addClass("btn-warning")
-        .text("Waiting for reply")
+        .text("Unable to apply")
+        .prop("disabled", true);
+      $("#submit-application").attr("onclick", "return false");
+    }
+  }
+
+  if (isRequest && isRequest.app_status) {
+    if (isRequest.app_status === "accepted") {
+      $(".applyButton")
+        .removeClass("btn-primary")
+        .addClass("btn-success")
+        .text("Unable to apply")
         .prop("disabled", true);
       $("#submit-application").attr("onclick", "return false");
     }

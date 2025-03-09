@@ -17,3 +17,14 @@ function getCurrentBatch()
 
     return $_SESSION['batch'];
 }
+
+function getAllBatches(): array {
+    // Initialize Batch model
+    $batchModel = new Batch();
+
+    // Retrieve all batches
+    $allBatch = $batchModel->findAll();
+
+    // Ensure the result is always an array
+    return is_array($allBatch) ? $allBatch : [];
+}

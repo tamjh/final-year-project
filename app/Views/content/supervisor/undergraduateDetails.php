@@ -3,6 +3,10 @@
 <?= $this->section('stylePattern') ?>
     <link rel="stylesheet" href="<?= base_url('assets/style/shared/pageTitle.css') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/style/supervisor/undergraduateDetails.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/style/shared/alert-flash.css') ?>">
+<?= $this->endSection() ?>
+<?= $this->section('metaPattern') ?>
+    <meta name="csrf-token" content="<?= csrf_hash() ?>">
 <?= $this->endSection() ?>
 
 <?= $this->section('scriptPattern') ?>
@@ -19,7 +23,7 @@
             document.getElementById("my-pdf").innerHTML = "<p>No PDF available.</p>";
         }
     </script>
-
+    <script src="<?= base_url('assets/script/shared/bootstrap-flash-alert.js'); ?>"></script>
 <?= $this->endSection() ?>
 
 <?= $this->section('main') ?>
@@ -28,13 +32,14 @@
     <div class="top container">
         <div class="stu-top">
             <p class="stu-name"><?= $student['stu_name'] ?></p>
-            <div class="option-btn button">
+            <div class="option-btn button" data-submit-url="<?= route_to("result") ?>">
                 <button class="btn btn-danger reject_btn" data-toggle="modal" data-target="#rejectModal">Reject</button>
                 <button class="btn btn-success">Accept</button>
             </div>
         </div>
         <div class="stu-info">
             <div class="info-top">
+                <input type="hidden" id="id" value="<?= $student['stu_id'] ?>" />
                 <p><b>Program: </b><span class="capsule"><?= getCertainDepartment($student['dep_id']) ?></span></p>
                 <p><b>Matric Number: </b><span class="capsule"><?= $student['stu_matric'] ?></span></p>
             </div>
@@ -64,9 +69,10 @@
                 <div class="modal-header">
                     <h4 class="modal-title">Reject this application</h4>
                 </div>
-                <form action="#" method="post">
+                <form id="reject-form" method="post">
                     <!--enable csrf-->
-                    <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>">
+                    <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>" />
+
                     <div class="modal-body">
                         <p>Please write the rejection reason.</p>
                         <textarea name="rejectReason" id="rejectReason" cols="30" rows="5"

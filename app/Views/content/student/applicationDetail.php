@@ -17,7 +17,7 @@
 <div class="top container my-4 p-3 border rounded">
     <div class="row mb-3">
         <div class="col-12">
-            <p class="lect-name fw-bold text-truncate">DR.XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</p>
+            <p class="lect-name fw-bold text-truncate"><?= $result['sv_name'] ?></p>
         </div>
     </div>
     <div class="row align-items-center mb-3">
@@ -33,7 +33,7 @@
     <div class="row">
         <div class="col-12">
             <div class="alert alert-secondary" role="alert">
-                This idea is too general, please provide more creative and functional ideas.
+                <?= $result['app_rejected_reason'] ?>
             </div>
         </div>
     </div>

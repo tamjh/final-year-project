@@ -52,6 +52,13 @@ class Quota extends Model
             ->update();
     }
 
+    public function incrementQuota($svid, $batchId){
+        return $this->where(["sv_id" => $svid, "batch_id" => $batchId])
+            ->set("qt_leave", "qt_leave + 1", false)
+            ->update();
+
+    }
+
     public function acceptStudent($svid, $batchId, $numOfAccepted){
         $qt_leave = $this->getQuota($svid, $batchId)['qt_leave'];
         $qt_leave_new = $qt_leave - $numOfAccepted;

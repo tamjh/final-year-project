@@ -29,6 +29,7 @@ class ApplicationController extends BaseController
             $isRequest['sv_name'] = $this->supervisor->SVProfileById($isRequest['sv_id'])['sv_name'];
         }
 
+
         $dep_id = $studentProfile['dep_id'];
 
         $supervisors = $this->supervisor->getSVByCourse($dep_id);
@@ -56,9 +57,12 @@ class ApplicationController extends BaseController
         return view('content/student/stuApplication', ["history" => $applicationHistory]);
     }
 
-    public function applicationDetail()
+    public function applicationDetail($id)
     {
-        return view('content/student/applicationDetail');
+        $resultById = $this->application->getResultById($id);
+        $svname = $this->supervisor->SVProfileById($resultById['sv_id'])['sv_name'];
+        $resultById['sv_name'] = $svname;
+        return view('content/student/applicationDetail', ['result' => $resultById]);
     }
 
     public function lecturerDetail($id)
@@ -80,18 +84,5 @@ class ApplicationController extends BaseController
             return redirect()->to("/student/lecturer_list")->with("error", "Application not sent!");
         }
     }
-
-    public function getApplicationHistory(){
-        $stuid = user_id();
-        $this->application->getStudentApplications($stuid);
-
-        //return ... ...
-    }
-
-    public function checkApplication(){
-
-    }
-
-
 
 }

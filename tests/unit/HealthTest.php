@@ -47,4 +47,24 @@ final class HealthTest extends CIUnitTestCase
             'baseURL "' . $reader->baseURL . '" in app/Config/App.php is not valid URL'
         );
     }
+
+    public function testCheckAllBatch(): void {
+        $batches = getAllBatches();
+
+        // Debugging (Remove this after testing)
+        var_export($batches);
+        exit;
+
+        $this->assertIsArray($batches, "Batches should be an array.");
+        $this->assertNotEmpty($batches, "Batches should not be empty.");
+
+        foreach ($batches as $batch) {
+            $this->assertArrayHasKey('batch_id', $batch);
+            $this->assertArrayHasKey('start_year', $batch);
+            $this->assertArrayHasKey('end_year', $batch);
+        }
+    }
+
+
+
 }

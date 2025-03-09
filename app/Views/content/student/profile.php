@@ -97,7 +97,7 @@
                 <div class="col-12 profile">
                     <div class="input-container">
                         <!-- if have sv, display sv name, else display N/A -->
-                        <input type="text" name="sv_name" id="" class="form-control" value="N/A"
+                        <input type="text" name="sv_name" id="" class="form-control" value="<?= esc($student['svName']) ?? 'N/A' ?>"
                                readonly>
                         <label for="">FYP Supervisor</label>
                     </div>

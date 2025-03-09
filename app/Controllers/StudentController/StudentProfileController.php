@@ -3,24 +3,29 @@
 namespace App\Controllers\StudentController;
 
 use App\Controllers\BaseController;
+use App\Models\AcceptedStudent;
 use App\Models\Student;
+use App\Models\Supervisor;
 use App\Models\UsersModel;
 use App\Validation\ProfileValidation;
 use CodeIgniter\Config\Services;
 
 class StudentProfileController extends BaseController
 {
-    private $student, $user;
+    private $student, $user, $acc_student, $supervisor;
 
     public function __construct(){
         $this->student = new Student();
         $this->user = new UsersModel();
+        $this->acc_student = new AcceptedStudent();
+        $this->supervisor = new Supervisor();
     }
     public function studentProfile()
     {
         $id = user_id();
         $userProfile = $this->user->getUser($id);
         $studentProfile = $this->student->getStudentByUserId($id);
+        $sv = $this->acc_student->checkAcceptedStudent($studentProfile['stu_id']);
         $data = [
             'email' => $userProfile['user_email'],
             'role' => $userProfile['role_id'],
@@ -31,6 +36,7 @@ class StudentProfileController extends BaseController
             'department' => $studentProfile['dep_id'],
             'batch' => $this->student->getBatch($studentProfile['batch_id']),
             'avatarPath' => $userData['stu_avatarPath'] ?? 'default_user.jpg',
+            'svName' => $sv['supervisor_name'] ?? null
         ];
         return view('content/student/profile', ['student' => $data]);
     }

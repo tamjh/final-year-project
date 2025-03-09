@@ -29,10 +29,20 @@
                             <button class="btn btn-warning" id="pending-btn" disabled>Pending</button>
                     </div>
                 </div>
+            <?php elseif($historyItem['app_status'] == "accepted"): ?>
+                <div class="row lec-cont">
+                    <div class="lect col-md-10 col-sm-12 d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="lect-name">DR.<?= $historyItem['sv']['sv_name'] ?></div>
+                        </div>
+                    </div>
+                    <div class="col-md-2 col-sm-12 d-flex justify-content-center align-items-center">
+                        <button class="btn btn-success" id="pending-btn" disabled>Accepted</button>
+                    </div>
+                </div>
             <?php else: ?>
                 <div class="row lec-cont">
-                    <a href="<?= route_to('applicationDetail') ?>">
-
+                    <a href="<?= route_to('applicationDetail', $historyItem['app_id']) ?>">
                         <div class="lect col-md-10 col-sm-12 d-flex justify-content-between align-items-center">
                             <div>
                                 <div class="lect-name">DR.<?= $historyItem['sv']['sv_name'] ?></div>

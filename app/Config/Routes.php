@@ -93,7 +93,7 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
         $routes->get('lecturer_list', [\App\Controllers\StudentController\ApplicationController::class, 'index'], ['as' => 'stu_lecturerList']);
         $routes->get('lecturer/(:num)', [\App\Controllers\StudentController\ApplicationController::class, 'lecturerDetail'], ['as' => 'lecturerDetail']);
         $routes->get('student_application', [\App\Controllers\StudentController\ApplicationController::class, 'undergraduateApplication'], ['as' => 'undergraduateApplication']);
-        $routes->get('result', [\App\Controllers\StudentController\ApplicationController::class, 'applicationDetail'], ['as' => 'applicationDetail']);
+        $routes->get('result/(:num)', [\App\Controllers\StudentController\ApplicationController::class, 'applicationDetail'], ['as' => 'applicationDetail']);
         $routes->post('send_application', [\App\Controllers\StudentController\ApplicationController::class, 'sendApplication'], ['as' => 'sendApplication']);
     });
 
@@ -132,5 +132,6 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
          * ******************************
          */
         $routes->get('accepted', [\App\Controllers\SupervisorController\AcceptedStudentController::class, 'index'], ['as' => 'acceptedStudentList']);
+        $routes->post('remove', [\App\Controllers\SupervisorController\SVApplicationController::class, 'removeStudent'], ['as' => 'removeStudent']);
     });
 });

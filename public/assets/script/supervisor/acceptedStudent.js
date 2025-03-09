@@ -1,60 +1,67 @@
 $(document).on("click", ".btnDialog", function () {
-  const id = $(this).data("id");
-  $("#dialog").dialogBox({
-    // the width/height of the dialog box.
-    width: 600,
-    height: null,
-
-    // enable adaptive content
-    autoSize: true,
-
-    // auto close after a timeout.
-    // requires 'time' option
-    autoHide: false,
-
-    // timeout for auto close
-    time: 3000,
-
-    // z-index
-    zIndex: 99999,
-
-    // display a fullscreen mask layer
-    hasMask: true,
-
-    // display a close button
-    hasClose: true,
-
-    // display confirm/cancel buttons
-    hasBtn: true,
-
-    // confirm button text
-    confirmValue: "Yes",
-
-    // confirm callback
-    confirm: function () {},
-
-    // cancel button text
-    cancelValue: "Back",
-
-    // cancel callback
-    cancel: function () {},
-
-    // fade,newspaper,fall,scaled,flip-horizontal,flip-vertical,sign,
-    effect: "",
-
-    // the type of your dialog box
-    // normal, error, correct (confirm dialog)
-    type: "normal",
-
-    // custom dialog title
-    title: "Delete",
-
-    // custom dialog content
-    // strings or an exteral URL
-    content: "Confirm remove student:  " + id + "?",
-
-    // Callback functions
-    callback: function () {},
-    close: function () {},
-  });
+  const id = $(this).data("id"); // 获取学生ID
+  $("input[name='stu_id']").val(id); // 设置隐藏输入框的值
+  $("#myModal").removeAttr("aria-hidden").modal("show"); // 显示模态框
+  $("#myModal").data("stu_id", id);
 });
+
+$("form").submit(function (event) {
+  event.preventDefault();
+  let selectBatch = $('select[name="selection_batch"]').val();
+  const stu_id = $("#myModal").data("stu_id"); // 获取存储的ID
+  const url = $("input[name='url']").val(); // 获取 URL
+  const reason = $("#reason").val().trim();
+  if (reason === "") {
+    $.alert("Cannot be empty!   ", {
+      autoClose: true,
+      withTime: true,
+      type: "danger",
+      icon: false,
+    });
+    return;
+  }
+  const button = $(".btnDialog[data-id='" + stu_id + "']"); // 找到点击的按钮
+  sendAJAX(url, stu_id, reason, selectBatch, button);
+});
+
+$(".cancel-btn").on("click", function () {
+  $("#myModal").modal("hide");
+});
+
+function sendAJAX(url, stu_id, reason, batch, button) {
+  $.ajax({
+    url: url,
+    type: "POST",
+    contentType: "application/json",
+    headers: {
+      "X-CSRF-TOKEN": $("meta[name='csrf-token']").attr("content"),
+    },
+    data: JSON.stringify({ stu_id: stu_id, batch_id: batch, reason: reason }), // 发送JSON对象
+    success: function (response, textStatus, jqXHR) {
+      console.log(response);
+      $("#myModal").modal("hide");
+
+      // **修正关键代码：移除 .col-md-4 而不是 .card**
+      let cardDiv = $(button).closest(".col-md-4"); // 获取整个列容器
+      cardDiv.fadeOut(300, function () {
+        $(this).remove(); // 确保完全移除，Bootstrap 重新调整布局
+      });
+
+      // **改进：显示成功提示**
+      $.alert("Removed successfully!         ", {
+        autoClose: true,
+        withTime: true,
+        type: "success",
+        icon: false,
+      });
+    },
+    error: function (e) {
+      $.alert("Removed Failed!         ", {
+        autoClose: true,
+        withTime: true,
+        type: "danger",
+        icon: false,
+      });
+    },
+  });
+}

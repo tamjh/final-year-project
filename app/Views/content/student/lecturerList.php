@@ -23,11 +23,17 @@
     </div>
 
     <?php
-        if ($isRequest) {
+        if ($isRequest['app_status'] == 'pending') {
             ?>
         <div class="alert alert-warning">
             You are request to DR.<?= esc($isRequest['sv_name']) ?>. Please waiting for approval.
         </div>
+    <?php
+        }else if ($isRequest['app_status'] == 'accepted') {
+            ?>
+            <div class="alert alert-success">
+                You are accepted to DR.<?= esc($isRequest['sv_name']) ?>. Congratulation.
+            </div>
     <?php
         }
     ?>

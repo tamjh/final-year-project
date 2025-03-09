@@ -64,10 +64,12 @@
         <?php endforeach; ?>
     <?php } ?>
 
+    <?php if(count($application)>0): ?>
     <div class="button-group" data-submit-url="<?= route_to("result") ?>">
         <button class="btn btn-primary" id="accept-btn">Accept</button>
         <button class="btn btn-danger" id="reject-btn">Reject</button>
     </div>
+    <?php endif; ?>
 </div>
 
 <div class="modal fade" id="myModal" role="dialog">
@@ -77,12 +79,13 @@
             <div class="modal-header">
                 <h4 class="modal-title">Reject student?</h4>
             </div>
-            <form action="#" method="post">
+            <form action="#" id="reject-form" method="post">
                 <!--enable csrf-->
                 <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>">
                 <div class="modal-body">
                     <p>Please provide a rejected reason.</p>
-                    <input type="text" class="reason form-control" name="reason">
+<!--                    <input type="text" class="reason form-control" name="reason">-->
+                    <textarea name="reason" cols="30" rows="10" class="reason form-control"></textarea>
                 </div>
                 <div class="modal-footer">
                     <input type="submit" class="btn btn-success" value="Yes">

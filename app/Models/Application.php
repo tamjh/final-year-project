@@ -6,13 +6,13 @@ use CodeIgniter\Model;
 
 class Application extends Model
 {
-    protected $table            = 'application';
-    protected $primaryKey       = 'app_id';
+    protected $table = 'application';
+    protected $primaryKey = 'app_id';
     protected $useAutoIncrement = true;
-    protected $returnType       = 'array';
-    protected $useSoftDeletes   = false;
-    protected $protectFields    = true;
-    protected $allowedFields    = ['app_status', 'sv_id', 'stu_id', 'batch_id', 'app_rejected_reason'];
+    protected $returnType = 'array';
+    protected $useSoftDeletes = false;
+    protected $protectFields = true;
+    protected $allowedFields = ['app_status', 'sv_id', 'stu_id', 'batch_id', 'app_rejected_reason'];
 
     protected bool $allowEmptyInserts = false;
     protected bool $updateOnlyChanged = true;
@@ -22,15 +22,15 @@ class Application extends Model
 
     // Dates
     protected $useTimestamps = false;
-    protected $dateFormat    = 'datetime';
-    protected $createdField  = 'created_at';
-    protected $updatedField  = 'updated_at';
-    protected $deletedField  = 'deleted_at';
+    protected $dateFormat = 'datetime';
+    protected $createdField = 'created_at';
+    protected $updatedField = 'updated_at';
+    protected $deletedField = 'deleted_at';
 
     // Validation
-    protected $validationRules      = [];
-    protected $validationMessages   = [];
-    protected $skipValidation       = false;
+    protected $validationRules = [];
+    protected $validationMessages = [];
+    protected $skipValidation = false;
     protected $cleanValidationRules = true;
 
     /**
@@ -39,7 +39,37 @@ class Application extends Model
      * rejected
      * approved
      */
-    public function addApplication($svid, $stuid, $batch_id) {
+
+    /**
+     * READ
+     */
+    public function checkApplicationNow($stuid)
+    {
+        return $this->where('stu_id', $stuid)
+            ->whereIn('app_status', ['pending', 'accepted'])
+            ->first();
+    }
+
+    public function getApplicationHistory($stuid)
+    {
+        return $this->where('stu_id', $stuid)->findAll();
+    }
+
+    public function getApplicationRequest($svid, $batch_id)
+    {
+        return $this->where(['sv_id' => $svid, 'batch_id' => $batch_id, "app_status" => "pending"])->findAll();
+    }
+
+    public function getResultById($app_id)
+    {
+        return $this->where('app_id', $app_id)->first();
+    }
+
+    /**
+     * CREATE
+     */
+    public function addApplication($svid, $stuid, $batch_id)
+    {
 
         $data = [
             'app_status' => 'pending',
@@ -55,19 +85,11 @@ class Application extends Model
         }
     }
 
-    public function checkApplicationNow($stuid){
-        return $this->where(['stu_id' => $stuid, 'app_status' => 'pending'])->first();
-    }
-
-    public function getApplicationHistory($stuid){
-        return $this->where('stu_id', $stuid)->findAll();
-    }
-
-    public function getApplicationRequest($svid, $batch_id){
-        return $this->where(['sv_id' => $svid, 'batch_id' => $batch_id, "app_status" => "pending"])->findAll();
-    }
-
-    public function acceptApplication($sv_id, $stu_ids) {
+    /**
+     * UPDATE
+     */
+    public function acceptApplication($sv_id, $stu_ids)
+    {
         $data = [];
 
         foreach ($stu_ids as $stu_id) {
@@ -81,16 +103,24 @@ class Application extends Model
         return $this->updateBatch($data, 'stu_id');
     }
 
+        public function rejectApplication($app_id, $reason)
+        {
+            $data = [
+                'app_status' => 'rejected',
+                'app_rejected_reason' => $reason
+            ];
+            return $this->update($app_id, $data);
+        }
 
-    public function rejectApplication($app_id, $reason) {
-        $data = [
-            'app_status' => 'rejected',
-            'app_rejected_reason' => $reason
-        ];
-        return $this->update($app_id, $data);
+    public function removeAccepted($stu_id, $sv_id, $batch_id, $reason)
+    {
+        return $this->where(['stu_id' => $stu_id, 'sv_id' => $sv_id, 'batch_id' => $batch_id])
+            ->set(['app_status' => 'rejected', 'app_rejected_reason' => $reason])
+            ->update();
     }
 
-    public function rejectMultiple($svid, $stu_ids, $reason){
+    public function rejectMultiple($svid, $stu_ids, $reason)
+    {
         return $this->where('sv_id', $svid)
             ->whereIn('stu_id', $stu_ids)
             ->set(['app_rejected_reason' => $reason, 'app_status' => 'rejected'])

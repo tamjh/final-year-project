@@ -33,23 +33,33 @@ class SVApplicationController extends BaseController
         $svid = $this->supervisor->SVProfileByUserId($user_id)['sv_id'];
         $applicationRequest = $this->application->getApplicationRequest($svid, $batch_id);
 
+        $hasRejected = false; // 用于检查是否有 reject 发生
+
         foreach ($applicationRequest as &$app) {
             $app['student'] = $this->student->getStudentByStuID($app['stu_id']);
             $app['proposal'] = $this->proposal->getProposal($app['stu_id']);
 
-            $createdAt = date_create($app['app_create_at']);
-            $now = date_create('now');
-            $diff = date_diff($createdAt, $now);
-            if ($diff->d == 0 && $diff->h == 0 && $diff->i == 0 && $diff->s == 0) {
+            $createdAt = date_create($app['app_create_at']); // 申请提交时间
+            $now = date_create('now'); // 当前时间
+            $diff = date_diff($createdAt, $now); // 计算时间差
+
+            // 如果距离 `created_at` 超过 5 天，则自动拒绝申请
+            if ($diff->days >= 5) {
                 $this->application->rejectApplication($app['app_id'], "Timeout! Please send application again.");
+                $hasRejected = true; // 标记有数据被更新
             }
         }
 
+        // 如果有申请被拒绝，重新查询数据，确保前端看到的是最新的
+        if ($hasRejected) {
+            $applicationRequest = $this->application->getApplicationRequest($svid, $batch_id);
+        }
+
         $svQuota = $this->quota->getQuota($svid, $batch_id);
-    var_dump($applicationRequest);
-//    exit();
         return view('content/supervisor/application', ['application' => $applicationRequest, 'quota' => $svQuota]);
     }
+
+
 
 
     public function studentDetail($stu_id)
@@ -103,5 +113,26 @@ class SVApplicationController extends BaseController
         }
 
         return api_response($code, $message, $data)->setHeader('X-CSRF-TOKEN', $newCsrfToken);// Get new CSRF token
+    }
+
+    public function removeStudent()
+    {
+        $sv_id = $this->supervisor->SVProfileByUserId(user_id())['sv_id'];
+        $newCsrfToken = csrf_hash(); // Get new CSRF token
+        $result = $this->request->getJSON(true);
+        $stu_id = $result['stu_id'];
+        $batch_id = $result['batch_id'];
+        $reason = $result['reason'];
+        if($this->accstu->removeStudent($stu_id, $sv_id, $batch_id) &&
+            $this->application->removeAccepted($stu_id, $sv_id, $batch_id, $reason) &&
+            $this->quota->incrementQuota($sv_id, $batch_id))
+        {
+            $message = "success";
+            $code = 200;
+        }else{
+            $message = "error";
+            $code = 400;
+        }
+        return api_response($code, $message, $result)->setHeader('X-CSRF-TOKEN', $newCsrfToken);
     }
 }
