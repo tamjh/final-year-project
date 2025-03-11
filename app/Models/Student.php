@@ -55,8 +55,8 @@ class Student extends Model
         return $avatar['stu_avatarPath'] ?? null; // Return null if no avatar is found.
     }
 
-    public function getAllStudent(){
-        return $this->findAll();
+    public function getAllStudentByBatch($batch_id){
+        return $this->where('batch_id', $batch_id)->findAll();
     }
 
     /**
@@ -109,9 +109,14 @@ class Student extends Model
             ->update(['stu_avatarPath' => null]);
     }
 
-
-
-
+    public function getAllNonSVByBatch($batch_id)
+    {
+        return $this->select('student.*')
+            ->where('student.batch_id', $batch_id)
+            ->join('accepted_student', 'student.stu_id = accepted_student.stu_id', 'left')
+            ->where('accepted_student.stu_id', null) // Exclude students present in accepted_student
+            ->findAll();
+    }
 
 
 }

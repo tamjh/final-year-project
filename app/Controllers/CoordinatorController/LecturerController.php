@@ -3,6 +3,7 @@
 namespace App\Controllers\CoordinatorController;
 
 use App\Controllers\BaseController;
+use App\Models\AcceptedStudent;
 use App\Models\Quota;
 use App\Models\Supervisor;
 use App\Models\UsersModel;
@@ -11,12 +12,13 @@ use PhpOffice\PhpSpreadsheet\IOFactory;
 
 class LecturerController extends BaseController
 {
-    private $supervisor, $usermodel, $quota;
+    private $supervisor, $usermodel, $quota, $acc;
 
     public function __construct(){
         $this->supervisor = new Supervisor();
         $this->usermodel = new UsersModel();
         $this->quota = new Quota();
+        $this->acc = new AcceptedStudent();
     }
     public function index()
     {
@@ -195,4 +197,87 @@ class LecturerController extends BaseController
         return $this->supervisor->insertBatch($svData); // Insert supervisors in batch
     }
 
+    public function supervision()
+    {
+        $batch_id = getCurrentBatch()['batch_id'];
+
+        // Fetch data from the database
+        $data = $this->supervisor->getSupervisorsWithQuotaAndStudents($batch_id);
+
+        // Format the data for DataTables
+        $supervisors = []; // To store unique supervisors
+
+        foreach ($data as $entry) {
+            $sv_id = $entry->sv_id;
+
+            // If supervisor is not in array, add it
+            if (!isset($supervisors[$sv_id])) {
+                $supervisors[$sv_id] = [
+                    "sv_id" => $entry->sv_id,
+                    "sv_name" => $entry->sv_name,
+                    "sv_phone" => $entry->sv_phone,
+                    "sv_office" => $entry->sv_office,
+                    "department" => getCertainDepartment($entry->department_id),
+                    "qt_total" => $entry->qt_total,
+                    "qt_leave" => $entry->qt_leave,
+                    "students" => [] // List of students under this supervisor
+                ];
+            }
+
+            // If student is assigned, add them to the supervisor's list
+            if ($entry->stu_id !== null) {
+                $supervisors[$sv_id]["students"][] = [
+                    "stu_id" => $entry->stu_id,
+                    "stu_name" => $entry->stu_name,
+                    "stu_matric" => $entry->stu_matric
+                ];
+            }
+        }
+
+// Convert associative array to indexed array
+        $supervisors = array_values($supervisors);
+        return view('content/coordinator/supervision', ['supervisors' => $supervisors]);
+    }
+
+    public function updateSupervision(){
+        $newCsrfToken = csrf_hash(); // Get new CSRF token
+
+        $batch_id = $this->request->getJSON(true)['batch_id'];
+        $data = $this->supervisor->getSupervisorsWithQuotaAndStudents($batch_id);
+
+        // Format the data for DataTables
+        $supervisors = []; // To store unique supervisors
+
+        foreach ($data as $entry) {
+            $sv_id = $entry->sv_id;
+
+            // If supervisor is not in array, add it
+            if (!isset($supervisors[$sv_id])) {
+                $supervisors[$sv_id] = [
+                    "sv_id" => $entry->sv_id,
+                    "sv_name" => $entry->sv_name,
+                    "sv_phone" => $entry->sv_phone,
+                    "sv_office" => $entry->sv_office,
+                    "department" => getCertainDepartment($entry->department_id),
+                    "qt_total" => $entry->qt_total,
+                    "qt_leave" => $entry->qt_leave,
+                    "students" => [] // List of students under this supervisor
+                ];
+            }
+
+            // If student is assigned, add them to the supervisor's list
+            if ($entry->stu_id !== null) {
+                $supervisors[$sv_id]["students"][] = [
+                    "stu_id" => $entry->stu_id,
+                    "stu_name" => $entry->stu_name,
+                    "stu_matric" => $entry->stu_matric
+                ];
+            }
+        }
+
+// Convert associative array to indexed array
+        $supervisors = array_values($supervisors);
+        return api_response(200, $batch_id, $supervisors)->setHeader('X-CSRF-TOKEN', $newCsrfToken);
+
+    }
 }

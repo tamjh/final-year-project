@@ -21,7 +21,7 @@
 
 <div class="container">
     <div class="current">
-        <p>Current Available Quota: <span id="qt_leave"><?= $quota['qt_leave'] ?></span> / <?= $quota['qt_total'] ?></p>
+        <p>Current Available Quota: <span id="qt_leave"><?= $quota['qt_leave'] ?? 0 ?></span> / <?= $quota['qt_total'] ?? 0 ?></p>
     </div>
     <div class="reminder">
         <p>Please reply student application ASAP, the application will auto rejected after 7 days.</p>
@@ -62,7 +62,11 @@
 
             </div>
         <?php endforeach; ?>
-    <?php } ?>
+    <?php }else{
+        ?>
+        not
+    <?php
+    } ?>
 
     <?php if(count($application)>0): ?>
     <div class="button-group" data-submit-url="<?= route_to("result") ?>">

@@ -56,4 +56,5 @@ class AcceptedStudent extends Model
     }
 
 
+
 }

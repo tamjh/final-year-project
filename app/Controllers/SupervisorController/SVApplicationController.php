@@ -50,12 +50,12 @@ class SVApplicationController extends BaseController
             }
         }
 
-        // 如果有申请被拒绝，重新查询数据，确保前端看到的是最新的
         if ($hasRejected) {
             $applicationRequest = $this->application->getApplicationRequest($svid, $batch_id);
         }
 
         $svQuota = $this->quota->getQuota($svid, $batch_id);
+
         return view('content/supervisor/application', ['application' => $applicationRequest, 'quota' => $svQuota]);
     }
 

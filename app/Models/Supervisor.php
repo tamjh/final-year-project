@@ -72,6 +72,40 @@ class Supervisor extends Model
         return $avatar['sv_avatarPath'] ?? null;
     }
 
+    public function getSupervisorsWithQuotaAndStudents($batch_id)
+    {
+        $sql = "
+    SELECT 
+        supervisor.sv_id,
+        supervisor.sv_name,
+        supervisor.sv_phone,
+        supervisor.sv_office,
+        supervisor.department_id,
+        quota.qt_total,
+        quota.qt_leave,
+        student.stu_id,
+        student.stu_name,
+        student.stu_matric
+    FROM 
+        supervisor
+    LEFT JOIN 
+        quota ON supervisor.sv_id = quota.sv_id AND quota.batch_id = ?
+    LEFT JOIN 
+        accepted_student ON supervisor.sv_id = accepted_student.sv_id AND accepted_student.batch_id = ?
+    LEFT JOIN 
+        student ON accepted_student.stu_id = student.stu_id
+    WHERE 
+        quota.batch_id = ?";
+
+        // Ensure that you pass the correct number of parameters
+        $query = $this->db->query($sql, [$batch_id, $batch_id, $batch_id]);
+        // Return results
+        $res = $query->getResult();
+        return $res;
+    }
+
+
+
     /**
      * UODATE
      */

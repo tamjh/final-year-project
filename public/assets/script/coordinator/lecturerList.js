@@ -24,6 +24,29 @@ $(document).ready(function () {
     info: true,
     ordering: true,
     searching: true,
+    initComplete: function (settings, json) {
+      var api = this.api();
+      // Add dropdown filter to Department column
+      api.columns(4).every(function () {
+        var column = this;
+        var select = $(
+          '<select class="form-select input-sm"><option value="">Department</option></select>',
+        )
+          .appendTo($(column.header()).empty())
+          .on("change", function () {
+            var val = $.fn.dataTable.util.escapeRegex($(this).val());
+            column.search(val ? "^" + val + "$" : "", true, false).draw();
+          });
+
+        column
+          .data()
+          .unique()
+          .sort()
+          .each(function (d) {
+            select.append('<option value="' + d + '">' + d + "</option>");
+          });
+      });
+    },
     drawCallback: function (settings) {
       // Get the DataTable API instance
       let api = new $.fn.dataTable.Api(settings);

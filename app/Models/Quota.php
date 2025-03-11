@@ -33,7 +33,6 @@ class Quota extends Model
     public function getQuota($svid, $batchid){
 
         $res = $this->where(["sv_id" => $svid, "batch_id" => $batchid])->first();
-
         return $res;
     }
 
