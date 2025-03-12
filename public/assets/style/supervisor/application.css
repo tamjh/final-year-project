@@ -1,3 +1,4 @@
+
 /* General styling for the application container */
 .stu-application {
     display: flex;
@@ -117,6 +118,13 @@
 .button-group{
     margin-top: 10px;
     float: right;
+}
+
+.empty-hint{
+    height: 100%;
+    font-size: 3vw;
+    font-weight: bold;
+    text-align: center;
 }
 
 

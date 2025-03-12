@@ -7,7 +7,6 @@ use App\Models\AcceptedStudent;
 use App\Models\Quota;
 use App\Models\Supervisor;
 use App\Models\UsersModel;
-use Couchbase\User;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 
 class LecturerController extends BaseController
@@ -274,10 +273,35 @@ class LecturerController extends BaseController
                 ];
             }
         }
-
 // Convert associative array to indexed array
         $supervisors = array_values($supervisors);
         return api_response(200, $batch_id, $supervisors)->setHeader('X-CSRF-TOKEN', $newCsrfToken);
-
     }
+
+    public function updateQuota()
+    {
+        $new_csrf_token = csrf_hash();
+        $res = $this->request->getJSON(true);
+
+        // Check if request contains required fields
+        if (!isset($res['sv_id'], $res['newQuota'], $res['batch_id'])) {
+            return api_response(400, "Invalid input")->setHeader('X-CSRF-TOKEN', $new_csrf_token);
+        }
+
+        $sv_id = $res['sv_id'];
+        $new_quota = $res['newQuota'];
+        $batch_id = $res['batch_id'];
+
+        // Debugging: Check if values are received correctly
+        log_message('debug', "Received data: sv_id=$sv_id, newQuota=$new_quota, batch_id=$batch_id");
+
+        $result = $this->quota->updateQuota($sv_id, $new_quota, $batch_id);
+
+        if ($result) {
+            return api_response(200, "success")->setHeader('X-CSRF-TOKEN', $new_csrf_token);
+        } else {
+            return api_response(500, "Failed to update quota")->setHeader('X-CSRF-TOKEN', $new_csrf_token);
+        }
+    }
+
 }

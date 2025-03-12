@@ -57,6 +57,7 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
         $routes->post('create_batch', [\App\Controllers\CoordinatorController\LecturerController::class, 'createBatch'], ['as' => 'createBatch']);
         $routes->match(['get', 'post'],'supervision', [\App\Controllers\CoordinatorController\LecturerController::class, 'supervision'], ['as' => 'supervision']);
         $routes->post('updateSupervision', [\App\Controllers\CoordinatorController\LecturerController::class, 'updateSupervision'], ['as' => 'updateSupervision']);
+        $routes->post('updateSupervisorQuota', [\App\Controllers\CoordinatorController\LecturerController::class, 'updateQuota'], ['as' => 'updateQuota']);
     });
 
     /**

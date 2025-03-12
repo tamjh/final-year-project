@@ -104,6 +104,36 @@ $("select[name='selection_batch']").on("change", function () {
   sendAJAX(batch_id);
 });
 
+$("#arrow-down").on("click", function () {
+  let arrow = $("#arrow-down");
+  let content = $("#non-sv-student-table");
+  if (arrow.text() === "▲") {
+    // ▼ (Down Arrow)
+    arrow.text("▼"); // ▲ (Up Arrow)
+    content.slideToggle();
+    $(".header-for-non-sv").css({ "border-bottom": "1px grey solid" });
+  } else {
+    arrow.text("▲");
+    content.slideToggle();
+    $(".header-for-non-sv").css({ "border-bottom": "0px" });
+  }
+});
+
+$("#all-arrow-down").on("click", function () {
+  let arrow = $("#all-arrow-down");
+  let content = $("#all-student-table");
+  if (arrow.text() === "▲") {
+    // ▼ (Down Arrow)
+    arrow.text("▼"); // ▲ (Up Arrow)
+    content.slideToggle();
+    $("#all-student-show").css({ "border-bottom": "1px grey solid" });
+  } else {
+    arrow.text("▲");
+    content.slideToggle();
+    $("#all-student-show").css({ "border-bottom": "0px" });
+  }
+});
+
 // Function to send AJAX request
 function sendAJAX(batch_id) {
   $.ajax({

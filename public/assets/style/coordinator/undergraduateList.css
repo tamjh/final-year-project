@@ -1,28 +1,79 @@
-.studentList{
+.student-list-container {
     margin-left: 3vw;
 }
 
-.title-batch{
-    font-family: "Itim", cursive;
-    font-size: 2vw;
+.header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    height: 50px;
+    border-bottom: 1px solid gray;
+    padding: 5px;
 }
 
-label{
-    margin-left: 10px;
+.header-content {
+    display: flex;
+    align-items: center;
 }
 
-div.dt-container .dt-paging .dt-paging-button {
-    padding: 5px !important;
+.header-content h3 {
+    margin: 0;
 }
 
-@media (max-width: 1025px){
-    .title-batch{
-        font-size: 30px !important;
+.header-content p {
+    font-size: 1.5vw;
+    margin-left: 1rem;
+    cursor: pointer;
+}
+
+.header-all{
+    margin-top: 5vh;
+}
+
+.table-section {
+    display: none;
+    margin-top: 5vh;
+}
+
+.student-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.student-table th, .student-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+
+.student-table th {
+    background-color: #343a40;
+    color: white;
+}
+
+.batch-selection {
+    margin-bottom: 10px;
+}
+
+.batch-selection select {
+    border: none;
+    outline: none;
+    background: transparent;
+}
+
+#all-arrow-down,
+#arrow-down{
+    font-size: 1.5rem;
+}
+
+@media (max-width: 1025px) {
+    .header-content h3 {
+        font-size: 30px;
     }
 }
 
-@media (max-width: 376px){
-    .title-batch{
-        font-size: 20px !important;
+@media (max-width: 376px) {
+    .header-content h3 {
+        font-size: 20px;
     }
 }

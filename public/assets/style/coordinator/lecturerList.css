@@ -1,28 +1,37 @@
-.supervisorList{
+.supervisor-list-container {
     margin-left: 3vw;
 }
 
-label{
-    margin-left: 10px;
+.batch-select {
+    border: none;
+    outline: none;
+    background: transparent;
 }
 
-div.dt-container .dt-paging .dt-paging-button {
-    padding: 5px !important;
+.table-section {
+    margin-top: 20px;
 }
 
-/* Add a border around each supervisor group */
-.supervisor-group td {
-    border: 2px solid #000; /* Add a solid black border */
+.supervisor-table {
+    width: 100%;
+    border-collapse: collapse;
 }
 
-.supervisor-group td[rowspan] {
-    border-right: 2px solid #000; /* Add a right border to merged cells */
+.supervisor-table th, .supervisor-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
 }
 
-.header{
+.supervisor-table th {
+    background-color: #343a40;
+    color: white;
+}
+
+.header-section {
     margin-top: 30px;
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
 }
 
 .title-batch{
@@ -76,4 +85,10 @@ div.dt-container .dt-paging .dt-paging-button {
     font-size: 16px;
     font-weight: bold;
     color: #333;
+}
+
+.qt-total-input {
+    width: 60px; /* Adjust width as needed */
+    padding: 3px;
+    text-align: center;
 }

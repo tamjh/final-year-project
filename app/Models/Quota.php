@@ -43,13 +43,22 @@ class Quota extends Model
     /**
      * UPDATE
      */
-    public function updateQuota($svid, $quotaTotal, $quotaLeave, $batchId){
-        $data = ["qt_total" => $quotaTotal, "qt_leave" => $quotaLeave];
+    public function updateQuota($svid, $quotaTotal, $batchId)
+    {
+        $data = ["qt_total" => $quotaTotal];
 
-        return $this->where(["sv_id" => $svid, "batch_id" => $batchId])
+        $this->db->transStart(); // Start transaction
+        $updated = $this->where(["sv_id" => $svid, "batch_id" => $batchId])
             ->set($data)
             ->update();
+        $this->db->transComplete(); // Complete transaction
+
+        // Log SQL query for debugging
+        log_message('debug', $this->db->getLastQuery());
+
+        return $updated;
     }
+
 
     public function incrementQuota($svid, $batchId){
         return $this->where(["sv_id" => $svid, "batch_id" => $batchId])

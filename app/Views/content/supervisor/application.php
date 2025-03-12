@@ -27,7 +27,7 @@
         <p>Please reply student application ASAP, the application will auto rejected after 7 days.</p>
     </div>
 
-    <?php if (isset($application)) {
+    <?php if (count($application)>0) {
         foreach ($application as $app): ?>
             <div class="stu-application" id="student-<?= $app['stu_id'] ?>"
                  data-created-at="<?= $app['app_create_at'] ?>">
@@ -62,9 +62,9 @@
 
             </div>
         <?php endforeach; ?>
-    <?php }else{
+    <?php } else{
         ?>
-        not
+        <div class="empty-hint">No application requests found.</div>
     <?php
     } ?>
 
