@@ -7,6 +7,10 @@ use CodeIgniter\Router\RouteCollection;
  * @var RouteCollection $routes
  */
 
+
+$routes->setAutoRoute(true);
+
+
 $routes->get('/', function () {
     return redirect()->to('/login');
 });
@@ -55,7 +59,7 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
         $routes->get('lecturer_list', [\App\Controllers\CoordinatorController\LecturerController::class, 'index'], ['as' => 'coor_lecturerList']);
         $routes->post('create_single', [\App\Controllers\CoordinatorController\LecturerController::class, 'createSingle'], ['as' => 'createSingle']);
         $routes->post('create_batch', [\App\Controllers\CoordinatorController\LecturerController::class, 'createBatch'], ['as' => 'createBatch']);
-        $routes->match(['get', 'post'],'supervision', [\App\Controllers\CoordinatorController\LecturerController::class, 'supervision'], ['as' => 'supervision']);
+        $routes->match(['get', 'post'], 'supervision', [\App\Controllers\CoordinatorController\LecturerController::class, 'supervision'], ['as' => 'supervision']);
         $routes->post('updateSupervision', [\App\Controllers\CoordinatorController\LecturerController::class, 'updateSupervision'], ['as' => 'updateSupervision']);
         $routes->post('updateSupervisorQuota', [\App\Controllers\CoordinatorController\LecturerController::class, 'updateQuota'], ['as' => 'updateQuota']);
     });
@@ -78,7 +82,7 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
          *  profile management
          * *************************
          */
-        $routes->get('profile', [\App\Controllers\StudentController\StudentProfileController::class, 'studentProfile'] ,['as' => 'studentProfile']);
+        $routes->get('profile', [\App\Controllers\StudentController\StudentProfileController::class, 'studentProfile'], ['as' => 'studentProfile']);
         $routes->post('update_student_avatar', [\App\Controllers\StudentController\StudentProfileController::class, 'updateStudentAvatar'], ['as' => 'updateStudentAvatar']);
         $routes->post('update_student_profile', [\App\Controllers\StudentController\StudentProfileController::class, 'updateStudentProfile'], ['as' => 'updateStudentProfile']);
         $routes->get('delete_student_avatar', [\App\Controllers\StudentController\StudentProfileController::class, 'deleteStudentAvatar'], ['as' => 'deleteStudentAvatar']);
@@ -137,5 +141,16 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
          */
         $routes->get('accepted', [\App\Controllers\SupervisorController\AcceptedStudentController::class, 'index'], ['as' => 'acceptedStudentList']);
         $routes->post('remove', [\App\Controllers\SupervisorController\SVApplicationController::class, 'removeStudent'], ['as' => 'removeStudent']);
+
+        /********************************
+         *  Chat
+         * ******************************
+         */
+        $routes->get('chat', [\App\Controllers\SupervisorController\ChatController::class, 'index'], ['as' => 'sv_chat']);
+        $routes->get('chat/messages/(:num)', [\App\Controllers\SupervisorController\ChatController::class, 'messages']);
+        $routes->post('chat/sendMessage', [\App\Controllers\SupervisorController\ChatController::class, 'sendMessage'], ['as' => 'sendMessage']);
     });
+
+    // WebSocket 路由
+    $routes->get('websocket', 'Websocket::start');
 });

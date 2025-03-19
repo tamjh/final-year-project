@@ -5,6 +5,8 @@ namespace App\Controllers\SupervisorController;
 use App\Controllers\BaseController;
 use App\Models\AcceptedStudent;
 use App\Models\Application;
+use App\Models\Chatroom;
+use App\Models\ChatroomParticipate;
 use App\Models\Proposal;
 use App\Models\Quota;
 use App\Models\Student;
@@ -13,7 +15,7 @@ use App\Models\UsersModel;
 
 class SVApplicationController extends BaseController
 {
-    private $supervisor, $application, $quota, $student, $proposal, $user, $accstu;
+    private $supervisor, $application, $quota, $student, $proposal, $user, $accstu, $chatroom, $participate;
 
     public function __construct()
     {
@@ -24,6 +26,8 @@ class SVApplicationController extends BaseController
         $this->proposal = new Proposal();
         $this->user = new UsersModel();
         $this->accstu = new AcceptedStudent();
+        $this->chatroom = new Chatroom();
+        $this->participate = new ChatroomParticipate();
     }
 
     public function index()
@@ -83,8 +87,9 @@ class SVApplicationController extends BaseController
         $reason = $result['reason'];
         $student_ids = $data;
         $list = [];
-
+        $student_uid = [];
         foreach ($student_ids as $i) {
+            $student_uid[] = $this->student->getStudentByStuID($i)['user_id'];
             $list[] = [
                 'stu_id' => $i,
                 'sv_id' => $sv_id,
@@ -92,10 +97,21 @@ class SVApplicationController extends BaseController
             ];
         }
         if($action == 'accepted'){
-            if($this->accstu->addMultiple($list) && $this->application->acceptApplication($sv_id, $student_ids) && $this->quota->acceptStudent($sv_id, $batch_id, count($student_ids))) {
+            $chatroom = $this->chatroom->checkExists($sv_id, $batch_id);
+            if(!empty($chatroom) && isset($chatroom['cr_id'])) {
+                $cr_id = $chatroom['cr_id'];
+            }else{
+                // create new chatroom
+                $cr_id = $this->chatroom->createChatroom($sv_id, $batch_id);
+                // add supervisor to new chatroom
+                $this->participate->addUser($cr_id, $id);
+            }
+            if($this->accstu->addMultiple($list) &&
+                $this->application->acceptApplication($sv_id, $student_ids) &&
+                $this->quota->acceptStudent($sv_id, $batch_id, count($student_ids) &&
+                    $this->participate->addMultipleUser($cr_id, $student_uid))) {
                 $message = "success";
                 $code = 200;
-
             }
             else{
                 $message = "error";

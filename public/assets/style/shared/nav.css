@@ -125,7 +125,7 @@ label #sidebar_btn:hover {
 }
 
 #check:checked~.sidebar {
-  left: -185px; 
+  left: -185px;
   overflow-x: hidden;
 }
 
@@ -141,14 +141,13 @@ label #sidebar_btn:hover {
 
 .content {
     margin-top: 60px;
-    padding: 20px;
+    /*padding: 20px;*/
     margin-left: 250px;
     background-position: center;
     background-size: cover;
-    /* Remove height if unnecessary */
-    /* height: 100vh; */
+     height: 91.5%;
     transition: 0.5s;
-    overflow-y: auto; /* Enable scrolling on content if required */
+    overflow: auto;
 }
 
 

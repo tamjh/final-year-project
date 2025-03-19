@@ -23,19 +23,21 @@
     </div>
 
     <?php
+    if (!empty($isRequest)) {
         if ($isRequest['app_status'] == 'pending') {
             ?>
-        <div class="alert alert-warning">
-            You are request to DR.<?= esc($isRequest['sv_name']) ?>. Please waiting for approval.
-        </div>
-    <?php
-        }else if ($isRequest['app_status'] == 'accepted') {
+            <div class="alert alert-warning">
+                You are request to DR.<?= esc($isRequest['sv_name']) ?>. Please waiting for approval.
+            </div>
+            <?php
+        } else if ($isRequest['app_status'] == 'accepted') {
             ?>
             <div class="alert alert-success">
                 You are accepted to DR.<?= esc($isRequest['sv_name']) ?>. Congratulation.
             </div>
-    <?php
+            <?php
         }
+    }
     ?>
 
     <div class="lect-list">
@@ -47,12 +49,16 @@
                             <a href="<?= route_to('lecturerDetail', $supervisor['sv_id']) ?>" class="lect-link">
                                 <div>
                                     <div class="lect-name">DR.<?= esc($supervisor['sv_name']) ?></div>
-                                    <div class="lect_quota">(<?= esc($supervisor['quota']['qt_leave']) ?> / <?= esc($supervisor['quota']['qt_total']) ?>)</div>
+                                    <div class="lect_quota">(<?= esc($supervisor['quota']['qt_leave']) ?>
+                                        / <?= esc($supervisor['quota']['qt_total']) ?>)
+                                    </div>
                                 </div>
                             </a>
                         </div>
                         <div class="col-md-2 col-sm-12 d-flex justify-content-center align-items-center">
-                            <button class="applyButton btn btn-primary" data-id="<?= $supervisor['sv_id'] ?>" data-name="<?= $supervisor['sv_name'] ?>">Apply</button>
+                            <button class="applyButton btn btn-primary" data-id="<?= $supervisor['sv_id'] ?>"
+                                    data-name="<?= $supervisor['sv_name'] ?>">Apply
+                            </button>
                         </div>
                     </div>
                 <?php endforeach;
@@ -72,8 +78,8 @@
             </div>
             <form action="<?= route_to('sendApplication') ?>" method="post">
                 <!--enable csrf-->
-                <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>" />
-                <input id="submitId" type="hidden" name="svid" />
+                <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>"/>
+                <input id="submitId" type="hidden" name="svid"/>
                 <div class="modal-body">
                     <div class="form-group">
                         <label>Are you sure to apply?</label>

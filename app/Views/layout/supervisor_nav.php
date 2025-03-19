@@ -33,7 +33,7 @@
         <a href="<?= route_to("supervisorProfile") ?>"><i class="fas fa-user"></i><span>Profile</span></a>
         <a href="<?= route_to('applicationList') ?>"><i class="fa-solid fa-question"></i><span>Application</span></a>
         <a href="<?= route_to("acceptedStudentList") ?>"><i class="fas fa-school"></i><span>Student</span></a>
-<!--        <a href="#"><i class="fa-brands fa-rocketchat"></i><span>Chat</span></a>-->
+        <a href="<?= route_to("sv_chat")?>"><i class="fa-brands fa-rocketchat"></i><span>Chat</span></a>
         <a href="<?= route_to('logout') ?>" class="logout_btn"><i class="fa fa-sign-out" aria-hidden="true"></i><span>Logout</span></a>
     </div>
 </div>
@@ -44,7 +44,7 @@
     <a href="<?= route_to("supervisorProfile") ?>"><i class="fas fa-user"></i><span>Profile</span></a>
     <a href="<?= route_to('applicationList') ?>"><i class="fa-solid fa-question"></i><span>Application</span></a>
     <a href="<?= route_to("acceptedStudentList") ?>"><i class="fas fa-school"></i><span>Student</span></a>
-<!--    <a href="#"><i class="fa-brands fa-rocketchat"></i><span>Chat</span></a>-->
+    <a href="<?= route_to("sv_chat")?>"><i class="fa-brands fa-rocketchat"></i><span>Chat</span></a>
     <a href="<?= route_to('logout') ?>" class="logout_btn"><i class="fa fa-sign-out" aria-hidden="true"></i><span>Logout</span></a>
 </div>
 
