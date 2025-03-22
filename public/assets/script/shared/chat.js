@@ -73,7 +73,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Listen for message sent event for immediate UI feedback
   document.addEventListener("messageSent", (event) => {
-    appendMessage(event.detail);
+    //appendMessage(event.detail);
     scrollToBottom();
   });
 
@@ -126,6 +126,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // Use the correct property names based on the actual JSON structure
     // Handle both formats from WebSocket and API
     const senderId = message.sender?.id || message.sender_id;
+    const senderName = message.sender?.name;
     const messageContent = message.content || message.msg_content;
 
     // Determine if this is a sent or received message
@@ -148,7 +149,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const messageText = messageContent ? escapeHtml(messageContent) : "";
 
     messageDiv.innerHTML = `
-      <div class="message-content">
+      <div class="message-content"> 
+        <div class="message-sender">${senderName}</div>
         <div class="message-text">${messageText}</div>
         <div class="message-time">${timestamp}</div>
       </div>
@@ -179,30 +181,4 @@ document.addEventListener("DOMContentLoaded", function () {
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#039;");
   }
-
-  // Add connection status indicator
-  const createStatusIndicator = () => {
-    const container = document.querySelector(".heading");
-    if (!container) return;
-
-    const statusIndicator = document.createElement("div");
-    statusIndicator.id = "connection-status";
-    statusIndicator.className = "connection-status disconnected";
-    statusIndicator.innerHTML = `<span class="status-dot"></span><span class="status-text">Disconnected</span>`;
-    container.appendChild(statusIndicator);
-
-    // Update status based on WebSocket state
-    setInterval(() => {
-      if (chatWebSocket && chatWebSocket.connected) {
-        statusIndicator.className = "connection-status connected";
-        statusIndicator.querySelector(".status-text").textContent = "Connected";
-      } else {
-        statusIndicator.className = "connection-status disconnected";
-        statusIndicator.querySelector(".status-text").textContent =
-          "Disconnected";
-      }
-    }, 1000);
-  };
-
-  createStatusIndicator();
 });

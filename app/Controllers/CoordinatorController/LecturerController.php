@@ -23,8 +23,6 @@ class LecturerController extends BaseController
     {
 
         $allSupervisors = $this->supervisor->getAllSV();
-        helper('batch_helper');
-
         $supervisors = [];
 
         foreach ($allSupervisors as $supervisor) {

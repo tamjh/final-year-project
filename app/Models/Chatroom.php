@@ -6,13 +6,13 @@ use CodeIgniter\Model;
 
 class Chatroom extends Model
 {
-    protected $table            = 'chatroom';
-    protected $primaryKey       = 'cr_id';
+    protected $table = 'chatroom';
+    protected $primaryKey = 'cr_id';
     protected $useAutoIncrement = true;
-    protected $returnType       = 'array';
-    protected $useSoftDeletes   = false;
-    protected $protectFields    = true;
-    protected $allowedFields    = ['sv_id', 'batch_id'];
+    protected $returnType = 'array';
+    protected $useSoftDeletes = false;
+    protected $protectFields = true;
+    protected $allowedFields = ['sv_id', 'batch_id'];
 
     protected bool $allowEmptyInserts = false;
     protected bool $updateOnlyChanged = true;
@@ -22,19 +22,20 @@ class Chatroom extends Model
 
     // Dates
     protected $useTimestamps = false;
-    protected $dateFormat    = 'datetime';
-    protected $createdField  = 'created_at';
-    protected $updatedField  = 'updated_at';
-    protected $deletedField  = 'deleted_at';
+    protected $dateFormat = 'datetime';
+    protected $createdField = 'created_at';
+    protected $updatedField = 'updated_at';
+    protected $deletedField = 'deleted_at';
 
     // Validation
-    protected $validationRules      = [];
-    protected $validationMessages   = [];
-    protected $skipValidation       = false;
+    protected $validationRules = [];
+    protected $validationMessages = [];
+    protected $skipValidation = false;
     protected $cleanValidationRules = true;
 
 
-    public function checkExists($sv_id, $batch_id){
+    public function checkExists($sv_id, $batch_id)
+    {
         return $this->where(['sv_id' => $sv_id, 'batch_id' => $batch_id])->first();
     }
 
@@ -55,7 +56,8 @@ class Chatroom extends Model
         return $cr_id;
     }
 
-    public function findAllChatroom($sv_id){
+    public function findAllChatroom($sv_id)
+    {
         return $this->table('chatroom')
             ->select("chatroom.*, CONCAT(batch.start_year, '/', batch.end_year) AS year, COUNT(chatroomparticipate.cr_id) AS participant_count")
             ->join('batch', 'batch.batch_id = chatroom.batch_id')
@@ -64,9 +66,15 @@ class Chatroom extends Model
             ->orderBy('chatroom.batch_id', 'ASC')
             ->groupBy('chatroom.cr_id')
             ->findAll();
+    }
 
-
-
+    public function findChatroom($sv_id, $batch_id)
+    {
+        return $this->table('chatroom')
+            ->select("chatroom.*, CONCAT(batch.start_year, '/', batch.end_year) AS year, COUNT(chatroomparticipate.cr_id) AS participant_count")            ->join('batch', 'batch.batch_id = chatroom.batch_id')
+            ->join('chatroomparticipate', 'chatroom.cr_id = chatroomparticipate.cr_id', 'left')
+            ->where(['chatroom.sv_id' => $sv_id, 'chatroom.batch_id' => $batch_id])
+            ->first();
     }
 
 

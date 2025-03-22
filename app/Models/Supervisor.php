@@ -51,7 +51,7 @@ class Supervisor extends Model
 
     public function getAllSV()
     {
-        return $this->findAll();
+        return $this->orderBy('department_id', 'desc')->orderBy('sv_name', 'desc')->findAll();
     }
 
     public function getAllSVPhone()
@@ -95,12 +95,25 @@ class Supervisor extends Model
     LEFT JOIN 
         student ON accepted_student.stu_id = student.stu_id
     WHERE 
-        quota.batch_id = ?";
+        quota.batch_id = ?
+    ORDER BY 
+        department_id,
+    CASE 
+        WHEN supervisor.sv_name LIKE 'Dr.%' THEN 0
+        WHEN supervisor.sv_name LIKE 'Miss.%' THEN 1
+        WHEN supervisor.sv_name LIKE 'Madam.%' THEN 1
+        WHEN supervisor.sv_name LIKE 'Prof.%' THEN 2
+        WHEN supervisor.sv_name LIKE 'Sir.%' THEN 3
+        WHEN supervisor.sv_name LIKE 'Ts.%' THEN 5
+        ELSE 6
+    END,
+    supervisor.sv_name";
 
         // Ensure that you pass the correct number of parameters
         $query = $this->db->query($sql, [$batch_id, $batch_id, $batch_id]);
         // Return results
         $res = $query->getResult();
+
         return $res;
     }
 

@@ -61,14 +61,14 @@
             <!-- Modal content-->
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title">Confirmation</h4>
+                    <h4 class="modal-title">Reject this student?</h4>
                 </div>
                 <form id="reject-form" method="post">
                     <!--enable csrf-->
                     <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>">
                     <input type="hidden" name="stu_id" value="">
                     <input type="hidden" name="url" value="<?= route_to("removeStudent") ?>">
-                    <label class="form-control">Reject this student?</label>
+                    <label class="form-control">Please provide a reason</label>
                     <textarea name="reason" id="reason" cols="5" rows="3" class="form-control"></textarea>
                     <div class="modal-footer">
                         <input type="submit" class="btn btn-success" value="Yes">

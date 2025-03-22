@@ -151,6 +151,17 @@ body {
     overflow: hidden;
 }
 
+.title-option{
+    display: flex;
+    margin: 10px auto;
+    gap: 16px;
+}
+
+.title-select-wrapper{
+    display: flex;
+    gap: 2px;
+}
+
 @media (max-width: 426px){
     .requirement-label{
         font-size: 4vw;

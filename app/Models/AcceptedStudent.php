@@ -28,7 +28,7 @@ class AcceptedStudent extends Model
     protected $deletedField  = 'deleted_at';
 
     public function checkAcceptedStudent($stu_id){
-        return $this->select('supervisor.sv_name as supervisor_name')
+        return $this->select('supervisor.sv_name as supervisor_name, supervisor.sv_id')
             ->join('supervisor', 'accepted_student.sv_id = supervisor.sv_id') // INNER JOIN
             ->where('accepted_student.stu_id', $stu_id)
             ->first();

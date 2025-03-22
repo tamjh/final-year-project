@@ -120,7 +120,7 @@ class ChatController extends BaseController
         ])->first();
 
         if (!$isParticipant) {
-            return $this->response->setJSON(['status' => 'error', 'message' => 'Not authorized']);
+            return $this->response->setJSON(['status' => 'error', 'message' => 'Not authorized', "newToken" => $newToken]);
         }
 
         // Save message to database
@@ -133,6 +133,6 @@ class ChatController extends BaseController
 
         $this->message->insert($msgData);
 
-        return $this->response->setJSON(['status' => 'success', 'message' => 'Message sent', ""]);
+        return $this->response->setJSON(['status' => 'success', 'message' => 'Message sent', 'newToken' => $newToken]);
     }
 }

@@ -8,7 +8,7 @@ use CodeIgniter\Router\RouteCollection;
  */
 
 
-$routes->setAutoRoute(true);
+$routes->setAutoRoute(false);
 
 
 $routes->get('/', function () {
@@ -103,6 +103,14 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
         $routes->get('student_application', [\App\Controllers\StudentController\ApplicationController::class, 'undergraduateApplication'], ['as' => 'undergraduateApplication']);
         $routes->get('result/(:num)', [\App\Controllers\StudentController\ApplicationController::class, 'applicationDetail'], ['as' => 'applicationDetail']);
         $routes->post('send_application', [\App\Controllers\StudentController\ApplicationController::class, 'sendApplication'], ['as' => 'sendApplication']);
+
+        /********************************
+         *  Chat
+         * ******************************
+         */
+        $routes->get('chat', [\App\Controllers\StudentController\ChatController::class, 'index'], ['as' => 'stu_chat']);
+        $routes->get('chat/messages/(:num)', [\App\Controllers\StudentController\ChatController::class, 'messages']);
+        $routes->post('chat/sendStuMessage', [\App\Controllers\StudentController\ChatController::class, 'sendMessage'], ['as' => 'sendMessage']);
     });
 
     /**
@@ -148,7 +156,8 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
          */
         $routes->get('chat', [\App\Controllers\SupervisorController\ChatController::class, 'index'], ['as' => 'sv_chat']);
         $routes->get('chat/messages/(:num)', [\App\Controllers\SupervisorController\ChatController::class, 'messages']);
-        $routes->post('chat/sendMessage', [\App\Controllers\SupervisorController\ChatController::class, 'sendMessage'], ['as' => 'sendMessage']);
+        $routes->post('chat/sendSvMessage', [\App\Controllers\SupervisorController\ChatController::class, 'sendMessage'], ['as' => 'sendSvMessage']);
+
     });
 
     // WebSocket 路由

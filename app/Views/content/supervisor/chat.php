@@ -7,7 +7,9 @@
 <?= $this->section('scriptPattern') ?>
     <script src="<?= base_url('assets/script/shared/chat.js') ?>"></script>
     <script src="<?= base_url('assets/script/shared/chat-websocket.js') ?>"></script>
-
+    <script>
+        let base_url = '<?= base_url() ?>'
+    </script>
 <?= $this->endSection() ?>
 
 <?= $this->section('metaPattern') ?>
@@ -62,6 +64,8 @@
                         <input type="hidden" id="user-id" value="<?= user_id() ?>">
                         <input type="hidden" id="chatroom-id" value="">
                         <input type="hidden" id="session-id" value="<?= session_id() ?>">
+                        <input type="hidden" id="user-role" value="supervisor">
+
                     </div>
                 </div>
             <?php } else { ?>

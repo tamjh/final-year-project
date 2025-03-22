@@ -36,7 +36,10 @@ https://cdn.jsdelivr.net/npm/@toast-ui/editor@3.2.2/dist/toastui-editor.min.css
     <form id="profileForm" action="<?= route_to("updateSVProfile") ?>" method="post">
 
         <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>">
+        <h6>Please select your title:</h6>
+        <div class="title-option">
 
+        </div>
         <div class="row">
             <div class="col-md-8 col-sm-12 profile">
                 <div class="input-container">

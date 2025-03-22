@@ -41,7 +41,7 @@ class SVProfileController extends BaseController
 
     public function updateSVAvatar()
     {
-//        print_r("Update SV Avatar testing");
+
 
         $avatar = $this->request->getFile('user_avatar');
 
@@ -85,7 +85,11 @@ class SVProfileController extends BaseController
 
     public function updateSVProfile()
     {
-        helper('auth_helper');
+        $title = $this->request->getVar('sv_title');
+        $clear_title = array_filter($title);
+        $title_string = implode(" ", $clear_title);
+
+
         $uid = user_id();
         $request = new svProfileValidation();
         $validation = \Config\Services::validation();
@@ -98,7 +102,7 @@ class SVProfileController extends BaseController
         $userOffice = $this->request->getPost('user_office');
 
         $userData = [
-            'user_name' => $userName,
+            'user_name' => $title_string . " " . $userName,
             'user_email' => $userEmail,
             'user_office' => $userOffice,
             'user_phone' => $userPhone,

@@ -5,7 +5,7 @@ class ChatWebSocket {
     this.heartbeatInterval = null;
     this.messagePollingInterval = null;
     this.reconnectAttempts = 0;
-    this.maxReconnectAttempts = 5;
+    this.maxReconnectAttempts = 1;
     this.onMessage = null; // Callback for new messages
     this.connected = false;
     this.connect();
@@ -153,8 +153,11 @@ class ChatWebSocket {
 
   async loadMessages() {
     try {
+      const role = document.getElementById("user-role").value;
       const response = await fetch(
-        `/supervisor/chat/messages/${this.chatroomId}`,
+        role === "supervisor"
+          ? `/supervisor/chat/messages/${this.chatroomId}`
+          : `/student/chat/messages/${this.chatroomId}`,
       );
       if (!response.ok) {
         const data = await response.json();
@@ -202,12 +205,17 @@ class ChatWebSocket {
         },
       });
       document.dispatchEvent(event);
+      const role = document.getElementById("user-role").value;
+      const endpoint =
+        role === "supervisor"
+          ? `${base_url}supervisor/chat/sendSvMessage`
+          : `${base_url}student/chat/sendStuMessage`;
+      console.log("Sending message to endpoint:", endpoint);
 
-      // ALSO send via AJAX to ensure it's saved to the database
       const csrfToken = document
         .querySelector('meta[name="csrf-token"]')
         .getAttribute("content");
-      fetch("/supervisor/chat/sendMessage", {
+      fetch(endpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
@@ -221,6 +229,12 @@ class ChatWebSocket {
       })
         .then((response) => response.json())
         .then((data) => {
+          if (data.newToken) {
+            const csrfMetaTag = document.querySelector(
+              'meta[name="csrf-token"]',
+            );
+            csrfMetaTag.setAttribute("content", data.newToken);
+          }
           if (data.status !== "success") {
             console.error("Failed to save message:", data);
           }

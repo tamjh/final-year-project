@@ -24,9 +24,11 @@ $(document).ready(function () {
                   sv_name: supervisor.sv_name,
                   qt_leave: supervisor.qt_leave,
                   qt_total: supervisor.qt_total,
-                  department: supervisor.department || "", // Ensure department exists
+                  department: supervisor.department || "",
                   stu_name: student.stu_name,
                   stu_matric: student.stu_matric,
+                  // Add a hidden group identifier for merging cells
+                  groupId: supervisor.sv_id,
                 }))
               : [
                   {
@@ -34,9 +36,11 @@ $(document).ready(function () {
                     sv_name: supervisor.sv_name,
                     qt_leave: supervisor.qt_leave,
                     qt_total: supervisor.qt_total,
-                    department: supervisor.department || "", // Ensure department exists
+                    department: supervisor.department || "",
                     stu_name: "No students assigned",
                     stu_matric: "",
+                    // Add a hidden group identifier for merging cells
+                    groupId: supervisor.sv_id,
                   },
                 ],
           );
@@ -48,6 +52,10 @@ $(document).ready(function () {
               searching: true,
               ordering: false,
               data: flattenedData,
+              columnDefs: [
+                { orderable: false, targets: [1, 2, 3, 4] },
+                { visible: false, targets: [] }, // No hidden columns
+              ],
               columns: [
                 { data: "sv_name", title: "Supervisor Name" },
                 {
@@ -64,12 +72,52 @@ $(document).ready(function () {
                 { data: "stu_matric", title: "No. Matric" },
               ],
               drawCallback: function (settings) {
-                // Merge cells after the table is drawn
-                mergeCells();
+                // Add a delay to ensure DOM is fully rendered
+                setTimeout(function () {
+                  mergeVisibleCellsByGroup();
+                }, 100);
               },
+              initComplete: function (settings, json) {
+                var api = this.api();
+                // Add dropdown filter to Department column
+                api.columns(2).every(function () {
+                  var column = this;
+                  var select = $(
+                    '<select class="form-select input-sm"><option value="">Department</option></select>',
+                  )
+                    .appendTo($(column.header()).empty())
+                    .on("change", function () {
+                      var val = $.fn.dataTable.util.escapeRegex($(this).val());
+                      column
+                        .search(val ? "^" + val + "$" : "", true, false)
+                        .draw();
+                    });
+
+                  column
+                    .data()
+                    .unique()
+                    .sort()
+                    .each(function (d) {
+                      select.append(
+                        '<option value="' + d + '">' + d + "</option>",
+                      );
+                    });
+                });
+              },
+            });
+
+            // Also attach event handlers after initialization
+            table.on("order.dt search.dt page.dt", function () {
+              setTimeout(function () {
+                mergeVisibleCellsByGroup();
+              }, 100);
             });
           } else {
             table.clear().rows.add(flattenedData).draw();
+            // Ensure merge happens after redraw as well
+            setTimeout(function () {
+              mergeVisibleCellsByGroup();
+            }, 100);
           }
         } else {
           $("#sv-table tbody").html(
@@ -93,40 +141,46 @@ $(document).ready(function () {
   // Load initial data
   loadSupervisors($('select[name="selection_batch"]').val());
 
-  function mergeCells() {
-    let prev_sv_name = null;
-    let prev_quota = null;
-    let prev_department = null;
-    let rowspan = 1;
+  // This function merges cells by groupId, accounting for current visible order
+  function mergeVisibleCellsByGroup() {
+    if (!table) return;
 
-    $("#sv-table tbody tr").each(function (index, row) {
-      let $row = $(row);
-      let sv_name = $row.find("td:eq(0)").text().trim();
-      let quota = $row.find("td:eq(1)").text().trim();
-      let department = $row.find("td:eq(2)").text().trim();
+    // First, reset ALL cells by removing rowspan and showing all
+    $("#sv-table tbody tr")
+      .find("td:nth-child(1), td:nth-child(2), td:nth-child(3)")
+      .show()
+      .attr("rowspan", 1);
 
-      if (
-        sv_name === prev_sv_name &&
-        quota === prev_quota &&
-        department === prev_department
-      ) {
-        // Hide the current row’s first three columns
-        $row.find("td:eq(0), td:eq(1), td:eq(2)").hide();
-        rowspan++;
+    // Group visible rows by supervisor ID
+    const groups = {};
 
-        // Apply rowspan to the first matching row
-        $("#sv-table tbody tr")
-          .eq(index - rowspan + 1)
-          .find("td:eq(0), td:eq(1), td:eq(2)")
-          .attr("rowspan", rowspan);
+    // Process only currently visible rows
+    table.rows({ page: "current" }).every(function (rowIdx) {
+      const data = this.data();
+      const groupId = data.groupId;
+      const row = $(this.node()); // Get the actual DOM row
+
+      if (!groups[groupId]) {
+        groups[groupId] = {
+          rows: [row],
+          firstRow: row,
+        };
       } else {
-        rowspan = 1; // Reset count when a new supervisor appears
+        groups[groupId].rows.push(row);
+        // Hide cells that will be covered by rowspan
+        row.find("td:nth-child(1), td:nth-child(2), td:nth-child(3)").hide();
       }
-
-      prev_sv_name = sv_name;
-      prev_quota = quota;
-      prev_department = department;
     });
+
+    // Apply rowspan to the first row in each group
+    for (const groupId in groups) {
+      const group = groups[groupId];
+      if (group.rows.length > 1) {
+        group.firstRow
+          .find("td:nth-child(1), td:nth-child(2), td:nth-child(3)")
+          .attr("rowspan", group.rows.length);
+      }
+    }
   }
 
   $(document).on("change", ".qt-total-input", function (e) {
@@ -135,7 +189,7 @@ $(document).ready(function () {
     let batch_id = Number($('select[name="selection_batch"]').val());
 
     let row = $(this).closest("tr");
-    let rowData = $("#sv-table").DataTable().row(row).data(); // Get row data from DataTable
+    let rowData = table.row(row).data(); // Get row data from DataTable
     let qtLeave = rowData.qt_leave ?? 0; // Extract qt_leave from DataTable
 
     console.log("qtLeave:", qtLeave, "newQuota:", newQuota);
@@ -165,6 +219,15 @@ $(document).ready(function () {
               type: "success",
               icon: false,
             });
+
+            // Update the data in the DataTable to reflect changes
+            rowData.qt_total = newQuota;
+            table.row(row).data(rowData).draw(false);
+
+            // Make sure to merge cells after updating data
+            setTimeout(function () {
+              mergeVisibleCellsByGroup();
+            }, 100);
           } else {
             $.alert("Update Failed!         ", {
               autoClose: true,
