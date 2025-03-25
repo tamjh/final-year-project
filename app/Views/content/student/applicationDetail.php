@@ -19,7 +19,7 @@
         <div class="col-12">
             <p class="lect-name fw-bold text-truncate"><?= $result['sv_name'] ?></p>
         </div>
-    </div>
+    </div>abc
     <div class="row align-items-center mb-3">
         <div class="col-md-6 col-sm-12">
             <p class="mb-0">Result: <span class="badge bg-danger custom-badge">Reject</span></p>

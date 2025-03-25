@@ -1,17 +1,13 @@
 html, body {
     margin: 0;
     padding: 0;
-    height: 100%;
-    overflow-x: hidden;  /* Prevent horizontal scrolling */
-    overflow-y: auto;    /* Allow vertical scrolling */
-    min-height: 100%;     /* Ensure the page always takes at least the full height */
+    overflow-x: hidden;
+    scroll-behavior: auto !important;
 }
 
 body {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    overflow: hidden;     /* Prevent overflow in body */
+    position: relative;
+    overscroll-behavior-y: none;
 }
 
 .top {
@@ -125,9 +121,9 @@ body {
 }
 
 #editor {
-    min-height: 400px !important;
-    height: 400px;  /* Set a fixed height to prevent height expansion */
-    overflow: hidden;  /* Prevent overflow within the editor */
+    min-height: 400px;
+    height: 400px;
+    overflow: hidden;
 }
 
 .toastui-editor-contents {
@@ -160,6 +156,18 @@ body {
 .title-select-wrapper{
     display: flex;
     gap: 2px;
+}
+
+.title-row{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#changePwd{
+    margin-right: 10px;
+    width: fit-content;
+    height: fit-content;
 }
 
 @media (max-width: 426px){

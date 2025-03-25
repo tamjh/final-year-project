@@ -21,7 +21,7 @@
 
 <div class="container">
     <div class="current">
-        <p>Current Available Quota: <span id="qt_leave"><?= $quota['qt_leave'] ?? 0 ?></span> / <?= $quota['qt_total'] ?? 0 ?></p>
+        <p>Current Accepted Student: <span id="qt_leave"><?= $quota['qt_total'] - $quota['qt_leave'] ?? 0 ?></span> / <?= $quota['qt_total'] ?? 0 ?></p>
     </div>
     <div class="reminder">
         <p>Please reply student application ASAP, the application will auto rejected after 7 days.</p>

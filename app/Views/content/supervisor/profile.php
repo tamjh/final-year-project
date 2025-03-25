@@ -2,22 +2,31 @@
 
 <?= $this->section('stylePattern') ?>
 <link rel="stylesheet" href="<?= base_url('assets/style/supervisor/profile.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/style/shared/alert-flash.css') ?>">
 <link href="
 https://cdn.jsdelivr.net/npm/@toast-ui/editor@3.2.2/dist/toastui-editor.min.css
 " rel="stylesheet">
 <?= $this->endSection() ?>
 
+<?= $this->section('metaPattern') ?>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="csrf-token" content="<?= csrf_hash() ?>">
+<?= $this->endSection() ?>
+
 <?= $this->section('scriptPattern') ?>
 <script src="https://uicdn.toast.com/editor/latest/toastui-editor-all.min.js"></script>
 <script src="<?= base_url('assets/script/supervisor/profile.js'); ?>"></script>
+<script src="<?= base_url('assets/script/shared/bootstrap-flash-alert.js'); ?>"></script>
 <script>
     var svRequirement = <?= json_encode($sv['sv_requirement'] ?? '') ?>;
-    //console.log(<?= json_encode($sv['sv_requirement'] ?? '') ?>);
 </script>
 <?= $this->endSection() ?>
 
 <?= $this->section('main') ?>
-<?= view("shared/page_title", ['title' => 'Profile', 'role' => 'Supervisor']) ?>
+<div class="title-row">
+    <?= view("shared/page_title", ['title' => 'Profile', 'role' => 'Supervisor']) ?>
+    <button id="changePwd" class="btn btn-primary">Change Password</button>
+</div>
 <?= view("shared/msg") ?>
 <div class="top container">
     <div class="avatar col-12">
@@ -106,6 +115,29 @@ https://cdn.jsdelivr.net/npm/@toast-ui/editor@3.2.2/dist/toastui-editor.min.css
                 <div class="modal-body">
                     <p>Please upload an image.</p>
                     <input type="file" class="avatar_file" name="user_avatar">
+                </div>
+                <div class="modal-footer">
+                    <input type="submit" class="btn btn-primary" value="Submit">
+                </div>
+            </form>
+
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="pwdModal" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Change Password</h4>
+            </div>
+            <form id="pwdForm" action="<?= route_to('updateSVPwd') ?>" method="post">
+                <!--enable csrf-->
+                <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>">
+                <div class="modal-body">
+                    <p>Insert new password</p>
+                    <input type="password" class="form-control" name="newpwd">
                 </div>
                 <div class="modal-footer">
                     <input type="submit" class="btn btn-primary" value="Submit">

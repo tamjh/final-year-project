@@ -51,7 +51,10 @@ class ChatroomParticipate extends Model
         return $this->insertBatch($data);
     }
 
-    public function removeUser($cr_id, $user_id){
-        return $this->delete(['cr_id' => $cr_id, 'user_id' => $user_id]);
+    public function removeUser($cr_id, $user_id) {
+        $this->where('cr_id', $cr_id)
+            ->where('user_id', $user_id);
+
+        return $this->delete();
     }
 }

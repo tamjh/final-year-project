@@ -37,14 +37,19 @@ class ChatController extends BaseController
         $stu = $this->stu->getStudentByUserId($uid);
         $stu_id = $stu['stu_id'];
         $batch_id = $stu['batch_id'];
-        $sv_id = $this->accStu->checkAcceptedStudent($stu_id)['sv_id'];
+        $sv = $this->accStu->checkAcceptedStudent($stu_id);
+        if($sv !== null){
+            $sv_id = $sv['sv_id'];
+            $chatroom = $this->chatroom->findChatroom($sv_id, $batch_id);
+        }
 
-        $chatroom = $this->chatroom->findChatroom($sv_id, $batch_id);
+
+
 
         return view('content/student/chat', [
             'userId' => $session->get('user_id'),
             'userType' => $session->get('user_type'),
-            'chatroom' => $chatroom,
+            'chatroom' => $chatroom ?? null,
         ]);
     }
 

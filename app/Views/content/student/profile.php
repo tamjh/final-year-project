@@ -1,17 +1,24 @@
 <?= $this->extend('layout/student_nav') ?>
 
 <?= $this->section('stylePattern') ?>
-
     <link rel="stylesheet" href="<?= base_url('assets/style/student/profile.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/style/shared/alert-flash.css') ?>">
+<?= $this->endSection() ?>
+
+<?= $this->section('metaPattern') ?>
+    <meta name="csrf-token" content="<?= csrf_hash() ?>">
 <?= $this->endSection() ?>
 
 <?= $this->section('scriptPattern') ?>
     <script src="<?= base_url('assets/script/student/profile.js'); ?>"></script>
+    <script src="<?= base_url('assets/script/shared/bootstrap-flash-alert.js'); ?>"></script>
 <?= $this->endSection() ?>
 
 <?= $this->section('main') ?>
-    <!--    <div class="blk"></div>-->
-<?= view('shared/page_title', ['title' => 'Profile', 'role' => 'student']) ?>
+<div class="title-row">
+    <?= view('shared/page_title', ['title' => 'Profile', 'role' => 'student']) ?>
+    <button id="changePwd" class="btn btn-primary">Change Password</button>
+</div>
 
 <?= view("shared/msg") ?>
 
@@ -122,6 +129,29 @@
                     <div class="modal-body">
                         <p>Please upload an image.</p>
                         <input type="file" class="avatar_file" name="user_avatar">
+                    </div>
+                    <div class="modal-footer">
+                        <input type="submit" class="btn btn-primary" value="Submit">
+                    </div>
+                </form>
+
+
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="pwdModal" role="dialog">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">Change Password</h4>
+                </div>
+                <form id="pwdForm" action="<?= route_to('updatePwd') ?>" method="post">
+                    <!--enable csrf-->
+                    <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>">
+                    <div class="modal-body">
+                        <p>Insert new password</p>
+                        <input type="password" class="form-control" name="newpwd">
                     </div>
                     <div class="modal-footer">
                         <input type="submit" class="btn btn-primary" value="Submit">

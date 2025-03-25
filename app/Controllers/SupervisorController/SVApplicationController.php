@@ -137,11 +137,15 @@ class SVApplicationController extends BaseController
         $newCsrfToken = csrf_hash(); // Get new CSRF token
         $result = $this->request->getJSON(true);
         $stu_id = $result['stu_id'];
+        $stu_user_id = $this->student->getStudentByStuID($stu_id)['user_id'];
         $batch_id = $result['batch_id'];
         $reason = $result['reason'];
+        $cr_id = $this->chatroom->checkExists($sv_id, $batch_id)['cr_id'];
         if($this->accstu->removeStudent($stu_id, $sv_id, $batch_id) &&
             $this->application->removeAccepted($stu_id, $sv_id, $batch_id, $reason) &&
-            $this->quota->incrementQuota($sv_id, $batch_id))
+            $this->quota->incrementQuota($sv_id, $batch_id) &&
+            $this->participate->removeUser($cr_id, $stu_user_id)
+        )
         {
             $message = "success";
             $code = 200;

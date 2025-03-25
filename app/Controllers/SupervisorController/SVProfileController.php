@@ -85,10 +85,6 @@ class SVProfileController extends BaseController
 
     public function updateSVProfile()
     {
-        $title = $this->request->getVar('sv_title');
-        $clear_title = array_filter($title);
-        $title_string = implode(" ", $clear_title);
-
 
         $uid = user_id();
         $request = new svProfileValidation();
@@ -102,7 +98,7 @@ class SVProfileController extends BaseController
         $userOffice = $this->request->getPost('user_office');
 
         $userData = [
-            'user_name' => $title_string . " " . $userName,
+            'user_name' => $userName,
             'user_email' => $userEmail,
             'user_office' => $userOffice,
             'user_phone' => $userPhone,
@@ -139,6 +135,35 @@ class SVProfileController extends BaseController
         } else {
             return redirect()->back()->with('error', 'There was an error updating your profile. Please try again.');
         }
+    }
+
+    public function updatePwd() {
+        $newToken = csrf_hash();
+        $uid = user_id();
+        $pwd = $this->request->getPost('password');
+        $user = $this->usermodel->getUser($uid);
+        $old_pwd = $user['user_password'];
+
+        if(password_verify($pwd, $old_pwd)) {
+            return $this->response
+                ->setStatusCode(400)
+                ->setJSON([
+                    'code' => 400,
+                    'message' => 'Password cannot be same',
+                    'data' => ['token' => $newToken]
+                ]);
+        }
+
+        $password = password_hash($pwd, PASSWORD_DEFAULT);
+        $this->usermodel->updateUser($uid, ['user_password' => $password]);
+
+        return $this->response
+            ->setStatusCode(200)
+            ->setJSON([
+                'code' => 200,
+                'message' => 'Update Successful',
+                'data' => ['token' => $newToken]
+            ]);
     }
 
 }

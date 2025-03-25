@@ -52,8 +52,7 @@ class ApplicationController extends BaseController
             $history['sv'] = $this->supervisor->SVProfileById($history['sv_id']);
         }
         unset($history);
-//        var_dump($applicationHistory);
-//        exit();
+
         return view('content/student/stuApplication', ["history" => $applicationHistory]);
     }
 

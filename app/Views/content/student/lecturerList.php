@@ -27,13 +27,13 @@
         if ($isRequest['app_status'] == 'pending') {
             ?>
             <div class="alert alert-warning">
-                You are request to DR.<?= esc($isRequest['sv_name']) ?>. Please waiting for approval.
+                You are request to <?= esc($isRequest['sv_name']) ?>. Please waiting for approval.
             </div>
             <?php
         } else if ($isRequest['app_status'] == 'accepted') {
             ?>
             <div class="alert alert-success">
-                You are accepted to DR.<?= esc($isRequest['sv_name']) ?>. Congratulation.
+                You are accepted to <?= esc($isRequest['sv_name']) ?>. Congratulation.
             </div>
             <?php
         }
@@ -48,7 +48,7 @@
                         <div class="lect col-md-10 col-sm-12">
                             <a href="<?= route_to('lecturerDetail', $supervisor['sv_id']) ?>" class="lect-link">
                                 <div>
-                                    <div class="lect-name">DR.<?= esc($supervisor['sv_name']) ?></div>
+                                    <div class="lect-name"><?= esc($supervisor['sv_name']) ?></div>
                                     <div class="lect_quota">(<?= esc($supervisor['quota']['qt_leave']) ?>
                                         / <?= esc($supervisor['quota']['qt_total']) ?>)
                                     </div>
@@ -74,7 +74,7 @@
         <!-- Modal content-->
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title">Confirm Application DR. <span id="nameplaceholder"></span></h4>
+                <h4 class="modal-title">Confirm Application <span id="nameplaceholder"></span></h4>
             </div>
             <form action="<?= route_to('sendApplication') ?>" method="post">
                 <!--enable csrf-->

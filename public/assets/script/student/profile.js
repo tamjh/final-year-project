@@ -1,9 +1,11 @@
 $(document).ready(function () {
-  // Add .blk-active on clicking .avatar_btn to show the overlay
   $(".avatar_btn").click(function () {
     $("#myModal").modal("show"); // Manually show the modal using Bootstrap's JS
   });
 
+  /**
+   * delete avatar ajax
+   */
   $(".avatar-delete-btn").click(function (e) {
     e.preventDefault();
     const form = $("#deleteAva");
@@ -20,6 +22,83 @@ $(document).ready(function () {
       },
       error: function (error) {
         alert("Failed to delete avatar.");
+      },
+    });
+  });
+
+  $("#changePwd").click(function (e) {
+    e.preventDefault();
+    $("#pwdModal").modal("show");
+  });
+
+  /**
+   * change password ajax
+   */
+  $("#pwdForm").on("submit", function (e) {
+    e.preventDefault();
+    let url = $(this).attr("action");
+    let newPwd = $("#pwdForm input[type='password']").val();
+
+    if (newPwd.trim() === "") {
+      alert("Password cannot be empty.");
+      return;
+    }
+
+    let csrfToken = $("meta[name='csrf-token']").attr("content");
+
+    let formData = new FormData();
+    formData.append("password", newPwd);
+    formData.append("<?= csrf_token() ?>", csrfToken);
+
+    $.ajax({
+      url: url,
+      type: "POST",
+      data: formData,
+      processData: false,
+      contentType: false,
+      headers: {
+        "X-CSRF-TOKEN": csrfToken,
+      },
+      success: function (response, textStatus, jqXHR) {
+        var newCsrfToken = response.data.token;
+        if (newCsrfToken) {
+          $("meta[name='csrf-token']").attr("content", newCsrfToken);
+        }
+        $("#pwdForm input[type='password']").val("");
+        $("#pwdModal").modal("hide");
+
+        $.alert(`${response.message}         `, {
+          autoClose: true,
+          withTime: true,
+          type: "success",
+          icon: false,
+        });
+      },
+      error: function (xhr) {
+        // Proper error handling
+        let response = xhr.responseJSON;
+
+        // Update CSRF token if exists
+        if (response.data && response.data[0]) {
+          $("meta[name='csrf-token']").attr("content", response.data[0]);
+        }
+
+        // Display the error message
+        if (response && response.message) {
+          $.alert(response.message, {
+            autoClose: true,
+            withTime: true,
+            type: "danger",
+            icon: false,
+          });
+        } else {
+          $.alert("An unknown error occurred", {
+            autoClose: true,
+            withTime: true,
+            type: "danger",
+            icon: false,
+          });
+        }
       },
     });
   });

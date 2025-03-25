@@ -71,7 +71,9 @@
                     <p>Accept student to create chatroom!</p>
                 </div>
             <?php }
-        } ?>
+        }else{ ?>
+            <div class="empty-message empty-chatroom">Please find sv first!</div>
+        <?php } ?>
     </div>
 
 

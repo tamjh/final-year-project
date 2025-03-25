@@ -78,6 +78,17 @@ button.btn {
     pointer-events: none; /* Prevents clicking */
 }
 
+.detail-wrapper{
+    margin-block: auto;
+    display: flex;
+    flex-flow: column;
+    justify-content: space-between;
+}
+
+.time{
+    color: grey;
+}
+
 /* Media Queries */
 
 @media (max-width: 940px) {

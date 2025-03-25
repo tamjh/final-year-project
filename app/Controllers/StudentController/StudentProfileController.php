@@ -160,4 +160,32 @@ class StudentProfileController extends BaseController
         }
     }
 
+    public function updatePwd() {
+        $newToken = csrf_hash();
+        $uid = user_id();
+        $pwd = $this->request->getPost('password');
+        $user = $this->user->getUser($uid);
+        $old_pwd = $user['user_password'];
+
+        if(password_verify($pwd, $old_pwd)) {
+            return $this->response
+                ->setStatusCode(400)
+                ->setJSON([
+                    'code' => 400,
+                    'message' => 'Password cannot be same',
+                    'data' => ['token' => $newToken]
+                ]);
+        }
+
+        $password = password_hash($pwd, PASSWORD_DEFAULT);
+        $this->user->updateUser($uid, ['user_password' => $password]);
+
+        return $this->response
+            ->setStatusCode(200)
+            ->setJSON([
+                'code' => 200,
+                'message' => 'Update Successful',
+                'data' => ['token' => $newToken]
+            ]);
+    }
 }

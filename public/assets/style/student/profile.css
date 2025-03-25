@@ -112,6 +112,18 @@
     margin-top: 20px;  /* Add margin for spacing */
 }
 
+.title-row{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#changePwd{
+    margin-right: 10px;
+    width: fit-content;
+    height: fit-content;
+}
+
 @media (max-width: 768px){
     .input-container input:not(:focus):valid + label {
         font-size: 15px;

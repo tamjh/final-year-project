@@ -86,6 +86,7 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
         $routes->post('update_student_avatar', [\App\Controllers\StudentController\StudentProfileController::class, 'updateStudentAvatar'], ['as' => 'updateStudentAvatar']);
         $routes->post('update_student_profile', [\App\Controllers\StudentController\StudentProfileController::class, 'updateStudentProfile'], ['as' => 'updateStudentProfile']);
         $routes->get('delete_student_avatar', [\App\Controllers\StudentController\StudentProfileController::class, 'deleteStudentAvatar'], ['as' => 'deleteStudentAvatar']);
+        $routes->post('updatePwd', [\App\Controllers\StudentController\StudentProfileController::class, 'updatePwd'], ['as' => 'updatePwd']);
         /***************************
          *  proposal management
          * *************************
@@ -134,6 +135,7 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
         $routes->post('update_sv_avatar', [\App\Controllers\SupervisorController\SVProfileController::class, "updateSVAvatar"], ['as' => 'updateSVAvatar']);
         $routes->post('update_sv_profile', [\App\Controllers\SupervisorController\SVProfileController::class, "updateSVProfile"], ['as' => 'updateSVProfile']);
         $routes->get('delete_sv_avatar', [\App\Controllers\SupervisorController\SVProfileController::class, 'deleteSVAvatar'], ['as' => 'deleteSVAvatar']);
+        $routes->post('updateSVPwd', [\App\Controllers\SupervisorController\SVProfileController::class, 'updatePwd'], ['as' => 'updateSVPwd']);
 
         /***************************
          *  application management

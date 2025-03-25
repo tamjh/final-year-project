@@ -8,8 +8,8 @@ $(document).on("click", ".btnDialog", function () {
 $("form").submit(function (event) {
   event.preventDefault();
   let selectBatch = $('select[name="selection_batch"]').val();
-  const stu_id = $("#myModal").data("stu_id"); // 获取存储的ID
-  const url = $("input[name='url']").val(); // 获取 URL
+  const stu_id = $("#myModal").data("stu_id");
+  const url = $("input[name='url']").val();
   const reason = $("#reason").val().trim();
   if (reason === "") {
     $.alert("Cannot be empty!   ", {
@@ -20,7 +20,7 @@ $("form").submit(function (event) {
     });
     return;
   }
-  const button = $(".btnDialog[data-id='" + stu_id + "']"); // 找到点击的按钮
+  const button = $(".btnDialog[data-id='" + stu_id + "']");
   sendAJAX(url, stu_id, reason, selectBatch, button);
 });
 
@@ -38,16 +38,18 @@ function sendAJAX(url, stu_id, reason, batch, button) {
     },
     data: JSON.stringify({ stu_id: stu_id, batch_id: batch, reason: reason }), // 发送JSON对象
     success: function (response, textStatus, jqXHR) {
-      console.log(response);
+      var newCsrfToken = jqXHR.getResponseHeader("X-CSRF-TOKEN");
+      if (newCsrfToken) {
+        $("meta[name='csrf-token']").attr("content", newCsrfToken);
+      }
+
       $("#myModal").modal("hide");
 
-      // **修正关键代码：移除 .col-md-4 而不是 .card**
-      let cardDiv = $(button).closest(".col-md-4"); // 获取整个列容器
+      let cardDiv = $(button).closest(".col-md-4");
       cardDiv.fadeOut(300, function () {
-        $(this).remove(); // 确保完全移除，Bootstrap 重新调整布局
+        $(this).remove();
       });
 
-      // **改进：显示成功提示**
       $.alert("Removed successfully!         ", {
         autoClose: true,
         withTime: true,
@@ -56,6 +58,7 @@ function sendAJAX(url, stu_id, reason, batch, button) {
       });
     },
     error: function (e) {
+      console.log(e);
       $.alert("Removed Failed!         ", {
         autoClose: true,
         withTime: true,
