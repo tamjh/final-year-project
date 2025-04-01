@@ -7,10 +7,6 @@
 
 <?= $this->endSection() ?>
 
-<?= $this->section('metaPattern') ?>
-    <meta name="csrf-token" content="<?= csrf_hash() ?>">
-<?= $this->endSection() ?>
-
 <?= $this->section('main') ?>
 <?= view('shared/page_title', ['title' => 'Supervisor List']) ?>
 <?= view("shared/msg") ?>
@@ -30,7 +26,7 @@
                     <thead>
                     <tr>
                         <th>Supervisor Name</th>
-                        <th>Quota</th>
+                        <th>Available Quota</th>
                         <th>Department</th>
                         <th>Student Name</th>
                         <th>No. Matric</th>

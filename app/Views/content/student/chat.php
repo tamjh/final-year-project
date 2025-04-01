@@ -12,10 +12,6 @@
     </script>
 <?= $this->endSection() ?>
 
-<?= $this->section('metaPattern') ?>
-    <meta name="csrf-token" content="<?= csrf_hash() ?>">
-<?= $this->endSection() ?>
-
 <?= $this->section('main') ?>
 
     <div class="chatting-container">

@@ -98,6 +98,10 @@ class Student extends Model
         return $this->where('user_id', $uid)->set($data)->update();
     }
 
+    public function updateDepartment($stu_id, $dep_id){
+        return $this->where('stu_id', $stu_id)->set(['dep_id' => $dep_id])->update();
+    }
+
 
     /**
      * DELETE

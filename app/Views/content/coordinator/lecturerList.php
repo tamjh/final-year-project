@@ -5,9 +5,6 @@
     <link rel="stylesheet" type="text/css" href="http://cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css" />
 <?= $this->endSection() ?>
 
-<?= $this->section('metaPattern') ?>
-    <meta name="csrf-token" content="<?= csrf_hash() ?>">
-<?= $this->endSection() ?>
 
 <?= $this->section('main') ?>
 <?= view('shared/page_title', ['title' => 'Supervisor List']) ?>

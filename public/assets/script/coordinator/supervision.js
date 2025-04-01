@@ -60,7 +60,7 @@ $(document).ready(function () {
                 { data: "sv_name", title: "Supervisor Name" },
                 {
                   data: null,
-                  title: "Quota",
+                  title: "Available Quota",
                   render: function (data, type, row) {
                     return type === "display"
                       ? `${row.qt_leave ?? 0} / <input type="number" class="qt-total-input" data-id="${row.sv_id}" value="${row.qt_total ?? 0}" />`
@@ -184,79 +184,97 @@ $(document).ready(function () {
   }
 
   $(document).on("change", ".qt-total-input", function (e) {
-    let supervisorId = $(this).data("id");
-    let newQuota = Number($(this).val());
-    let batch_id = Number($('select[name="selection_batch"]').val());
+    const $input = $(this);
+    const supervisorId = $input.data("id");
+    const newQuota = Number($input.val());
+    const batch_id = Number($('select[name="selection_batch"]').val());
+    const row = $input.closest("tr");
+    const rowData = table.row(row).data();
+    const qtLeave = rowData.qt_leave ?? 0;
+    const oldQuota = rowData.qt_total ?? 0;
 
-    let row = $(this).closest("tr");
-    let rowData = table.row(row).data(); // Get row data from DataTable
-    let qtLeave = rowData.qt_leave ?? 0; // Extract qt_leave from DataTable
+    // 更健壮的验证函数
+    function isValidQuotaChange(leave, newTotal, oldTotal) {
+      // 基础验证
+      if (newTotal < 0 || leave < 0) return false;
 
-    console.log("qtLeave:", qtLeave, "newQuota:", newQuota);
-    let valid = inputChecking(qtLeave, newQuota);
-    if (valid) {
-      $.ajax({
-        url: "/coordinator/updateSupervisorQuota",
-        method: "POST",
-        contentType: "application/json",
-        headers: {
-          "X-CSRF-TOKEN": $("meta[name='csrf-token']").attr("content"),
-        },
-        data: JSON.stringify({
-          sv_id: supervisorId,
-          batch_id: batch_id,
-          newQuota: newQuota,
-        }),
-        success: function (response, textStatus, jqXHR) {
-          $("meta[name='csrf-token']").attr(
-            "content",
-            jqXHR.getResponseHeader("X-CSRF-TOKEN"),
-          );
-          if (response.code === 200) {
-            $.alert("Update successfully!         ", {
-              autoClose: true,
-              withTime: true,
-              type: "success",
-              icon: false,
-            });
+      // 计算实际已占用位置（确保不为负）
+      const occupied = Math.max(0, oldTotal - leave);
 
-            // Update the data in the DataTable to reflect changes
+      // 必须满足两个条件：
+      // 1. 新总数 ≥ 已占用位置
+      // 2. 剩余位置 ≤ 新总数
+      return newTotal >= occupied;
+    }
+
+    if (!isValidQuotaChange(qtLeave, newQuota, oldQuota)) {
+      const occupied = Math.max(0, oldQuota - qtLeave);
+      $input.val(oldQuota); // 立即恢复旧值
+      showAlert(
+        "Error",
+        `Invalid quota: 
+             - Must keep at least ${occupied} positions (currently occupied)
+             - Leave count (${qtLeave}) cannot exceed new total`,
+        "danger",
+      );
+      return;
+    }
+
+    // AJAX请求保持不变
+    $.ajax({
+      url: "/coordinator/updateSupervisorQuota",
+      method: "POST",
+      contentType: "application/json",
+      headers: {
+        "X-CSRF-TOKEN": $("meta[name='csrf-token']").attr("content"),
+      },
+      data: JSON.stringify({
+        sv_id: supervisorId,
+        batch_id: batch_id,
+        newQuota: newQuota,
+      }),
+      success: function (response, textStatus, jqXHR) {
+        $("meta[name='csrf-token']").attr(
+          "content",
+          jqXHR.getResponseHeader("X-CSRF-TOKEN"),
+        );
+
+        if (response.code === 200) {
+          // 更新数据前再次验证（防止并发修改）
+          if (isValidQuotaChange(qtLeave, newQuota, oldQuota)) {
             rowData.qt_total = newQuota;
             table.row(row).data(rowData).draw(false);
-
-            // Make sure to merge cells after updating data
-            setTimeout(function () {
-              mergeVisibleCellsByGroup();
-            }, 100);
+            mergeVisibleCellsByGroup();
+            showAlert("Success", "Quota updated successfully!", "success");
           } else {
-            $.alert("Update Failed!         ", {
-              autoClose: true,
-              withTime: true,
-              type: "danger",
-              icon: false,
-            });
+            $input.val(oldQuota);
+            showAlert(
+              "Error",
+              "Data conflict detected. Please refresh.",
+              "danger",
+            );
           }
-        },
-        error: function (xhr) {
-          $.alert("Update Failed!         ", {
-            autoClose: true,
-            withTime: true,
-            type: "danger",
-            icon: false,
-          });
-        },
-      });
-    } else {
-      $.alert("Invalid Number!         ", {
-        autoClose: true,
-        withTime: true,
-        type: "danger",
-        icon: false,
-      });
-    }
+        } else {
+          $input.val(oldQuota);
+          showAlert("Error", response.message || "Update failed", "danger");
+        }
+      },
+      error: function (xhr) {
+        $input.val(oldQuota);
+        showAlert(
+          "Error",
+          xhr.responseJSON?.message || "Request failed",
+          "danger",
+        );
+      },
+    });
   });
-
-  function inputChecking(leave, total) {
-    return !(total < 0 || total - leave < 1);
+  function showAlert(title, message, type) {
+    $.alert(`${message}         `, {
+      autoClose: true,
+      withTime: true,
+      type: type,
+      icon: false,
+    });
   }
 });

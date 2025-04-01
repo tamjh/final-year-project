@@ -51,6 +51,7 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
          */
         $routes->get('undergraduate_list', [\App\Controllers\CoordinatorController\undergraduateController::class, 'index'], ['as' => 'undergraduateList']);
         $routes->post('updateUndergraduateList', [\App\Controllers\CoordinatorController\undergraduateController::class, 'updateUndergraduateList'], ['as' => 'updateUndergraduateList']);
+        $routes->post('changeDepartment', [\App\Controllers\CoordinatorController\undergraduateController::class, 'changeDepartment'], ['as' => 'changeDepartment']);
 
         /***************************
          *  supervisor management
@@ -62,6 +63,12 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
         $routes->match(['get', 'post'], 'supervision', [\App\Controllers\CoordinatorController\LecturerController::class, 'supervision'], ['as' => 'supervision']);
         $routes->post('updateSupervision', [\App\Controllers\CoordinatorController\LecturerController::class, 'updateSupervision'], ['as' => 'updateSupervision']);
         $routes->post('updateSupervisorQuota', [\App\Controllers\CoordinatorController\LecturerController::class, 'updateQuota'], ['as' => 'updateQuota']);
+
+        /***************************
+         *  student request
+         * *************************
+         */
+    $routes->get('request', [\App\Controllers\CoordinatorController\RequestController::class, 'index'], ['as' => 'request']);
     });
 
     /**

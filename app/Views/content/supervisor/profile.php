@@ -10,7 +10,6 @@ https://cdn.jsdelivr.net/npm/@toast-ui/editor@3.2.2/dist/toastui-editor.min.css
 
 <?= $this->section('metaPattern') ?>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="csrf-token" content="<?= csrf_hash() ?>">
 <?= $this->endSection() ?>
 
 <?= $this->section('scriptPattern') ?>
@@ -45,7 +44,6 @@ https://cdn.jsdelivr.net/npm/@toast-ui/editor@3.2.2/dist/toastui-editor.min.css
     <form id="profileForm" action="<?= route_to("updateSVProfile") ?>" method="post">
 
         <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>">
-        <h6>Please select your title:</h6>
         <div class="title-option">
 
         </div>

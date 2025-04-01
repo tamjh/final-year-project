@@ -38,7 +38,7 @@ html, body {
 
 .search input {
     width: 100%;
-    padding: 8px 30px;
+    padding: 8px 10px;
     border: 1px solid #e0e0e0;
     border-radius: 20px;
     font-size: 14px;
@@ -116,11 +116,12 @@ html, body {
 
 .heading {
     padding: 15px;
-    border-bottom: 1px solid #e0e0e0;
+    border-bottom: 1px solid var(--chat-border-color);
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: start;
 }
+
 
 .heading-name {
     font-weight: 500;
@@ -238,36 +239,322 @@ html, body {
     color: #666;
 }
 
-/* Ensure the content container properly handles the chat layout */
-.content {
-    display: flex;
-    flex-direction: column;
-    height: calc(100vh - 70px); /* Full height minus header */
-    overflow: hidden;
-}
-
-/* Make the chat container fill the available space in content */
-.content .chatting-container {
-    flex: 1;
-}
-
 .message-sender{
     font-size: 10px;
     font-weight: bold;
 }
 
+.menu-toggle {
+    margin-right: 10px;
+    display: none; /* Hidden by default */
+    background: white;
+    padding: 10px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    cursor: pointer;
+    height: auto;
+}
+
+
 /* Responsive Design */
-@media (max-width: 768px) {
-    .chat-list {
+.menu-toggle {
+    display: none; /* Hidden by default */
+    background: white;
+    padding: 10px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    cursor: pointer;
+}
+
+/* 添加遮罩层 */
+.chat-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+}
+
+.chat-overlay.active {
+    display: block;
+}
+
+/* 基础样式 */
+:root {
+    --chat-primary-color: #fd9c00;
+    --chat-bg-color: #f8f9fa;
+    --chat-border-color: #dee2e6;
+    --chat-text-color: #212529;
+}
+
+/* 聊天容器 */
+.chatting-container {
+    display: flex;
+    height: calc(100vh - 60px); /* 减去导航栏高度 */
+    background: var(--chat-bg-color);
+    position: relative;
+    overflow: hidden;
+}
+
+/* 聊天列表部分 */
+.chat-list {
+    width: 300px;
+    border-right: 1px solid var(--chat-border-color);
+    display: flex;
+    flex-direction: column;
+    background: white;
+    transition: transform 0.3s ease;
+}
+
+/* 搜索框 */
+.search {
+    padding: 15px;
+    border-bottom: 1px solid var(--chat-border-color);
+    position: relative;
+}
+
+.search input {
+    width: 100%;
+    padding: 8px 30px;
+    border: 1px solid var(--chat-border-color);
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.search i {
+    position: absolute;
+    left: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+}
+
+/* 聊天室列表 */
+.person-grp {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.person {
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--chat-border-color);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.person:hover {
+    background-color: rgba(0, 123, 255, 0.1);
+}
+
+.person.active {
+    background-color: rgba(0, 123, 255, 0.2);
+}
+
+/* 聊天内容区域 */
+.chat-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: white;
+}
+
+
+
+.heading-name {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* 消息区域 */
+.chat-box {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+    background: var(--chat-bg-color);
+}
+
+/* 消息样式 */
+.message {
+    margin-bottom: 15px;
+    max-width: 70%;
+    clear: both;
+}
+
+.message.sent {
+    float: right;
+}
+
+.message.received {
+    float: left;
+}
+
+.message-content {
+    padding: 10px 15px;
+    border-radius: 15px;
+    position: relative;
+    word-wrap: break-word;
+}
+
+.sent .message-content {
+    background: var(--chat-primary-color);
+    color: white;
+    border-bottom-right-radius: 5px;
+}
+
+.received .message-content {
+    background: white;
+    border-bottom-left-radius: 5px;
+}
+
+.message-time {
+    font-size: 12px;
+    margin-top: 5px;
+    opacity: 0.7;
+}
+
+/* 输入区域 */
+.texting {
+    padding: 15px;
+    border-top: 1px solid var(--chat-border-color);
+    display: flex;
+    align-items: center;
+    background: white;
+}
+
+.texting input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid var(--chat-border-color);
+    border-radius: 20px;
+    margin-right: 10px;
+}
+
+.send {
+    background: var(--chat-primary-color);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.send:hover {
+    background-color: #0056b3;
+}
+
+.send:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+/* 空消息提示 */
+.empty-message {
+    text-align: center;
+    color: #666;
+    padding: 20px;
+}
+
+/* 调整器 */
+.resizer {
+    width: 5px;
+    background: var(--chat-border-color);
+    cursor: col-resize;
+    transition: background-color 0.2s;
+}
+
+.resizer:hover {
+    background-color: var(--chat-primary-color);
+}
+
+@media (max-width: 769px) {
+    .heading{
+        padding: 5px;
+    }
+
+    .content{
+        padding-inline: 0 !important;
+    }
+
+    .chatting-container {
+        position: relative;
+        height: calc(100vh - 60px);
         width: 100%;
-        border-right: none;
+        overflow: hidden;
+    }
+
+    .menu-toggle {
+        display: block; /* Show on mobile */
+    }
+
+
+
+    .chat-list {
+        position: fixed;
+        left: 0;
+        top: 70px;
+        bottom: 0;
+        width: 80%;
+        max-width: 300px;
+        background: white;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        z-index: 1000;
+        overflow-y: auto;
+        box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .chat-list.active {
+        transform: translateX(0);
+    }
+
+    .chat-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 999;
+    }
+
+    .chat-overlay.active {
+        display: block;
     }
 
     .chat-content {
-        display: none; /* Hide chat content on mobile by default */
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .texting{
+        padding-top: 5px;
     }
 
     .resizer {
         display: none;
+    }
+}
+
+
+/* 小屏幕设备额外调整 */
+@media (max-width: 480px) {
+    .message {
+        max-width: 90%;
+    }
+
+    .search input {
+        padding: 6px 25px;
+    }
+
+    .person {
+        padding: 10px;
     }
 }

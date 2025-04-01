@@ -11,6 +11,19 @@
 <header>
 
     <div class="left_area">
+        <div class="mobile_nav">
+            <div class="nav_bar">
+                <i class="fa fa-bars nav_btn"></i>
+            </div>
+            <div class="mobile_nav_items">
+                <a href="<?= route_to('coordinatorDashboard') ?>"><i class="fas fa-desktop"></i><span>Dashboard</span></a>
+                <a href="<?= route_to('undergraduateList') ?>"><i class="fas fa-school"></i><span>Student</span></a>
+                <a href="<?= route_to("coor_lecturerList") ?>"><i class="fas fa-chalkboard-user"></i><span>Supervisor</span></a>
+                <a href="<?= route_to('request') ?>"><i class="fas fa-chalkboard-user"></i><span>Student Request</span></a>
+                <a href="<?= route_to("supervision") ?>"><i class="fas fa-chalkboard-user"></i><span>Project Supervision</span></a>
+                <a href="<?= route_to('logout') ?>" class="logout_btn"><i class="fa fa-sign-out" aria-hidden="true"></i><span>Logout</span></a>
+            </div>
+        </div>
         <h3>FYP SSP</h3>
     </div>
     <label for="check">
@@ -24,24 +37,15 @@
 </header>
 <!--header area end-->
 <!--mobile navigation bar start-->
-<div class="mobile_nav">
-    <div class="nav_bar">
-        <i class="fa fa-bars nav_btn"></i>
-    </div>
-    <div class="mobile_nav_items">
-        <a href="<?= route_to('coordinatorDashboard') ?>"><i class="fas fa-desktop"></i><span>Dashboard</span></a>
-        <a href="<?= route_to('undergraduateList') ?>"><i class="fas fa-school"></i><span>Student</span></a>
-        <a href="<?= route_to("coor_lecturerList") ?>"><i class="fas fa-chalkboard-user"></i><span>Supervisor</span></a>
-        <a href="<?= route_to("supervision") ?>"><i class="fas fa-chalkboard-user"></i><span>Project Supervision</span></a>
-        <a href="<?= route_to('logout') ?>" class="logout_btn"><i class="fa fa-sign-out" aria-hidden="true"></i><span>Logout</span></a>
-    </div>
-</div>
+
 <!--mobile navigation bar end-->
 <!--sidebar start-->
 <div class="sidebar">
     <a href="<?= route_to('coordinatorDashboard') ?>"><i class="fas fa-desktop"></i><span>Dashboard</span></a>
     <a href="<?= route_to('undergraduateList') ?>"><i class="fas fa-school"></i><span>Student</span></a>
     <a href="<?= route_to("coor_lecturerList") ?>"><i class="fas fa-chalkboard-user"></i><span>Supervisor</span></a>
+    <a href="<?= route_to('request') ?>"><i class="fas fa-chalkboard-user"></i><span>Student Request</span></a>
+
     <a href="<?= route_to("supervision") ?>"><i class="fas fa-chalkboard-user"></i><span>Project Supervision</span></a>
     <a href="<?= route_to('logout') ?>" class="logout_btn"><i class="fa fa-sign-out" aria-hidden="true"></i><span>Logout</span></a>
 </div>
@@ -51,7 +55,7 @@
 
 </div>
 
-
+    <input type="hidden" id="current-user-id" value="<?= user_id() ?>">
 <?= $this->endSection() ?>
 
 

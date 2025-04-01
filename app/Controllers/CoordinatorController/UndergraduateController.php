@@ -83,4 +83,18 @@ class undergraduateController extends BaseController
 
         return api_response(200, "", $students)->setHeader('X-CSRF-TOKEN', $newCsrfToken);
     }
+
+    public function changeDepartment(){
+        $newCsrfToken = csrf_hash();
+        $res = $this->request->getJSON(true);
+        $dep = $res['departmentId'];
+        $stu = $res['studentId'];
+
+        $result = $this->student->updateDepartment($stu, $dep);
+        if($result){
+            return api_response(200, "Update Success")->setHeader('X-CSRF-TOKEN', $newCsrfToken);
+        }else{
+            return api_response(500, "Update Failed")->setHeader('X-CSRF-TOKEN', $newCsrfToken);
+        }
+    }
 }

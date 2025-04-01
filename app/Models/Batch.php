@@ -49,6 +49,10 @@ class Batch extends Model
         return $res['start_year']. "/" .$res['end_year'];
     }
 
+    public function getAllBatch(){
+        return $this->findAll();
+    }
+
     /**
      * CREATE
      */

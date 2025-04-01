@@ -1160,3 +1160,27 @@ WARNING - 2025-03-26 00:20:44 --> [DEPRECATED] Passing lowercase HTTP method "po
 14 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\public\\index.php')
 INFO - 2025-03-26 00:20:44 --> CSRF token verified.
 INFO - 2025-03-26 00:20:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2025-03-26 23:59:54 --> [DEPRECATED] Passing lowercase HTTP method "get" is deprecated. Use uppercase HTTP method like "GET". in SYSTEMPATH\Router\RouteCollection.php on line 1027.
+ 1 SYSTEMPATH\Router\RouteCollection.php(1027): trigger_error('Passing lowercase HTTP method "get" is deprecated. Use uppercase HTTP method like "GET".', 16384)
+ 2 APPPATH\Config\Routes.php(62): CodeIgniter\Router\RouteCollection->match([...], 'supervision', [...], [...])
+ 3 SYSTEMPATH\Router\RouteCollection.php(800): CodeIgniter\Router\RouteCollection->{closure}(Object(CodeIgniter\Router\RouteCollection))
+ 4 APPPATH\Config\Routes.php(33): CodeIgniter\Router\RouteCollection->group('coordinator', Object(Closure))
+ 5 SYSTEMPATH\Router\RouteCollection.php(800): CodeIgniter\Router\RouteCollection->{closure}(Object(CodeIgniter\Router\RouteCollection))
+ 6 APPPATH\Config\Routes.php(27): CodeIgniter\Router\RouteCollection->group('/', [...], Object(Closure))
+ 7 SYSTEMPATH\Router\RouteCollection.php(340): require('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\app\\Config\\Routes.php')
+ 8 SYSTEMPATH\CLI\Console.php(41): CodeIgniter\Router\RouteCollection->loadRoutes()
+ 9 SYSTEMPATH\Boot.php(351): CodeIgniter\CLI\Console->run()
+10 SYSTEMPATH\Boot.php(104): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+11 ROOTPATH\spark(84): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+WARNING - 2025-03-26 23:59:54 --> [DEPRECATED] Passing lowercase HTTP method "post" is deprecated. Use uppercase HTTP method like "POST". in SYSTEMPATH\Router\RouteCollection.php on line 1027.
+ 1 SYSTEMPATH\Router\RouteCollection.php(1027): trigger_error('Passing lowercase HTTP method "post" is deprecated. Use uppercase HTTP method like "POST".', 16384)
+ 2 APPPATH\Config\Routes.php(62): CodeIgniter\Router\RouteCollection->match([...], 'supervision', [...], [...])
+ 3 SYSTEMPATH\Router\RouteCollection.php(800): CodeIgniter\Router\RouteCollection->{closure}(Object(CodeIgniter\Router\RouteCollection))
+ 4 APPPATH\Config\Routes.php(33): CodeIgniter\Router\RouteCollection->group('coordinator', Object(Closure))
+ 5 SYSTEMPATH\Router\RouteCollection.php(800): CodeIgniter\Router\RouteCollection->{closure}(Object(CodeIgniter\Router\RouteCollection))
+ 6 APPPATH\Config\Routes.php(27): CodeIgniter\Router\RouteCollection->group('/', [...], Object(Closure))
+ 7 SYSTEMPATH\Router\RouteCollection.php(340): require('C:\\Users\\JinHo\\Downloads\\fyp\\code\\FYPcode\\app\\Config\\Routes.php')
+ 8 SYSTEMPATH\CLI\Console.php(41): CodeIgniter\Router\RouteCollection->loadRoutes()
+ 9 SYSTEMPATH\Boot.php(351): CodeIgniter\CLI\Console->run()
+10 SYSTEMPATH\Boot.php(104): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+11 ROOTPATH\spark(84): CodeIgniter\Boot::bootSpark(Object(Config\Paths))

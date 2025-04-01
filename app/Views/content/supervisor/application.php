@@ -6,9 +6,6 @@
 <link rel="stylesheet" href="<?= base_url('assets/style/shared/alert-flash.css') ?>">
 <?= $this->endSection() ?>
 
-<?= $this->section('metaPattern') ?>
-<meta name="csrf-token" content="<?= csrf_hash() ?>">
-<?= $this->endSection() ?>
 
 <?= $this->section('scriptPattern') ?>
 <script src="<?= base_url('assets/script/supervisor/application.js'); ?>"></script>

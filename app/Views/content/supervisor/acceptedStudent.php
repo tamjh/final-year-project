@@ -7,9 +7,6 @@
     <link rel="stylesheet" href="<?= base_url('assets/library/pop/css/dialogbox_acceptedStudent.css') ?>">
 <?= $this->endSection() ?>
 
-<?= $this->section('metaPattern') ?>
-    <meta name="csrf-token" content="<?= csrf_hash() ?>">
-<?= $this->endSection() ?>
 
 <?= $this->section('scriptPattern') ?>
     <script src="<?= base_url('assets/library/pop/js/jquery.dialogbox.js') ?>"></script>

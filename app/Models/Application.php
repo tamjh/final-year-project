@@ -65,6 +65,34 @@ class Application extends Model
         return $this->where('app_id', $app_id)->first();
     }
 
+    public function getAllRequest($batch_id)
+    {
+        return $this->db->table('application a')
+            ->select('a.*, stu.stu_name, stu.dep_id, sv.sv_name, p.pro_title')
+            ->join('student stu', 'a.stu_id = stu.stu_id')
+            ->join('supervisor sv', 'a.sv_id = sv.sv_id')
+            ->join('proposal p', 'stu.stu_id = p.stu_id', 'left') // LEFT JOIN
+            ->where('a.batch_id', $batch_id)
+            ->orderBy('stu.dep_id')
+            ->orderBy('a.app_create_at')
+            ->get()
+            ->getResultArray();
+    }
+
+    public function getCourseRequest($batch_id, $dep_id){
+        return $this->db->table('application a')
+            ->select('a.*, stu.stu_name, stu.dep_id, sv.sv_name, p.pro_title')
+            ->join('student stu', 'a.stu_id = stu.stu_id')
+            ->join('supervisor sv', 'a.sv_id = sv.sv_id')
+            ->join('proposal p', 'stu.stu_id = p.stu_id', 'left') // LEFT JOIN
+            ->where('a.batch_id', $batch_id)
+            ->where('stu.dep_id', $dep_id)
+            ->orderBy('stu.dep_id')
+            ->orderBy('a.app_create_at')
+            ->get()
+            ->getResultArray();
+    }
+
     /**
      * CREATE
      */

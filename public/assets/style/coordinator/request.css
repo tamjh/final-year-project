@@ -1,0 +1,106 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+/* Request Container */
+.req-container {
+    margin-top: 20px;
+    margin-left: 1vw;
+    padding: 10px;
+}
+
+.batch-select-container {
+    display: flex;
+    width: fit-content;
+    margin-left: 2vw;
+    align-items: baseline; /* Explicitly set to baseline */
+    gap: 10px;
+}
+
+.batch-select-container p {
+    margin: 0;
+    padding-bottom: 2px; /* Small adjustment if needed */
+}
+/* Make course selection responsive */
+.course {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Hide default radio buttons */
+.course input[type="radio"] {
+    display: none;
+}
+
+/* Style labels */
+.opt {
+    width: fit-content;
+    height: fit-content;
+    padding: 10px 15px;
+    background-color: white;
+    border: 1px solid lightgrey;
+    color: black;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Checked effect */
+input[type="radio"]:checked + label .opt {
+    background-color: rgba(253, 156, 0, 0.78);
+    color: white;
+    border-color: rgba(253, 156, 0, 0.7);
+}
+
+#req-table_wrapper{
+    margin-top: 30px;
+}
+
+#req-table{
+    padding-top: 5px;
+}
+ #req-table td{
+    border: 1px solid lightgrey;
+}
+
+#req-table th {
+    background-color: #343a40;
+    color: white;
+}
+
+#req-table td {
+    max-width: 200px; /* Adjust this value as needed */
+    word-wrap: break-word;
+    white-space: normal;
+}
+
+#req-table th.propose-title-col,
+#req-table td.propose-title-col {
+    width: 25%; /* Adjust percentage as needed */
+}
+
+/* Responsive design for tablets */
+@media (max-width: 769px) {
+    .req-container {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+
+    .course {
+        justify-content: center;
+    }
+}
+
+/* Responsive design for mobile */
+@media (max-width: 426px) {
+    .opt {
+        font-size: 14px;
+        padding: 8px 12px;
+    }
+
+}

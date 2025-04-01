@@ -5,10 +5,6 @@
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css"/>
 <?= $this->endSection() ?>
 
-<?= $this->section('metaPattern') ?>
-    <meta name="csrf-token" content="<?= csrf_hash() ?>">
-<?= $this->endSection() ?>
-
 <?= $this->section('main') ?>
 
 <?= view('shared/page_title', ['title' => 'Student List']) ?>
@@ -16,9 +12,8 @@
     <div class="student-list-container">
         <div class="container">
             <div class="header-section">
-                <div class="header-content">
-                    <h3>Non-Supervisor Student</h3>
-                    <p id="arrow-down">▼</p>
+                <div class="header-content" id="arrow-down">
+                    <p>Non-Supervisor Student ▼</p>
                 </div>
                 <button class="download-button btn btn-primary" id="download_non">Download</button>
             </div>
@@ -49,10 +44,9 @@
                 </table>
             </div>
 
-            <div class="header-section header-all">
-                <div class="header-content">
-                    <h3>All Student</h3>
-                    <p id="all-arrow-down">▼</p>
+            <div class="header-section" style="margin-top: 10px">
+                <div class="header-content" id="all-arrow-down">
+                    <p>All Student ▼</p>
                 </div>
                 <button class="download-button btn btn-primary" id="download_all">Download</button>
             </div>
@@ -76,33 +70,52 @@
                         <th>Phone</th>
                         <th>Email</th>
                         <th>Course</th>
+                        <th>Action</th>
                     </tr>
                     </thead>
                     <tbody>
                     <?php if (!empty($students)) {
                         foreach ($students as $student): ?>
                             <tr>
-                                <td><?= $student['name'] ?></td>
-                                <td><?= $student['matric'] ?></td>
-                                <td><?= $student['phone'] ?></td>
-                                <td><?= $student['email'] ?></td>
-                                <td><?= getCertainDepartment($student['department_id']) ?></td>
+                                <td><?= htmlspecialchars($student['name']) ?></td>
+                                <td><?= htmlspecialchars($student['matric']) ?></td>
+                                <td><?= htmlspecialchars($student['phone']) ?></td>
+                                <td><?= htmlspecialchars($student['email']) ?></td>
+                                <td>
+                                    <select name="dep_id" class="form-select"
+                                            onchange="updateDepartment(this, <?= $student['stu_id'] ?>, <?= $student['department_id'] ?>)">
+                                        <?php foreach (getDepartment() as $dep_id => $dep_name): ?>
+                                            <option value="<?= $dep_id ?>"
+                                                <?= ($student['department_id'] == $dep_id) ? "selected" : "" ?>>
+                                                <?= htmlspecialchars($dep_name) ?>
+                                            </option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </td>
+                                <td class="action-grp">
+                                    <button class="btn btn-danger" data-stu-id="<?= $student['stu_id'] ?>">X</button>
+                                </td>
                             </tr>
                         <?php endforeach;
                     } ?>
+
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
 
+
 <?= $this->endSection() ?>
 
 <?= $this->section('scriptPattern') ?>
     <script>
-        var start_year = 2026;
-        var end_year = 2027;
+        var start_year = <?php echo getCurrentBatch()['start_year'] ?>;
+        var end_year = <?php echo getCurrentBatch()['end_year'] ?>;
         var batch = start_year + "/" + end_year;
+    </script>
+    <script>
+        const department = <?= json_encode(getDepartment(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
     </script>
     <script src="<?= base_url('assets/library/table2excel/dist/table2excel.js') ?>"></script>
     <script type="text/javascript" src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>

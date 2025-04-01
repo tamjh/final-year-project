@@ -11,6 +11,10 @@
     padding: 5px;
 }
 
+p{
+    margin:0;
+}
+
 .header-content {
     display: flex;
     align-items: center;
@@ -22,7 +26,6 @@
 
 .header-content p {
     font-size: 1.5vw;
-    margin-left: 1rem;
     cursor: pointer;
 }
 
@@ -64,6 +67,14 @@
 #all-arrow-down,
 #arrow-down{
     font-size: 1.5rem;
+}
+
+.action-grp .btn-danger{
+    margin-right: 10px;
+}
+
+#download_all, #download_non {
+    display: none;
 }
 
 @media (max-width: 1025px) {

@@ -10,8 +10,6 @@ function getCurrentBatch()
     if (!isset($_SESSION['batch'])) {
         $batchModel = new Batch();
         $latestBatch = $batchModel->getLatestBatch();
-
-        // Store the entire batch row instead of just batch_id
         $_SESSION['batch'] = $latestBatch ? $latestBatch : null;
     }
 
