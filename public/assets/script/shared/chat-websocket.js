@@ -114,7 +114,7 @@ class ChatWebSocket {
         console.log("Polling for new messages");
         this.loadMessages();
       }
-    }, 5000); // Check for new messages every 5 seconds
+    }, 1500);
   }
 
   stopMessagePolling() {
@@ -296,34 +296,37 @@ window.addEventListener("beforeunload", () => {
   }
 });
 
-document.addEventListener('DOMContentLoaded', function() {
-    // 移动端菜单切换
-    const menuToggle = document.querySelector('.menu-toggle');
-    const chatList = document.querySelector('.chat-list');
-    
-    if (menuToggle && chatList) {
-        // 添加点击事件监听器
-        menuToggle.addEventListener('click', (e) => {
-            e.stopPropagation();
-            chatList.classList.toggle('active');
-            console.log('Menu clicked, chat list visibility:', chatList.classList.contains('active'));
-        });
+document.addEventListener("DOMContentLoaded", function () {
+  // 移动端菜单切换
+  const menuToggle = document.querySelector(".menu-toggle");
+  const chatList = document.querySelector(".chat-list");
 
-        // 点击聊天室时关闭菜单（在移动端）
-        const chatPersons = document.querySelectorAll('.person');
-        chatPersons.forEach(person => {
-            person.addEventListener('click', () => {
-                if (window.innerWidth <= 768) {
-                    chatList.classList.remove('active');
-                }
-            });
-        });
+  if (menuToggle && chatList) {
+    // 添加点击事件监听器
+    menuToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      chatList.classList.toggle("active");
+      console.log(
+        "Menu clicked, chat list visibility:",
+        chatList.classList.contains("active"),
+      );
+    });
 
-        // 点击其他区域时关闭菜单
-        document.addEventListener('click', (e) => {
-            if (!chatList.contains(e.target) && !menuToggle.contains(e.target)) {
-                chatList.classList.remove('active');
-            }
-        });
-    }
+    // 点击聊天室时关闭菜单（在移动端）
+    const chatPersons = document.querySelectorAll(".person");
+    chatPersons.forEach((person) => {
+      person.addEventListener("click", () => {
+        if (window.innerWidth <= 768) {
+          chatList.classList.remove("active");
+        }
+      });
+    });
+
+    // 点击其他区域时关闭菜单
+    document.addEventListener("click", (e) => {
+      if (!chatList.contains(e.target) && !menuToggle.contains(e.target)) {
+        chatList.classList.remove("active");
+      }
+    });
+  }
 });

@@ -1,9 +1,12 @@
-/* Ensure no overflow on the body or html */
 html, body {
     margin: 0;
     padding: 0;
     overflow-x: hidden; /* Prevent horizontal scrolling */
     height: 100%;
+}
+
+.content{
+    margin-top: 70px;
 }
 
 /* Main container styling */
@@ -14,12 +17,23 @@ html, body {
     overflow: auto; /* Allow vertical scrolling for this container */
 }
 
-/* PDF viewer container styling */
+.pdf-container {
+    width: 100%;
+    height: 0;
+    padding-bottom: 56.25%; /* 16:9 aspect ratio (change as needed) */
+    position: relative;
+    margin: 20px 0;
+    border: 1px solid #ddd;
+    overflow: hidden;
+}
+
 #my-pdf {
-    width: 100%; /* Make it responsive */
-    max-height: 80vh; /* Ensure it fits within the viewport */
-    overflow: auto; /* Allow scrolling within the viewer if needed */
-    border: 1px solid #ccc; /* Optional border for debugging */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
 }
 
 /* Proposal content */
@@ -61,4 +75,23 @@ html, body {
 
 .delete_pdf_btn{
     float: right;
+}
+
+@media (max-width: 769px) {
+    .content{
+        margin-top: 15px;
+    }
+
+    .pdf-container {
+        padding-bottom: 141.42%; /* 1:√2 ratio for mobile */
+    }
+    .top {
+        width: 95%; /* More width for mobile */
+    }
+}
+
+@media (max-width: 480px) {
+    .pdf-container {
+        padding-bottom: 177.78%; /* 9:16 ratio */
+    }
 }

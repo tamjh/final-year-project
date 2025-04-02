@@ -68,7 +68,9 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
          *  student request
          * *************************
          */
-    $routes->get('request', [\App\Controllers\CoordinatorController\RequestController::class, 'index'], ['as' => 'request']);
+        $routes->get('request', [\App\Controllers\CoordinatorController\RequestController::class, 'index'], ['as' => 'request']);
+        $routes->post('updateRequestBatch', [\App\Controllers\CoordinatorController\RequestController::class, 'updateRequestBatch'], ['as' => 'updateRequestBatch']);
+        $routes->post('changeRequestStatus', [\App\Controllers\CoordinatorController\RequestController::class, 'changeRequestStatus'], ['as' => 'changeRequestStatus']);
     });
 
     /**
@@ -171,4 +173,5 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
 
     // WebSocket 路由
     $routes->get('websocket', 'Websocket::start');
+    $routes->cli('websocket/start', 'Websocket::start');
 });

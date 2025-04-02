@@ -9,8 +9,8 @@ $(document).ready(function () {
       },
       data: JSON.stringify({
         result: result,
-        data: selected,
-        reason: reason, // Include reason for rejection
+        data: selected, // Now contains both app_id and stu_id
+        reason: reason,
       }),
       success: function (response, textStatus, jqXHR) {
         console.log("Success:", response);
@@ -28,13 +28,13 @@ $(document).ready(function () {
         });
 
         for (let i = 0; i < response.data.length; i++) {
-          var stu = "#student-" + response.data[i];
+          var stu = "#student-" + response.data[i].stu_id; // Access stu_id property
           $(stu).hide();
         }
 
         if (result === "accepted") {
-          const leave = $("#qt_leave");
-          var leave_num = parseInt(leave.text()) - selected.length;
+          const leave = $("#qt_used");
+          var leave_num = parseInt(leave.text()) + selected.length;
           leave.text(leave_num);
         }
       },
@@ -93,11 +93,14 @@ $(document).ready(function () {
   });
 
   function handleSelection(action, event) {
-    event.preventDefault(); // Prevent default button behavior
+    event.preventDefault();
     var selected = [];
 
     $(".stu-application input[type='checkbox']:checked").each(function () {
-      selected.push($(this).val());
+      selected.push({
+        app_id: $(this).val(),
+        stu_id: $(this).data("stu-id"),
+      });
     });
 
     if (selected.length === 0) {
@@ -108,30 +111,25 @@ $(document).ready(function () {
     const submitUrl = $(".button-group").data("submit-url");
 
     if (action === "rejected") {
-      // Show the modal for rejection
       $("#myModal").modal("show");
 
-      // Handle rejection form submission
       $(".modal-footer input[type='submit']")
         .off("click")
         .on("click", function (e) {
-          e.preventDefault(); // Prevent default form submission
-
+          e.preventDefault();
           var reason = $(".reason").val().trim();
           if (reason === "") {
             alert("Please provide a reason for rejection.");
             return;
           }
 
-          $("#myModal").modal("hide"); // Close modal
+          $("#myModal").modal("hide");
           sendResult(submitUrl, selected, action, reason);
         });
     } else {
-      // Directly accept without modal
       sendResult(submitUrl, selected, action);
     }
   }
-
   $("#accept-btn").on("click", function (event) {
     handleSelection("accepted", event);
   });

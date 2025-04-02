@@ -1,3 +1,7 @@
+.content{
+    margin-top: 70px;
+}
+
 .announcement {
     border: 1px solid black;
     margin-left: 3vw;
@@ -11,6 +15,10 @@
     background: white;
 }
 
+.container{
+    max-width: max-content;
+}
+
 .container a {
     text-decoration: none;
     color: black;
@@ -19,6 +27,12 @@
 .ann_hint{
     display: flex;
     justify-content: space-between;
+}
+
+.ann_hint p{
+    font-size: 2vw;
+    margin-right: 1vw;
+    color: #AAAAAA;
 }
 
 .announ-title h1 {
@@ -65,6 +79,11 @@
 
 /* Responsive Design */
 @media (max-width: 769px) {
+
+    .content{
+        margin-top: 25px;
+    }
+
     .announcement {
         padding: 3vw;
         padding-bottom: 1vw;
@@ -99,6 +118,10 @@
     }
 
     .announ-time {
+        font-size: 3vw;
+    }
+
+    .ann_hint p{
         font-size: 3vw;
     }
 

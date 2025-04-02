@@ -1,5 +1,9 @@
+.content{
+    margin-top: 70px;
+}
+
 .top{
-    margin-left: 3vw;
+    /*margin-left: 3vw;*/
     width: 90%;
 }
 
@@ -7,9 +11,28 @@
     font-size: 1.5vw;
 }
 
+
 .anno-content{
     border: 1px solid black;
     border-radius: 15px;
     text-align: justify;
     padding: 1rem;
+    word-break: break-all;
+}
+
+@media (max-width: 769px) {
+    .anno-info p, b{
+        font-size: 2.5vw;
+    }
+
+    .content{
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 426px) {
+    .anno-info p, b{
+        font-size: 4vw;
+    }
+
 }

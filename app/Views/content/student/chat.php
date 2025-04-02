@@ -2,6 +2,7 @@
 
 <?= $this->section('stylePattern') ?>
     <link rel="stylesheet" href="<?= base_url('assets/style/shared/chat.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/style/student/chat.css') ?>">
 <?= $this->endSection() ?>
 
 <?= $this->section('scriptPattern') ?>
@@ -14,7 +15,7 @@
 
 <?= $this->section('main') ?>
 
-    <div class="chatting-container">
+    <div class="chatting-container" style="overflow-y: hidden">
         <?php if (isset($chatroom)) {
             if (count($chatroom) > 0) { ?>
                 <div class="chat-list">
@@ -40,12 +41,13 @@
                 <div class="resizer"></div>
                 <div class="chat-content">
                     <div class="heading">
+                        <div class="menu-toggle">
+                            <i class="fa-solid fa-bars"></i>
+                        </div>
                         <div class="heading-name">
                             <span class="heading-name-meta" id="current-chatroom-name">Select a chatroom</span>
                         </div>
-                        <div class="heading-dot">
-                            <i class="fa fa-ellipsis-v fa-2x" aria-hidden="true"></i>
-                        </div>
+
                     </div>
                     <div class="chat-box" id="chat-messages">
                         <div class="empty-message" id="empty-message">Select a chatroom to start messaging</div>

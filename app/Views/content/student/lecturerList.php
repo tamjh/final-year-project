@@ -49,7 +49,7 @@
                             <a href="<?= route_to('lecturerDetail', $supervisor['sv_id']) ?>" class="lect-link">
                                 <div>
                                     <div class="lect-name"><?= esc($supervisor['sv_name']) ?></div>
-                                    <div class="lect_quota">(<?= esc($supervisor['quota']['qt_leave']) ?>
+                                    <div class="lect_quota">(<?= esc($supervisor['quota']['qt_total']-$supervisor['quota']['qt_used']) ?>
                                         / <?= esc($supervisor['quota']['qt_total']) ?>)
                                     </div>
                                 </div>

@@ -3,7 +3,7 @@ html, body {
     padding: 0;
     width: 100%;
     overflow-x: hidden;
-    overflow-y: auto;
+    overflow-y: hidden;
     height: 100%;
     font-family: "Roboto", sans-serif;
 }
@@ -43,8 +43,8 @@ header {
 }
 
 .nav-avatar {
-    height: 3vw;
-    width: 3vw;
+    height: 3rem;
+    width: 3rem;
     margin-top: -.5rem;
     border-radius: 50%;
 }
@@ -98,7 +98,7 @@ label #sidebar_btn:hover {
 }
 
 .content {
-    margin-top: 70px;
+    /*margin-top: 70px;*/
     margin-left: 250px;
     height: calc(100% - 70px);
     transition: 0.5s;
@@ -212,6 +212,12 @@ label #sidebar_btn:hover {
     .mobile_nav_items.active {
         display: block;
     }
+}
 
+@media (max-width: 426px) {
+    .nav-avatar{
+        height: 2.5rem;
+        width: 2.5rem;
+    }
 }
 

@@ -22,7 +22,7 @@ $(document).ready(function () {
               ? supervisor.students.map((student) => ({
                   sv_id: supervisor.sv_id,
                   sv_name: supervisor.sv_name,
-                  qt_leave: supervisor.qt_leave,
+                  qt_used: supervisor.qt_used,
                   qt_total: supervisor.qt_total,
                   department: supervisor.department || "",
                   stu_name: student.stu_name,
@@ -34,7 +34,7 @@ $(document).ready(function () {
                   {
                     sv_id: supervisor.sv_id,
                     sv_name: supervisor.sv_name,
-                    qt_leave: supervisor.qt_leave,
+                    qt_used: supervisor.qt_used,
                     qt_total: supervisor.qt_total,
                     department: supervisor.department || "",
                     stu_name: "No students assigned",
@@ -60,11 +60,11 @@ $(document).ready(function () {
                 { data: "sv_name", title: "Supervisor Name" },
                 {
                   data: null,
-                  title: "Available Quota",
+                  title: "Number of student",
                   render: function (data, type, row) {
                     return type === "display"
-                      ? `${row.qt_leave ?? 0} / <input type="number" class="qt-total-input" data-id="${row.sv_id}" value="${row.qt_total ?? 0}" />`
-                      : `${row.qt_leave ?? 0} / ${row.qt_total ?? 0}`;
+                      ? `${row.qt_used ?? 0} / <input type="number" class="qt-total-input" data-id="${row.sv_id}" value="${row.qt_total ?? 0}" />`
+                      : `${row.qt_used ?? 0} / ${row.qt_total ?? 0}`;
                   },
                 },
                 { data: "department", title: "Department" },
@@ -190,33 +190,19 @@ $(document).ready(function () {
     const batch_id = Number($('select[name="selection_batch"]').val());
     const row = $input.closest("tr");
     const rowData = table.row(row).data();
-    const qtLeave = rowData.qt_leave ?? 0;
+    const qtUsed = rowData.qt_used ?? 0;
     const oldQuota = rowData.qt_total ?? 0;
 
     // 更健壮的验证函数
-    function isValidQuotaChange(leave, newTotal, oldTotal) {
-      // 基础验证
-      if (newTotal < 0 || leave < 0) return false;
-
-      // 计算实际已占用位置（确保不为负）
-      const occupied = Math.max(0, oldTotal - leave);
-
-      // 必须满足两个条件：
-      // 1. 新总数 ≥ 已占用位置
-      // 2. 剩余位置 ≤ 新总数
-      return newTotal >= occupied;
+    function isValidQuotaChange(qtUsed, newTotal, oldTotal) {
+      if (newTotal < 0) return false;
+      return newTotal >= qtUsed;
     }
 
-    if (!isValidQuotaChange(qtLeave, newQuota, oldQuota)) {
-      const occupied = Math.max(0, oldQuota - qtLeave);
-      $input.val(oldQuota); // 立即恢复旧值
-      showAlert(
-        "Error",
-        `Invalid quota: 
-             - Must keep at least ${occupied} positions (currently occupied)
-             - Leave count (${qtLeave}) cannot exceed new total`,
-        "danger",
-      );
+    if (!isValidQuotaChange(qtUsed, newQuota, oldQuota)) {
+      const occupied = Math.max(0, oldQuota - qtUsed);
+      $input.val(oldQuota);
+      showAlert("Error", `Must more than ${oldQuota} quota found.`, "danger");
       return;
     }
 
@@ -240,8 +226,7 @@ $(document).ready(function () {
         );
 
         if (response.code === 200) {
-          // 更新数据前再次验证（防止并发修改）
-          if (isValidQuotaChange(qtLeave, newQuota, oldQuota)) {
+          if (isValidQuotaChange(qtUsed, newQuota, oldQuota)) {
             rowData.qt_total = newQuota;
             table.row(row).data(rowData).draw(false);
             mergeVisibleCellsByGroup();
@@ -269,12 +254,4 @@ $(document).ready(function () {
       },
     });
   });
-  function showAlert(title, message, type) {
-    $.alert(`${message}         `, {
-      autoClose: true,
-      withTime: true,
-      type: type,
-      icon: false,
-    });
-  }
 });

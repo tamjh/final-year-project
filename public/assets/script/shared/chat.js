@@ -67,8 +67,6 @@ document.addEventListener("DOMContentLoaded", function () {
     messages.forEach((msg) => {
       appendMessage(msg);
     });
-
-    scrollToBottom();
   });
 
   // Listen for message sent event for immediate UI feedback

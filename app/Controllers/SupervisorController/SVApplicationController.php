@@ -77,25 +77,48 @@ class SVApplicationController extends BaseController
 
     public function applicationResult()
     {
-        $newCsrfToken = csrf_hash(); // Get new CSRF token
+        $newCsrfToken = csrf_hash();
         $id = user_id();
         $batch_id = getCurrentBatch()['batch_id'];
         $sv_id = $this->supervisor->SVProfileByUserId($id)['sv_id'];
         $result = $this->request->getJSON(true);
+
+        // Validate input
+        if (!isset($result['result'], $result['data'])) {
+            return api_response(400, 'Invalid request format')->setHeader('X-CSRF-TOKEN', $newCsrfToken);
+        }
+
         $action = $result['result'];
-        $data = $result['data'];
-        $reason = $result['reason'];
-        $student_ids = $data;
-        $list = [];
+        $data = $result['data']; // This should be an array of {app_id: x, stu_id: y}
+        $reason = $result['reason'] ?? null;
+
+        // Prepare data structures
         $student_uid = [];
-        foreach ($student_ids as $i) {
-            $student_uid[] = $this->student->getStudentByStuID($i)['user_id'];
+        $list = [];
+        $app_ids = [];
+        $student_ids = [];
+
+        foreach ($data as $item) {
+            if (!isset($item['app_id'], $item['stu_id'])) {
+                continue; // Skip invalid entries
+            }
+
+            $app_ids[] = $item['app_id'];
+            $student_ids[] = $item['stu_id'];
+
+            // Get student user_id
+            $student = $this->student->getStudentByStuID($item['stu_id']);
+            if ($student && isset($student['user_id'])) {
+                $student_uid[] = $student['user_id'];
+            }
+
             $list[] = [
-                'stu_id' => $i,
+                'stu_id' => $item['stu_id'],
                 'sv_id' => $sv_id,
                 'batch_id' => $batch_id,
             ];
         }
+
         if($action == 'accepted'){
             $chatroom = $this->chatroom->checkExists($sv_id, $batch_id);
             if(!empty($chatroom) && isset($chatroom['cr_id'])) {
@@ -107,7 +130,7 @@ class SVApplicationController extends BaseController
                 $this->participate->addUser($cr_id, $id);
             }
             if($this->accstu->addMultiple($list) &&
-                $this->application->acceptApplication($sv_id, $student_ids) &&
+                $this->application->acceptApplication($sv_id, $app_ids) &&
                 $this->quota->acceptStudent($sv_id, $batch_id, count($student_ids) &&
                     $this->participate->addMultipleUser($cr_id, $student_uid))) {
                 $message = "success";
@@ -118,7 +141,7 @@ class SVApplicationController extends BaseController
                 $code = 400;
             }
         }else{
-            if($this->application->rejectMultiple($sv_id, $student_ids, $reason)) {
+            if($this->application->rejectMultiple($sv_id, $app_ids, $reason)) {
                 $message = "success";
                 $code = 200;
             }
@@ -128,7 +151,7 @@ class SVApplicationController extends BaseController
             }
         }
 
-        return api_response($code, $message, $data)->setHeader('X-CSRF-TOKEN', $newCsrfToken);// Get new CSRF token
+        return api_response($code, $message, $data)->setHeader('X-CSRF-TOKEN', $newCsrfToken);
     }
 
     public function removeStudent()

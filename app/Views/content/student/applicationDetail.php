@@ -19,7 +19,7 @@
         <div class="col-12">
             <p class="lect-name fw-bold text-truncate"><?= $result['sv_name'] ?></p>
         </div>
-    </div>abc
+    </div>
     <div class="row align-items-center mb-3">
         <div class="col-md-6 col-sm-12">
             <p class="mb-0">Result: <span class="badge bg-danger custom-badge">Reject</span></p>
@@ -27,7 +27,7 @@
     </div>
     <div class="row mb-2">
         <div class="col-12">
-            <p class="mb-1 fw-semibold">Message:</p>
+            <p class="mb-1 fw-semibold">Message: <?= $result['app_rejected_reason'] ?></p>
         </div>
     </div>
     <div class="row">

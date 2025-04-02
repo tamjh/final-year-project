@@ -79,15 +79,25 @@ class Application extends Model
             ->getResultArray();
     }
 
-    public function getCourseRequest($batch_id, $dep_id){
-        return $this->db->table('application a')
+    public function getCourseRequest($batch_id, $dep_id)
+    {
+        $query = $this->db->table('application a')
             ->select('a.*, stu.stu_name, stu.dep_id, sv.sv_name, p.pro_title')
             ->join('student stu', 'a.stu_id = stu.stu_id')
             ->join('supervisor sv', 'a.sv_id = sv.sv_id')
-            ->join('proposal p', 'stu.stu_id = p.stu_id', 'left') // LEFT JOIN
-            ->where('a.batch_id', $batch_id)
-            ->where('stu.dep_id', $dep_id)
-            ->orderBy('stu.dep_id')
+            ->join('proposal p', 'stu.stu_id = p.stu_id', 'left'); // LEFT JOIN
+
+        // Add batch filter if batch_id is not 0
+        if ($batch_id != 0) {
+            $query->where('a.batch_id', $batch_id);
+        }
+
+        // Add department filter if dep_id is not 0
+        if ($dep_id != 0) {
+            $query->where('stu.dep_id', $dep_id);
+        }
+
+        return $query->orderBy('stu.dep_id')
             ->orderBy('a.app_create_at')
             ->get()
             ->getResultArray();
@@ -116,29 +126,29 @@ class Application extends Model
     /**
      * UPDATE
      */
-    public function acceptApplication($sv_id, $stu_ids)
+    public function acceptApplication($sv_id, $app_ids)
     {
         $data = [];
 
-        foreach ($stu_ids as $stu_id) {
+        foreach ($app_ids as $app_id) {
             $data[] = [
-                'stu_id' => $stu_id,
+                'app_id' => $app_id,
                 'sv_id' => $sv_id,
                 'app_status' => 'accepted'
             ];
         }
 
-        return $this->updateBatch($data, 'stu_id');
+        return $this->updateBatch($data, 'app_id');
     }
 
-        public function rejectApplication($app_id, $reason)
-        {
-            $data = [
-                'app_status' => 'rejected',
-                'app_rejected_reason' => $reason
-            ];
-            return $this->update($app_id, $data);
-        }
+    public function rejectApplication($app_id, $reason)
+    {
+        $data = [
+            'app_status' => 'rejected',
+            'app_rejected_reason' => $reason
+        ];
+        return $this->update($app_id, $data);
+    }
 
     public function removeAccepted($stu_id, $sv_id, $batch_id, $reason)
     {
@@ -147,11 +157,20 @@ class Application extends Model
             ->update();
     }
 
-    public function rejectMultiple($svid, $stu_ids, $reason)
+    public function rejectMultiple($svid, $app_ids, $reason)
     {
         return $this->where('sv_id', $svid)
-            ->whereIn('stu_id', $stu_ids)
+            ->whereIn('app_id', $app_ids)
             ->set(['app_rejected_reason' => $reason, 'app_status' => 'rejected'])
+            ->update();
+    }
+
+    public function backToPending($stu_id, $app_id) {
+        return $this->db->table('application')  // Explicitly specify table
+        ->set('app_status', 'pending')
+            ->set('app_create_at', 'NOW()', false)  // Use NOW() instead of CURRENT_TIMESTAMP()
+            ->where('stu_id', $stu_id)
+            ->where('app_id', $app_id)
             ->update();
     }
 

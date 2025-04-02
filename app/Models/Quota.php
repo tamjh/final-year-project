@@ -12,7 +12,7 @@ class Quota extends Model
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
-    protected $allowedFields    = ["qt_total", "qt_leave", "sv_id", "batch_id"];
+    protected $allowedFields    = ["qt_total", "qt_used", "sv_id", "batch_id"];
 
     protected bool $allowEmptyInserts = false;
     protected bool $updateOnlyChanged = true;
@@ -62,14 +62,14 @@ class Quota extends Model
 
     public function incrementQuota($svid, $batchId){
         return $this->where(["sv_id" => $svid, "batch_id" => $batchId])
-            ->set("qt_leave", "qt_leave + 1", false)
+            ->set("qt_total", "qt_total+1", false)
             ->update();
 
     }
 
     public function acceptStudent($svid, $batchId, $numOfAccepted){
-        $qt_leave = $this->getQuota($svid, $batchId)['qt_leave'];
-        $qt_leave_new = $qt_leave - $numOfAccepted;
-        return $this->where(["sv_id" => $svid, "batch_id" => $batchId])->set(['qt_leave' => $qt_leave_new])->update();
+        $qt_used = $this->getQuota($svid, $batchId)['qt_used'];
+        $qt_used_new = $qt_used + $numOfAccepted;
+        return $this->where(["sv_id" => $svid, "batch_id" => $batchId])->set(['qt_used' => $qt_used_new])->update();
     }
 }

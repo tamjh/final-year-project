@@ -1,5 +1,12 @@
-// 原函数名 "reqeusting" 拼写错误 → 改为 "requesting"
-function requesting(url, method = "post", data, success, fail, complete) {
+function requesting(
+  url,
+  method = "post",
+  data,
+  success,
+  successFail,
+  fail,
+  complete,
+) {
   $.ajax({
     url: url,
     type: method,
@@ -7,24 +14,25 @@ function requesting(url, method = "post", data, success, fail, complete) {
     headers: {
       "X-CSRF-TOKEN": $("meta[name='csrf-token']").attr("content"),
     },
-    data: JSON.stringify(data), // 确保数据序列化为 JSON
+    data: JSON.stringify(data),
     success: (response, status, xhr) => {
-      updateCsrfToken(xhr); // 提取为独立函数
-      success?.(response, status, xhr); // 安全调用回调
+      updateCsrfToken(xhr);
+      if (response?.data?.length || response.message === "success") {
+        success?.(response, status, xhr);
+      } else {
+        successFail?.(response, status, xhr);
+      }
     },
     error: (xhr, status, error) => {
-      // 参数顺序修正
       updateCsrfToken(xhr);
       fail?.(xhr, status, error);
     },
     complete: (xhr, status) => {
-      // 简化参数
       complete?.(xhr, status);
     },
   });
 }
 
-// 提取 CSRF Token 更新逻辑
 function updateCsrfToken(xhr) {
   const newToken = xhr.getResponseHeader("X-CSRF-TOKEN");
   if (newToken) {
@@ -32,11 +40,31 @@ function updateCsrfToken(xhr) {
   }
 }
 
-function displayMsg(msg, condition = "success") {
-  $.alert(`${msg}         `, {
-    autoClose: true,
-    withTime: true,
-    type: condition,
-    icon: false,
+function showAlert(title, message, type) {
+  $(".jconfirm").each(function () {
+    try {
+      $(this).data("jconfirm").close();
+    } catch (e) {
+      $(this).remove();
+    }
   });
+
+  $(".jconfirm-bg, .jconfirm-scrollpane").remove();
+
+  setTimeout(function () {
+    // Create new alert
+    $.alert(message, {
+      title: title,
+      content: message,
+      type: type,
+      boxWidth: "400px",
+      useBootstrap: false,
+      closeIcon: true,
+      backgroundDismiss: true,
+      autoClose: "ok|3000",
+      onDestroy: function () {
+        $(".jconfirm-bg, .jconfirm-scrollpane").remove();
+      },
+    });
+  }, 100);
 }

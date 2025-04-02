@@ -32,7 +32,6 @@
 
     <div class="right_area">
         <img src="<?= getAvatar() ?>" class="nav-avatar">
-        <h4>Hi, Student</h4>
     </div>
 </header>
 <!--header area end-->

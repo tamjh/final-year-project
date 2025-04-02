@@ -1,3 +1,7 @@
+.content{
+    margin-top: 10vh;
+}
+
 .top {
     width: 100%;
     justify-content: flex-start; /* Aligns items at the top */
@@ -109,7 +113,8 @@
 
 .profile_form input[type="submit"] {
     float: right;
-    margin-top: 20px;  /* Add margin for spacing */
+    margin-top: 20px;
+    margin-bottom: 20px;
 }
 
 .title-row{
@@ -124,8 +129,18 @@
     height: fit-content;
 }
 
+@media (max-width: 1025px){
+    .profile_form{
+        width: fit-content;
+    }
+}
+
 @media (max-width: 768px){
     .input-container input:not(:focus):valid + label {
         font-size: 15px;
+    }
+
+    .content{
+        margin-top: 20px;
     }
 }

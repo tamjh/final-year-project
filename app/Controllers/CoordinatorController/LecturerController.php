@@ -40,7 +40,7 @@ class LecturerController extends BaseController
                 'office' => $supervisor['sv_office'],
                 'department_id' => $supervisor['department_id'],
                 'quota' => $quota1['qt_total'],
-                'quota_leave' => $quota1['qt_leave'],
+                'quota_used' => $quota1['qt_used'],
             ];
         }
         // Pass the data to the view
@@ -216,7 +216,7 @@ class LecturerController extends BaseController
                     "sv_office" => $entry->sv_office,
                     "department" => getCertainDepartment($entry->department_id),
                     "qt_total" => $entry->qt_total,
-                    "qt_leave" => $entry->qt_leave,
+                    "qt_used" => $entry->qt_used,
                     "students" => [] // List of students under this supervisor
                 ];
             }
@@ -257,7 +257,7 @@ class LecturerController extends BaseController
                     "sv_office" => $entry->sv_office,
                     "department" => getCertainDepartment($entry->department_id),
                     "qt_total" => $entry->qt_total,
-                    "qt_leave" => $entry->qt_leave,
+                    "qt_used" => $entry->qt_used,
                     "students" => [] // List of students under this supervisor
                 ];
             }

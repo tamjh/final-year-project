@@ -3,7 +3,7 @@ html, body {
     height: 100%;
     margin: 0;
     padding: 0;
-    overflow: hidden;
+    overflow-y: scroll;
     font-family: Arial, sans-serif;
 }
 
@@ -150,7 +150,7 @@ html, body {
 }
 
 .message-content {
-    max-width: 70%;
+    /*max-width: 70%;*/
     min-width: 20%;
     padding: 10px 15px;
     border-radius: 15px;

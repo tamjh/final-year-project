@@ -2,8 +2,6 @@
 
 <?= $this->section('stylePattern') ?>
     <link rel="stylesheet" href="<?= base_url('assets/style/coordinator/request.css') ?>">
-    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css"/>
-
 <?= $this->endSection() ?>
 
 
@@ -12,11 +10,11 @@
 
     <div class="batch-select-container">
         <p>Batch </p>
-        <select onchange="batchChangeHandler(this)" class="form-select" name="batch_id" id="batch">
+        <select class="form-select" name="batch_id" id="batch">
             <?php foreach ($batches as $batch) { ?>
                 <option value="<?= $batch['batch_id'] ?>"><?= $batch['start_year'] ?>
                 <option value=" 2">HIHH</option>
-                    /<?= $batch['end_year'] ?></option>
+                /<?= $batch['end_year'] ?></option>
             <?php } ?>
         </select>
     </div>
@@ -71,14 +69,28 @@
                             <td><?= $request['stu_name'] ?></td>
                             <td><?= $request['app_create_at'] ?></td>
                             <td class="propose-title-col"><?= $request['pro_title'] ?? "No propose title" ?></td>
-                            <td><?= $request['app_status'] ?></td>
-                            <td>
-                                <button class="submit-btn btn btn-success" data-student-id="<?= $request['stu_id'] ?>"
-                                        data-action="accept">Accept
+                            <td id="status-<?= $request['app_id'] ?>"><?= $request['app_status'] ?></td>
+                            <td id="button-<?= $request['app_id'] ?>" data-appId="<?= $request['app_id'] ?>">
+                                <?php if ($request['app_status'] === 'pending') { ?>
+                                    <button class="submit-btn btn btn-success"
+                                            data-student-id="<?= $request['stu_id'] ?>"
+                                            data-action="accept">Accept
+                                    </button>
+                                    <button class="submit-btn btn btn-danger"
+                                            data-student-id="<?= $request['stu_id'] ?>"
+                                            data-action="reject">Reject
+                                    </button>
+                                <?php } elseif ($request['app_status'] === 'rejected') { ?>
+                                    <button class="submit-btn btn btn-primary"
+                                            data-student-id="<?= $request['stu_id'] ?>"
+                                            data-action="reconsider">Reconsider
+                                    </button>
+                                <?php }else{ ?>
+                                <button class="submit-btn btn btn-danger"
+                                        data-student-id="<?= $request['stu_id'] ?>"
+                                        data-action="remove">Remove
                                 </button>
-                                <button class="submit-btn btn btn-danger" data-student-id="<?= $request['stu_id'] ?>"
-                                        data-action="reject">Reject
-                                </button>
+                                <?php } ?>
                             </td>
                         </tr>
                         <?php
@@ -97,6 +109,4 @@
 
 <?= $this->section('scriptPattern') ?>
     <script src="<?= base_url('assets/script/coordinator/request.js'); ?>"></script>
-    <script type="text/javascript" src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
-
 <?= $this->endSection() ?>

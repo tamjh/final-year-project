@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use Ratchet\MessageComponentInterface;
 use Ratchet\ConnectionInterface;
+use Ratchet\WebSocket\WsConnection;
 use CodeIgniter\Session\Session;
 use Config\Services;
 
@@ -45,6 +46,7 @@ class Websocket extends BaseController implements MessageComponentInterface
 
     public function start()
     {
+        echo "WebSocket server is starting...\n"; // Debug line
         $ws = service('CodeigniterWebsocket');
         $ws->set_callback('auth', array($this, '_auth'));
         $ws->set_callback('event', array($this, '_event'));
@@ -160,11 +162,11 @@ class Websocket extends BaseController implements MessageComponentInterface
                 case 'init':
                     $this->handleInit($from, $data);
                     break;
-                
+
                 case 'chat_message':
                     $this->handleChatMessage($from, $data);
                     break;
-                
+
                 case 'heartbeat':
                     $from->send(json_encode([
                         'type' => 'heartbeat_response',
@@ -197,7 +199,7 @@ class Websocket extends BaseController implements MessageComponentInterface
     protected function handleChatMessage($from, $data)
     {
         $chatroomId = $data->chatroomId;
-        
+
         if (isset($this->chatrooms[$chatroomId])) {
             foreach ($this->chatrooms[$chatroomId] as $client) {
                 $client->send(json_encode([
@@ -221,7 +223,7 @@ class Websocket extends BaseController implements MessageComponentInterface
                 $this->chatrooms[$chatroomId]->detach($conn);
             }
         }
-        
+
         $this->clients->detach($conn);
         echo "Connection {$conn->resourceId} has disconnected\n";
     }

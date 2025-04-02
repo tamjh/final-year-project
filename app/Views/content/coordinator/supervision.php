@@ -2,8 +2,6 @@
 
 <?= $this->section('stylePattern') ?>
     <link rel="stylesheet" href="<?= base_url('assets/style/coordinator/lecturerList.css') ?>">
-    <link rel="stylesheet" type="text/css" href="http://cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css"/>
-    <link rel="stylesheet" href="<?= base_url('assets/style/shared/alert-flash.css') ?>">
 
 <?= $this->endSection() ?>
 
@@ -26,7 +24,7 @@
                     <thead>
                     <tr>
                         <th>Supervisor Name</th>
-                        <th>Available Quota</th>
+                        <th>Number of student</th>
                         <th>Department</th>
                         <th>Student Name</th>
                         <th>No. Matric</th>
@@ -42,7 +40,7 @@
                                         <?php if ($index === 0): ?>
                                             <td rowspan="<?= $studentCount ?>"><?= esc($supervisor['sv_name']) ?></td>
                                             <td rowspan="<?= $studentCount ?>">
-                                                <?= esc($supervisor['qt_leave']) ?> /
+                                                <?= esc($supervisor['qt_used']) ?> /
                                                 <input type="number" class="qt-total-input"
                                                        data-id="<?= $supervisor['sv_id'] ?>"
                                                        value="<?= esc($supervisor['qt_total']) ?>"/>
@@ -57,7 +55,7 @@
                             <?php else: ?>
                                 <tr>
                                     <td><?= esc($supervisor['sv_name']) ?></td>
-                                    <td><?= esc($supervisor['qt_leave']) ?> /
+                                    <td><?= esc($supervisor['qt_used']) ?> /
                                         <input type="number" class="qt-total-input"
                                                data-id="<?= $supervisor['sv_id'] ?>"
                                                value="<?= esc($supervisor['qt_total']) ?>"/></td>
@@ -79,9 +77,6 @@
 <?= $this->endSection() ?>
 
 <?= $this->section('scriptPattern') ?>
-    <script type="text/javascript" charset="utf8" src="http://cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
     <script src="<?= base_url('assets/script/coordinator/supervision.js'); ?>"></script>
-    <script src="<?= base_url('assets/script/shared/bootstrap-flash-alert.js'); ?>"></script>
-
 
 <?= $this->endSection() ?>

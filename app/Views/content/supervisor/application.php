@@ -18,7 +18,7 @@
 
 <div class="container">
     <div class="current">
-        <p>Current Accepted Student: <span id="qt_leave"><?= $quota['qt_total'] - $quota['qt_leave'] ?? 0 ?></span> / <?= $quota['qt_total'] ?? 0 ?></p>
+        <p>Current Accepted Student: <span id="qt_used"><?= $quota['qt_used'] ?? 0 ?></span> / <?= $quota['qt_total'] ?? 0 ?></p>
     </div>
     <div class="reminder">
         <p>Please reply student application ASAP, the application will auto rejected after 7 days.</p>
@@ -30,7 +30,9 @@
                  data-created-at="<?= $app['app_create_at'] ?>">
                 <div class="left">
                     <!-- Unique id for each input -->
-                    <input type="checkbox" value="<?= $app['stu_id'] ?>" name="<?= $app['stu_id'] ?>"
+                    <input type="checkbox"
+                           value="<?= $app['app_id'] ?>"
+                           data-stu-id="<?= $app['stu_id'] ?>"
                            id="student-application-approved-<?= $app['stu_id'] ?>">
                 </div>
                 <div class="right">

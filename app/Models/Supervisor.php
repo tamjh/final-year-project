@@ -82,7 +82,7 @@ class Supervisor extends Model
         supervisor.sv_office,
         supervisor.department_id,
         quota.qt_total,
-        quota.qt_leave,
+        quota.qt_used,
         student.stu_id,
         student.stu_name,
         student.stu_matric

@@ -22,7 +22,7 @@
 <?= view('shared/page_title', ['title' => 'Proposal Idea']) ?>
 <?= view("shared/msg") ?>
 <div class="top container">
-    <form action="<?= route_to("submitProposal")?>" method="post" enctype="multipart/form-data">
+    <form action="<?= route_to("submitProposal") ?>" method="post" enctype="multipart/form-data">
         <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>">
 
         <div class="row mb-5 mt-1">
@@ -36,7 +36,8 @@
 
         <div class="row mb-5">
             <label for="description" class="mb-2">Please simple describe your idea</label><br>
-            <textarea name="pro_description" class="form-control" id="description" cols="30" rows="10" required><?= isset($proposal['pro_description']) ? esc($proposal['pro_description']) : ''; ?></textarea>
+            <textarea name="pro_description" class="form-control" id="description" cols="30" rows="10"
+                      required><?= isset($proposal['pro_description']) ? esc($proposal['pro_description']) : ''; ?></textarea>
         </div>
 
         <div class="row mb-3">
@@ -44,7 +45,9 @@
             <div>
                 <div class="custom-file-upload">
                     <input type="file" name="pro_filePath" id="proposal" onchange="updateFileName()">
-                    <button type="button" class="btn btn-primary" onclick="document.getElementById('proposal').click();">Upload Proposal</button>
+                    <button type="button" class="btn btn-primary"
+                            onclick="document.getElementById('proposal').click();">Upload Proposal
+                    </button>
                     <span id="file-name" class="text-muted">No file chosen</span>
                 </div>
             </div>
@@ -53,14 +56,18 @@
         <input type="submit" class="btn btn-primary submit-btn" value="Submit">
     </form>
     <?php if (isset($proposal['pro_filePath']) && !empty($proposal['pro_filePath'])): ?>
-    <div class="proposal-content">
-        <div class="pdf_header">
-            <p class="proposal-display">Current Proposal: </p>
-                <button type="submit" class="btn btn-danger delete_pdf_btn" data-toggle="modal" data-target="#myModal">Delete Current Proposal</button>
-        </div>
+        <div class="proposal-content">
+            <div class="pdf_header">
+                <p class="proposal-display">Current Proposal: </p>
+                <button type="submit" class="btn btn-danger delete_pdf_btn" data-toggle="modal" data-target="#myModal">
+                    Delete Current Proposal
+                </button>
+            </div>
 
-        <div id="my-pdf" style="height: 1000px"></div>
-    </div>
+            <div class="pdf-container">
+                <div id="my-pdf" style="height: 1000px"></div>
+            </div>
+        </div>
     <?php endif; ?>
 
 
@@ -73,7 +80,7 @@
                 </div>
                 <form action="<?= route_to('deleteProposal') ?>" method="post">
                     <!--enable csrf-->
-                    <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>" />
+                    <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>"/>
                     <input type="hidden" name="_method" value="DELETE">
                     <div class="modal-body">
                         <p>Are you sure to Delete the proposal file.</p>
@@ -88,7 +95,7 @@
         </div>
     </div>
 
-<!--  file script  /-->
+    <!--  file script  /-->
     <script>
         // Update the file name in the UI when a file is selected
         function updateFileName() {
@@ -98,6 +105,20 @@
         }
     </script>
 
+    <script>
+        <?php if (isset($proposal['pro_filePath']) && !empty($proposal['pro_filePath'])): ?>
+        document.addEventListener('DOMContentLoaded', function() {
+            const options = {
+                fallbackLink: '<p>This browser does not support PDFs. <a href="<?= base_url('assets/pdf/' . $proposal['pro_filePath']) ?>">Download the PDF</a></p>',
+                forceIframe: true,
+                width: '100%',
+                height: '100%'
+            };
+
+            PDFObject.embed("<?= base_url('assets/pdf/' . $proposal['pro_filePath']) ?>", "#my-pdf", options);
+        });
+        <?php endif; ?>
+    </script>
 </div>
 
 <?= $this->endSection() ?>

@@ -15,8 +15,6 @@
 
 <?= $this->section('main') ?>
 <div class="chatting-container">
-    <!-- Add mobile menu toggle button -->
-
 
     <?php if (isset($chatrooms)) {
         if (count($chatrooms) > 0) { ?>

@@ -20,7 +20,7 @@ $(document).ready(function () {
     var reason = $("#rejectReason").val().trim();
     if (reason === "") {
       alert("Please provide a reason for rejection.");
-      return; // Stop further execution
+      return;
     }
     sendResult(url, arr, "rejected", reason);
   });
