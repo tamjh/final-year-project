@@ -26,14 +26,14 @@
     if (!empty($isRequest)) {
         if ($isRequest['app_status'] == 'pending') {
             ?>
-            <div class="alert alert-warning">
+            <div class="alert-design alert-warning">
                 You are request to <?= esc($isRequest['sv_name']) ?>. Please waiting for approval.
             </div>
             <?php
         } else if ($isRequest['app_status'] == 'accepted') {
             ?>
-            <div class="alert alert-success">
-                You are accepted to <?= esc($isRequest['sv_name']) ?>. Congratulation.
+            <div class="alert-design alert-success">
+                You are accepted to <?= esc($isRequest['sv_name']) ?>. Congratulation!
             </div>
             <?php
         }
@@ -45,7 +45,7 @@
             <?php if (isset($supervisors)) {
                 foreach ($supervisors as $supervisor): ?>
                     <div class="row lec-cont">
-                        <div class="lect col-md-10 col-sm-12">
+                        <div class="lect col-md-8 col-sm-12">
                             <a href="<?= route_to('lecturerDetail', $supervisor['sv_id']) ?>" class="lect-link">
                                 <div>
                                     <div class="lect-name"><?= esc($supervisor['sv_name']) ?></div>
@@ -55,7 +55,7 @@
                                 </div>
                             </a>
                         </div>
-                        <div class="col-md-2 col-sm-12 d-flex justify-content-center align-items-center">
+                        <div class="col-md-4 col-sm-12 d-flex justify-content-center align-items-center">
                             <button class="applyButton btn btn-primary" data-id="<?= $supervisor['sv_id'] ?>"
                                     data-name="<?= $supervisor['sv_name'] ?>">Apply
                             </button>

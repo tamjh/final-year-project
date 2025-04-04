@@ -3,15 +3,12 @@
 <?= $this->section('stylePattern') ?>
     <link rel="stylesheet" href="<?= base_url('assets/style/shared/pageTitle.css') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/style/supervisor/acceptedStudent.css') ?>">
-    <link rel="stylesheet" href="<?= base_url('assets/style/shared/alert-flash.css') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/library/pop/css/dialogbox_acceptedStudent.css') ?>">
 <?= $this->endSection() ?>
 
 
 <?= $this->section('scriptPattern') ?>
     <script src="<?= base_url('assets/library/pop/js/jquery.dialogbox.js') ?>"></script>
-    <script src="<?= base_url('assets/script/shared/bootstrap-flash-alert.js'); ?>"></script>
-
     <script src="<?= base_url('assets/script/supervisor/acceptedStudent.js') ?>"></script>
 <?= $this->endSection() ?>
 

@@ -62,9 +62,8 @@ class Quota extends Model
 
     public function incrementQuota($svid, $batchId){
         return $this->where(["sv_id" => $svid, "batch_id" => $batchId])
-            ->set("qt_total", "qt_total+1", false)
+            ->set("qt_used", "qt_used-1", false)
             ->update();
-
     }
 
     public function acceptStudent($svid, $batchId, $numOfAccepted){

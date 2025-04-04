@@ -1,10 +1,19 @@
+.content{
+    margin-top: 70px;
+}
+
 .top {
     width: 90%;
-    margin-left: 3vw;
+}
+
+.top .container{
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .lect-name {
-    font-size: 24px; /* Increase lecturer name font size */
+    font-size: 24px;
+    text-wrap: auto;
 }
 
 p {
@@ -20,4 +29,10 @@ p {
     font-size: 18px; /* Increase the font size */
     padding: 10px 15px; /* Adjust the padding */
     border-radius: 10px; /* Optional: adjust the border radius for a smoother look */
+}
+
+@media (max-width: 769px) {
+    .content{
+        margin-top: 20px;
+    }
 }

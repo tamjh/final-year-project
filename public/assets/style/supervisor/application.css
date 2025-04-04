@@ -1,4 +1,6 @@
-
+.content{
+    margin-top: 70px;
+}
 /* General styling for the application container */
 .stu-application {
     display: flex;
@@ -125,6 +127,7 @@
     font-size: 3vw;
     font-weight: bold;
     text-align: center;
+    margin-top: 20px;
 }
 
 
@@ -141,9 +144,7 @@
     }
 }
 
-/* Adjustments for smaller screen size (max-width: 425px) */
 @media (max-width: 426px) {
-    /* Application container should have more compact padding */
     .stu-application {
         flex-direction: column; /* Stack content vertically */
         align-items: flex-start;
@@ -205,5 +206,9 @@
     .stu-application .col-md-4:last-child {
         text-align: left;
         font-size: 3.5vw;
+    }
+
+    .empty-hint{
+        font-size: 1.5rem;
     }
 }

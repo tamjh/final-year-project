@@ -5,6 +5,10 @@ html, body {
     width: 100%;
 }
 
+.content{
+    margin-top: 70px;
+}
+
 /* Request Container */
 .req-container {
     margin-top: 20px;

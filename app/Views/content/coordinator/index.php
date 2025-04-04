@@ -26,7 +26,7 @@
                 <div class="db-left">
                     <p class="db-title"><?= $post[$i]['ann_title'] ?></p>
                     <div class="db-content">
-                        <p><?= $post[$i]['ann_detail'] ?></p>
+                        <?= $post[$i]['ann_detail'] ?>
 
                     </div>
                     <p class="db-date"><i><?= $post[$i]['created_at'] ?></i></p>

@@ -24,6 +24,7 @@ nonSvTable = new DataTable("#non-sv-table", {
         });
     });
   },
+  columnDefs: [{ targets: [4], orderable: false }],
 });
 
 allStudentTable = $("#all-student-id").DataTable({
@@ -308,9 +309,10 @@ function updateDepartment(e, studentId, ori_department) {
           return false;
         }
       });
+
+      showAlert("Success", "Update Success", "success");
     },
     error: function (xhr, status, error) {
-      console.log(error);
       $select.val(ori_department);
     },
   });

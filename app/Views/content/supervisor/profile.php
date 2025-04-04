@@ -8,9 +8,6 @@ https://cdn.jsdelivr.net/npm/@toast-ui/editor@3.2.2/dist/toastui-editor.min.css
 " rel="stylesheet">
 <?= $this->endSection() ?>
 
-<?= $this->section('metaPattern') ?>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<?= $this->endSection() ?>
 
 <?= $this->section('scriptPattern') ?>
 <script src="https://uicdn.toast.com/editor/latest/toastui-editor-all.min.js"></script>

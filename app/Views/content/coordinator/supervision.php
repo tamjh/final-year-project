@@ -6,7 +6,7 @@
 <?= $this->endSection() ?>
 
 <?= $this->section('main') ?>
-<?= view('shared/page_title', ['title' => 'Supervisor List']) ?>
+<?= view('shared/page_title', ['title' => 'Supervision']) ?>
 <?= view("shared/msg") ?>
     <div class="supervisor-list-container">
         <div class="container" data-submit-url="<?= route_to("supervision") ?>">

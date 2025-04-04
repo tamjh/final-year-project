@@ -12,12 +12,17 @@ $("form").submit(function (event) {
   const url = $("input[name='url']").val();
   const reason = $("#reason").val().trim();
   if (reason === "") {
-    $.alert("Cannot be empty!   ", {
-      autoClose: true,
-      withTime: true,
-      type: "danger",
-      icon: false,
-    });
+    // $.alert("Cannot be empty!   ", {
+    //   autoClose: true,
+    //   withTime: true,
+    //   type: "danger",
+    //   icon: false,
+    // });
+    showAlert(
+      "Reject Reason",
+      "Please provide a reason for rejection",
+      "danger",
+    );
     return;
   }
   const button = $(".btnDialog[data-id='" + stu_id + "']");
@@ -50,21 +55,24 @@ function sendAJAX(url, stu_id, reason, batch, button) {
         $(this).remove();
       });
 
-      $.alert("Removed successfully!         ", {
-        autoClose: true,
-        withTime: true,
-        type: "success",
-        icon: false,
-      });
+      // $.alert("Removed successfully!         ", {
+      //   autoClose: true,
+      //   withTime: true,
+      //   type: "success",
+      //   icon: false,
+      // });
+      showAlert("Action", "Remove successfully", "success");
     },
     error: function (e) {
       console.log(e);
-      $.alert("Removed Failed!         ", {
-        autoClose: true,
-        withTime: true,
-        type: "danger",
-        icon: false,
-      });
+      //   $.alert("Removed Failed!         ", {
+      //     autoClose: true,
+      //     withTime: true,
+      //     type: "danger",
+      //     icon: false,
+      //   });
+      // },
+      showAlert("Action", "Remove failed", "danger");
     },
   });
 }

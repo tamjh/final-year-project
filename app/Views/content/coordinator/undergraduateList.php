@@ -25,7 +25,7 @@
                         <th>No. Matric</th>
                         <th>Phone</th>
                         <th>Email</th>
-                        <th>Department</th>
+                        <th class="table-col-dep">Department</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -36,7 +36,7 @@
                                 <td><?= $nonStu['matric'] ?></td>
                                 <td><?= $nonStu['phone'] ?></td>
                                 <td><?= $nonStu['email'] ?></td>
-                                <td><?= getCertainDepartment($nonStu['department_id']) ?></td>
+                                <td class="table-col-dep"><?= getCertainDepartment($nonStu['department_id']) ?></td>
                             </tr>
                         <?php endforeach;
                     } ?>

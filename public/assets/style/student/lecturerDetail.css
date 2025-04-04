@@ -1,48 +1,121 @@
+.content {
+    margin-top: 50px;
+    padding: 15px;
+}
+
 .top {
     width: 100%;
     display: flex;
-    flex-direction: column; /* Stacks children vertically */
-    align-items: flex-start; /* Aligns children to the left */
-    gap: 10px; /* Adds spacing between children */
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
 }
+
 .avatar {
     display: flex;
-    flex-direction: column; /* Vertically stacks the image and button */
-    align-items: center; /* Horizontally centers the image and button */
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
 }
 
 .avatar img {
     border-radius: 50%;
     width: 150px;
     height: 150px;
+    object-fit: cover;
 }
 
-.lect-name{
-    margin-top: 1vw;
+.lect-name {
+    margin-top: 15px;
     font-weight: bold;
-    font-size: 2vw;
+    font-size: 24px;
 }
 
-.information{
-    margin-left: 3vw;
-    width: 90%;
+.information {
+    width: 100%;
+    max-width: 800px;
 }
 
 .lect-info {
-    align-self: flex-start; /* Ensures the table stays aligned to the left */
-
+    width: 100%;
     margin-top: 20px;
-    font-size:1.5vw;
+    font-size: 1.5rem;
     font-weight: bold;
 }
 
-.lect-req{
-    font-size:1.5vw;
+.lect-info tr {
+    display: flex;
+    margin-bottom: 10px;
+}
+
+.lect-info td:first-child {
+    min-width: 120px;
+}
+
+.lect-info td:nth-child(2) {
+    min-width: 10px;
+}
+
+.lect-info td:last-child {
+    flex-grow: 1;
+    word-break: break-word;
+}
+
+.lect-req {
+    font-size: 18px;
     font-weight: bold;
+    margin-top: 25px;
 }
 
 .alert {
-    width: 100%; /* Makes the alert span the full width */
-    box-sizing: border-box; /* Ensures padding doesn't increase total width */
-    margin-top: 10px; /* Optional: Adds spacing above the alert */
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+    .content {
+        margin-top: 30px;
+    }
+
+    .lect-name {
+        font-size: 20px;
+    }
+
+    .lect-info {
+        font-size: 15px;
+    }
+
+    .lect-info td:first-child {
+        min-width: 100px;
+    }
+
+    .lect-req {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 576px) {
+    .avatar img {
+        width: 120px;
+        height: 120px;
+    }
+
+    .lect-name {
+        font-size: 18px;
+    }
+
+    .lect-info {
+        font-size: 14px;
+    }
+
+    .lect-info td:first-child {
+        min-width: 80px;
+    }
+
+    .lect-req {
+        font-size: 15px;
+    }
 }

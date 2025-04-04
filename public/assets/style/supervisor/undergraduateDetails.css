@@ -1,3 +1,7 @@
+.content{
+    margin-top: 70px;
+}
+
 .top {
     width: 90%;
     margin-top: 2vw;
@@ -44,4 +48,63 @@
     padding: 10px;
     border-radius: 1rem;
     text-align: justify;
+}
+
+#my-pdf {
+    width: 100%;
+    min-height: 500px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-top: 20px;
+    overflow: hidden;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    #my-pdf {
+        min-height: 400px;
+    }
+}
+
+@media (max-width: 769px) {
+    .stu-info{
+        font-size: 1rem;
+    }
+
+    #my-pdf {
+        min-height: 300px;
+    }
+
+
+}
+
+@media (max-width: 576px) {
+    #my-pdf {
+        min-height: 250px;
+    }
+
+    .stu-top {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .option-btn {
+        display: flex;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 426px) {
+    .info-top{
+        display: block;
+    }
+
+    .stu-top{
+        margin-bottom: 30px;
+        gap: 0;
+    }
+
+    .option-btn:last-child {
+        margin-left: 0;
+    }
 }

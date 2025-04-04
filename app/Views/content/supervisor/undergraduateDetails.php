@@ -16,10 +16,34 @@
     <script>
         var filePath = "<?= $student['proposal']['pro_filePath'] ?? '' ?>";
         if (filePath) {
-            PDFObject.embed("<?= base_url('assets/pdf/') ?>" + filePath, "#my-pdf");
+            // Get the container element
+            var pdfContainer = document.getElementById("my-pdf");
+
+            // Calculate height based on viewport
+            var viewportHeight = Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0);
+            var pdfHeight = Math.min(1000, viewportHeight * 0.7); // Limit to 70% of viewport height
+
+            // Set container height
+            pdfContainer.style.height = pdfHeight + "px";
+
+            // Embed PDF with responsive settings
+            PDFObject.embed("<?= base_url('assets/pdf/') ?>" + filePath, "#my-pdf", {
+                width: "100%",
+                height: "100%",
+                fallbackLink: "<p>This browser does not support PDFs. Please download the PDF to view it: <a href='<?= base_url('assets/pdf/') ?>" + filePath + "'>Download PDF</a></p>"
+            });
         } else {
             document.getElementById("my-pdf").innerHTML = "<p>No PDF available.</p>";
         }
+
+        // Make PDF responsive on window resize
+        window.addEventListener('resize', function() {
+            if (filePath) {
+                var viewportHeight = Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0);
+                var pdfHeight = Math.min(1000, viewportHeight * 0.7);
+                document.getElementById("my-pdf").style.height = pdfHeight + "px";
+            }
+        });
     </script>
     <script src="<?= base_url('assets/script/shared/bootstrap-flash-alert.js'); ?>"></script>
 <?= $this->endSection() ?>

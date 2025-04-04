@@ -1,8 +1,14 @@
+.content{
+    margin-top: 70px;
+}
+
 .post-content {
     margin-inline:3vw;
+
 }
 
 .submit-btn{
+    margin-top: 20px;
     float: right;
 }
 
@@ -11,4 +17,10 @@
     resize: both;
     overflow: auto;
     max-height: fit-content;
+}
+
+@media (max-width:426px) {
+    .content{
+        margin-top: 30px;
+    }
 }

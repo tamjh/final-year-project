@@ -2,7 +2,7 @@
 
 <?= $this->section('stylePattern') ?>
     <link rel="stylesheet" href="<?= base_url('assets/style/shared/pageTitle.css') ?>">
-    <link rel="stylesheet" href="<?= base_url('assets/style/student/announDetail.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/style/supervisor/announDetail.css') ?>">
 <?= $this->endSection() ?>
 
 <?= $this->section('scriptPattern') ?>

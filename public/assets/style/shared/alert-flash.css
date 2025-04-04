@@ -1,4 +1,4 @@
-.alert {
+.alert-flash {
     display: inline-block;
     padding: 10px 15px;
     margin: 0;
@@ -20,18 +20,18 @@
     color: #2c5e2c;
 }
 
-.alert .header {
+.alert-flash .header {
     float: right;
 }
 
-.alert .header p {
+.alert-flash .header p {
     display: block;
     white-space: nowrap;
     margin: 0;
     min-width: 200px;
 }
 
-.alert .close {
+.alert-flash .close {
     float: right;
     padding: 0;
     margin-left: 10px;
@@ -43,7 +43,7 @@
     line-height: 1;
 }
 
-.alert .countdown {
+.alert-flash .countdown {
     margin-left: 5px;
     color: rgba(0,0,0,0.5);
 }

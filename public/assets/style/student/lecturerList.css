@@ -1,4 +1,7 @@
-/* Navigation Selection Styling */
+.content{
+    margin-top: 70px;
+}
+
 .selection-list {
     margin-left: 3vw;
     display: flex;
@@ -41,7 +44,8 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    max-width: 60%; /* Prevent expansion */
+    /*width: ;*/
+    text-wrap: wrap;
     flex: 1; /* Adjust width dynamically */
     display: block; /* Required for ellipsis */
 }
@@ -70,46 +74,31 @@ a{
     display: contents;
 }
 
-
-/* Media Queries */
-
-@media (max-width: 940px) {
-    .lect-name {
-        max-width: 60%;
-    }
+.alert-design{
+    padding: 1rem;
+    margin-bottom: .5rem;
+    border-radius: 1rem;
 }
 
-@media (max-width: 900px) {
-    .lect-name {
-        max-width: 50%;
-    }
+.alert-success{
+    border: 1px solid #4e9a06;
 }
 
-@media (max-width: 800px) {
-    .lect-name {
-        max-width: 40%;
+@media (max-width: 769px){
+
+    .content{
+        margin-top: 1rem;
+    }
+
+    .lec-cont{
+        margin-bottom: 1rem;
     }
 }
-
-@media (max-width: 782px) {
-    .lect-name {
-        max-width: 50%;
-    }
-}
-
 
 @media (max-width: 440px) {
-    .lect-name {
-        max-width: 30%;
-    }
     .lec-cont {
         padding: 5px;
         min-height: auto;
     }
 }
 
-@media (max-width: 321px) {
-    .lect-name {
-        max-width: 20%;
-    }
-}

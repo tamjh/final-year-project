@@ -27,7 +27,7 @@
     </div>
     <div class="row mb-2">
         <div class="col-12">
-            <p class="mb-1 fw-semibold">Message: <?= $result['app_rejected_reason'] ?></p>
+            <p class="mb-1 fw-semibold">Message: </p>
         </div>
     </div>
     <div class="row">

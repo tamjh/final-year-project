@@ -18,13 +18,16 @@
 
 <div class="container">
     <div class="current">
-        <p>Current Accepted Student: <span id="qt_used"><?= $quota['qt_used'] ?? 0 ?></span> / <?= $quota['qt_total'] ?? 0 ?></p>
+        <p>Current Accepted Student: <span id="qt_used"><?= $quota['qt_used'] ?? 0 ?></span>
+            / <?= $quota['qt_total'] ?? 0 ?></p>
     </div>
-    <div class="reminder">
-        <p>Please reply student application ASAP, the application will auto rejected after 7 days.</p>
-    </div>
+    <?php if (count($application) > 0) {?>
+        <div class="reminder">
+            <p>Please reply student application ASAP, the application will auto rejected after 7 days.</p>
+        </div>
+    <?php } ?>
 
-    <?php if (count($application)>0) {
+    <?php if (count($application) > 0) {
         foreach ($application as $app): ?>
             <div class="stu-application" id="student-<?= $app['stu_id'] ?>"
                  data-created-at="<?= $app['app_create_at'] ?>">
@@ -61,17 +64,17 @@
 
             </div>
         <?php endforeach; ?>
-    <?php } else{
+    <?php } else {
         ?>
         <div class="empty-hint">No application requests found.</div>
-    <?php
+        <?php
     } ?>
 
-    <?php if(count($application)>0): ?>
-    <div class="button-group" data-submit-url="<?= route_to("result") ?>">
-        <button class="btn btn-primary" id="accept-btn">Accept</button>
-        <button class="btn btn-danger" id="reject-btn">Reject</button>
-    </div>
+    <?php if (count($application) > 0): ?>
+        <div class="button-group" data-submit-url="<?= route_to("result") ?>">
+            <button class="btn btn-primary" id="accept-btn">Accept</button>
+            <button class="btn btn-danger" id="reject-btn">Reject</button>
+        </div>
     <?php endif; ?>
 </div>
 
@@ -87,7 +90,7 @@
                 <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>">
                 <div class="modal-body">
                     <p>Please provide a rejected reason.</p>
-<!--                    <input type="text" class="reason form-control" name="reason">-->
+                    <!--                    <input type="text" class="reason form-control" name="reason">-->
                     <textarea name="reason" cols="30" rows="10" class="reason form-control"></textarea>
                 </div>
                 <div class="modal-footer">

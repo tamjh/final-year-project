@@ -34,7 +34,7 @@
     },
 
     // Balloon template
-    tmpl: '<div class="alert alert-dismissable ${State}"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button><div class="header"><p>${Content}<span class="countdown"></span></p></div></div>',
+    tmpl: '<div class="alert alert-flash alert-dismissable ${State}"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button><div class="header"><p>${Content}<span class="countdown"></span></p></div></div>',
 
     // Initialization function
     init: function (msg, options) {

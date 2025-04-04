@@ -1,3 +1,7 @@
+.content{
+    margin-top: 70px;
+}
+
 .top a{
     text-decoration: none;
 }
@@ -25,7 +29,6 @@
 
 /* Lecturer List Container */
 .lec-cont {
-    width: 90%;
     margin-inline: auto;
     min-height: 100px; /* Adjust for responsiveness */
     border: 1px solid grey;
@@ -79,6 +82,7 @@ button.btn {
 }
 
 .detail-wrapper{
+    width: -webkit-fill-available;
     margin-block: auto;
     display: flex;
     flex-flow: column;
@@ -89,45 +93,19 @@ button.btn {
     color: grey;
 }
 
-/* Media Queries */
-
-@media (max-width: 940px) {
-    .lect-name {
-        max-width: 60%;
-    }
-}
-
-@media (max-width: 900px) {
-    .lect-name {
-        max-width: 50%;
-    }
-}
-
-@media (max-width: 800px) {
-    .lect-name {
-        max-width: 40%;
-    }
-}
-
 @media (max-width: 782px) {
-    .lect-name {
-        max-width: 50%;
+    .content{
+        margin-top: 1.5rem;
     }
+
 }
 
 
 @media (max-width: 440px) {
-    .lect-name {
-        max-width: 30%;
-    }
+
     .lec-cont {
         padding: 5px;
         min-height: auto;
     }
 }
 
-@media (max-width: 321px) {
-    .lect-name {
-        max-width: 20%;
-    }
-}

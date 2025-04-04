@@ -12,7 +12,7 @@
         <p>Batch </p>
         <select class="form-select" name="batch_id" id="batch">
             <?php foreach ($batches as $batch) { ?>
-                <option value="<?= $batch['batch_id'] ?>"><?= $batch['start_year'] ?>
+                <option value="<?= $batch['batch_id'] ?>"><?= $batch['start_year'] ?> / <?= $batch['end_year'] ?></option>
                 <option value=" 2">HIHH</option>
                 /<?= $batch['end_year'] ?></option>
             <?php } ?>

@@ -1,5 +1,5 @@
-.student-list-container {
-    margin-left: 3vw;
+.content{
+    margin-top: 70px;
 }
 
 .header-section {
@@ -25,7 +25,6 @@ p{
 }
 
 .header-content p {
-    font-size: 1.5vw;
     cursor: pointer;
 }
 
@@ -75,6 +74,10 @@ p{
 
 #download_all, #download_non {
     display: none;
+}
+
+.container{
+    max-width: 100%;
 }
 
 @media (max-width: 1025px) {

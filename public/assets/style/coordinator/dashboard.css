@@ -1,4 +1,6 @@
-
+.content{
+    margin-top: 70px;
+}
 
 .top{
     display: flex;
@@ -15,6 +17,7 @@
     border-radius: 50px;
     background: lightgrey;
     padding: 10px;
+    margin-right: 10px;
 }
 
 .post-btn:hover{
@@ -40,7 +43,7 @@
 }
 
 .db-left{
-    width: 80%;
+    width: 70%;
 }
 
 .db-title{
@@ -88,15 +91,10 @@
 }
 
 @media (max-width: 780px) {
-    .top {
-        display: block;
-        margin-bottom: 3vw;
-    }
-
     .db-row {
         flex-direction: column; /* Stack elements vertically */
-        padding: 1.5vw;
-        max-height: 200px;
+        padding: 2vw;
+        max-height: fit-content;
         margin-bottom: 3vw;
     }
 
@@ -135,6 +133,15 @@
 }
 
 @media (max-width: 426px) {
+    .top{
+        display: block;
+        margin-bottom: 5rem;
+    }
+
+    .top a{
+        float: right;
+    }
+
     .db-title{
         padding: 2vw 5vw;
         font-size: 18px;

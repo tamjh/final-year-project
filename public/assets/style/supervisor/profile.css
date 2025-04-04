@@ -2,50 +2,49 @@ html, body {
     margin: 0;
     padding: 0;
     overflow-x: hidden;
-    scroll-behavior: auto !important;
 }
 
-body {
-    position: relative;
-    overscroll-behavior-y: none;
+.content {
+    margin-top: 5rem;
+    margin-bottom: 1rem;
+    padding: 1rem;
 }
 
 .top {
-    flex-grow: 1;         /* Allow the top container to take available space */
-    overflow: hidden;     /* Ensure no overflow from the top container */
     width: 100%;
-    max-width: 100%;
-    justify-content: flex-start; /* Aligns items at the top */
-    align-items: center; /* Horizontally centers the content */
+    max-width: 1200px;
+    margin: 0 auto;
     display: flex;
-    flex-direction: column; /* Stacks the avatar and button vertically */
-    gap: 50px; /* Adds space between avatar and form */
+    flex-direction: column;
+    gap: 2rem;
 }
 
 .avatar {
     display: flex;
-    flex-direction: column; /* Vertically stacks the image and button */
-    align-items: center; /* Horizontally centers the image and button */
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
 }
+
 .avatar-area {
     position: relative;
-    display: inline-block; /* Ensures the image and button are grouped together */
+    display: inline-block;
 }
 
 .avatar-area .avatar-delete-btn {
     position: absolute;
-    top: 5px; /* Adjust as needed for spacing */
-    right: -15px; /* Adjust as needed for spacing */
-    background-color: rgba(255, 255, 255, 0.8); /* Optional: To make the button more visible */
-    padding: 0px; /* Optional: Add some padding for a better look */
-    border-radius: 50%; /* Optional: Make it circular */
-    cursor: pointer; /* Make it clickable */
-    z-index: 10; /* Ensure it stays above the image */
-    font-size: 16px; /* Adjust the size of the icon */
-    font-size: 30px;
+    top: 0.5rem;
+    right: -1.5rem;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    font-size: 1.5rem;
+    color: #666;
+    transition: all 0.2s ease;
 }
 
-.avatar-area .avatar-delete-btn:hover{
+.avatar-area .avatar-delete-btn:hover {
     color: white;
     background-color: black;
 }
@@ -54,130 +53,159 @@ body {
     border-radius: 50%;
     width: 150px;
     height: 150px;
+    object-fit: cover;
 }
 
-.avatar button {
-    margin-top: 10px;
-    width: max-content;
+.avatar_btn {
+    width: auto;
+    padding: 0.5rem 1rem;
 }
 
-.profile_form{
-    width: 80%;
+#profileForm {
+    width: 100%;
 }
 
-/* Style for the form container */
 .input-container {
     position: relative;
-    margin-bottom: 20px;  /* Space between input fields */
+    margin-bottom: 1.5rem;
 }
 
-/* Style for the input field */
 .input-container input {
     width: 100%;
-    padding: 10px 10px 10px 10px;
+    padding: 0.8rem;
     border: 1px solid #ccc;
     border-radius: 4px;
-    font-size: 16px;
+    font-size: 1rem;
     background: transparent;
     outline: none;
 }
 
-/* Style for the label */
 .input-container label {
     position: absolute;
-    left: 10px;
-    top: 10px;
-    color: #aaa;
-    font-size: 1vw;
-    transition: all 0.2s ease-out;
+    left: 0.8rem;
+    top: 0.8rem;
+    color: #666;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
     pointer-events: none;
     background: white;
+    padding: 0 0.3rem;
 }
 
-/* When the input is focused, move the label to the top */
 .input-container input:focus + label,
-.input-container input:not(:placeholder-shown) + label {
-    top: -10px;
-    font-size: 14px;
-    color: #007bff; /* Change the color when focused */
-}
-
-/* Style for inputs with content */
-.input-container input:not(:focus):valid + label {
-    top: -10px;
-    font-size: 16px;
+.input-container input:not(:placeholder-shown) + label,
+.input-container input:valid + label {
+    top: -0.6rem;
+    font-size: 0.8rem;
     color: #007bff;
 }
 
-.profile_form input[type="submit"] {
-    float: right;
-    margin-top: 20px;  /* Add margin for spacing */
-}
-
-.requirement-label{
+.requirement-label {
     font-weight: bold;
-    font-size: 1.5vw;
-    color: #007afd;
+    font-size: 1.2rem;
+    color: #007bff;
+    margin-bottom: 1rem;
+    display: block;
 }
 
 #editor {
-    min-height: 400px;
-    height: 400px;
-    overflow: hidden;
-}
-
-.toastui-editor-contents {
-    overflow: hidden; /* Prevent overflow inside the editor content */
-    max-height: 100% !important; /* Prevent the content from growing beyond the editor container */
+    min-height: 300px;
+    height: 300px;
+    width: 100%;
+    margin-bottom: 1.5rem;
 }
 
 .toastui-editor {
+    height: 100% !important;
+}
+
+.title-row {
     display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    height: 100%; /* Ensure the editor takes the full height of its container */
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+#changePwd {
+    padding: 0.5rem 1rem;
 }
 
 .modal-dialog {
-    max-height: 90vh; /* Ensure modal fits within the viewport */
-    overflow-y: auto;
+    max-width: 500px;
+    margin: 1.75rem auto;
 }
 
-.modal-content {
-    overflow: hidden;
-}
+/* Responsive Design */
+@media (max-width: 992px) {
+    .content {
+        margin-top: 4rem;
+    }
 
-.title-option{
-    display: flex;
-    margin: 10px auto;
-    gap: 16px;
-}
+    .avatar img {
+        width: 130px;
+        height: 130px;
+    }
 
-.title-select-wrapper{
-    display: flex;
-    gap: 2px;
-}
-
-.title-row{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-#changePwd{
-    margin-right: 10px;
-    width: fit-content;
-    height: fit-content;
-}
-
-@media (max-width: 426px){
-    .requirement-label{
-        font-size: 4vw;
+    #editor {
+        min-height: 250px;
+        height: 250px;
     }
 }
 
-@media (max-width: 768px){
-    .input-container input:not(:focus):valid + label {
-        font-size: 15px;
+@media (max-width: 768px) {
+    .content {
+        margin-top: 3.5rem;
+    }
+
+    .top {
+        gap: 1.5rem;
+    }
+
+    .input-container input {
+        padding: 0.7rem;
+    }
+
+    .requirement-label {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .content {
+        margin-top: 3rem;
+        padding: 0.8rem;
+    }
+
+    .avatar img {
+        width: 110px;
+        height: 110px;
+    }
+
+    .avatar_btn {
+        font-size: 0.9rem;
+    }
+
+    .input-container label {
+        font-size: 0.8rem;
+    }
+
+    .requirement-label {
+        font-size: 1rem;
+    }
+
+    #editor {
+        min-height: 200px;
+        height: 200px;
+    }
+
+    .title-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #changePwd {
+        width: 100%;
     }
 }
