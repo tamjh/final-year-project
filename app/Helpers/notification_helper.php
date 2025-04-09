@@ -7,7 +7,7 @@ if (!function_exists('sendEmails')) {
         // Get email service instance
         $email = \Config\Services::email();
         $port = (int) (getenv('smtp.port') ?: 587);
-        // Email configuration
+        // notification configuration
         $config = [
             'protocol' => 'smtp',
             'SMTPHost' => getenv('smtp.host'),
@@ -32,7 +32,7 @@ if (!function_exists('sendEmails')) {
             $email->setSubject($subject);
 
             if (!is_file(APPPATH . 'Views/email/dashboard_noti.php')) {
-                log_message('error', 'Email template file not found at: ' . APPPATH . 'Views/content/coordinator/dashboard_noti.php');
+                log_message('error', 'notification template file not found at: ' . APPPATH . 'Views/content/coordinator/dashboard_noti.php');
                 return false;
             }
 
@@ -52,14 +52,14 @@ if (!function_exists('sendEmails')) {
                 // Log SMTP config and debugger on failure
                 log_message('error', 'Failed to send email.');
                 log_message('error', 'SMTP Configuration: ' . json_encode($config));
-                log_message('error', 'Email Debugger: ' . $email->printDebugger(['headers']));
+                log_message('error', 'notification Debugger: ' . $email->printDebugger(['headers']));
                 return false;
             }
 
             return true;
 
         } catch (\Exception $e) {
-            log_message('error', 'Email error: ' . $e->getMessage());
+            log_message('error', 'notification error: ' . $e->getMessage());
             return false;
         }
     }

@@ -11,7 +11,7 @@ declare(strict_types=1);
  * the LICENSE file that was distributed with this source code.
  */
 
-// Email language settings
+// notification language settings
 return [
     'mustBeArray'          => 'The email validation method must be passed an array.',
     'invalidAddress'       => 'Invalid email address: "{0}"',

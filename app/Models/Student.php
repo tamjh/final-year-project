@@ -59,6 +59,23 @@ class Student extends Model
         return $this->where('batch_id', $batch_id)->findAll();
     }
 
+    public function getAllStudentContact($batch_id){
+
+        $user = new UsersModel();
+        $data = [];
+        $students =  $this->select('user_id, stu_phone')
+            ->where('batch_id', $batch_id)
+            ->findAll();
+
+        foreach ($students as $student){
+            $data[] = [
+                'stu_email' => $user->where('user_id', $student['user_id'])->findColumn('user_email'),
+                'stu_phone' => $student['stu_phone'],
+            ];
+        }
+        return $data;
+    }
+
     /**
      * CREATE
      */

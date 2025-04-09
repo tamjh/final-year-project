@@ -26,7 +26,7 @@
                 </a>
             <?php endforeach; ?>
         <?php else: ?>
-            <p>No Posting Announcement Yet!</p>
+            <h1 id="empty-anno">No Posting Announcement Yet!</h1>
         <?php endif; ?>
 
     </div>

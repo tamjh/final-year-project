@@ -23,9 +23,9 @@ class RegisterValidation
             'regex_match' => 'Matric number must start with two letters followed by six digits (e.g., AI220272)',
         ],
         'email' => [
-            'required' => 'Email is required',
+            'required' => 'notification is required',
             'valid_email' => 'Please enter a valid email address',
-            'regex_match' => 'Email must be in a valid format (e.g., example@domain.com)',
+            'regex_match' => 'notification must be in a valid format (e.g., example@domain.com)',
         ],
         'course' => [
             'required' => 'Course selection is required',

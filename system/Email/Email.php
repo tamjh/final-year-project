@@ -19,7 +19,7 @@ use Config\Mimes;
 use ErrorException;
 
 /**
- * CodeIgniter Email Class
+ * CodeIgniter notification Class
  *
  * Permits email to be sent using Mail, Sendmail, or SMTP.
  *
@@ -661,13 +661,13 @@ class Email
     {
         if ($mime === '') {
             if (! str_contains($file, '://') && ! is_file($file)) {
-                $this->setErrorMessage(lang('Email.attachmentMissing', [$file]));
+                $this->setErrorMessage(lang('notification.attachmentMissing', [$file]));
 
                 return false;
             }
 
             if (! $fp = @fopen($file, 'rb')) {
-                $this->setErrorMessage(lang('Email.attachmentUnreadable', [$file]));
+                $this->setErrorMessage(lang('notification.attachmentUnreadable', [$file]));
 
                 return false;
             }
@@ -931,14 +931,14 @@ class Email
     public function validateEmail($email)
     {
         if (! is_array($email)) {
-            $this->setErrorMessage(lang('Email.mustBeArray'));
+            $this->setErrorMessage(lang('notification.mustBeArray'));
 
             return false;
         }
 
         foreach ($email as $val) {
             if (! $this->isValidEmail($val)) {
-                $this->setErrorMessage(lang('Email.invalidAddress', [$val]));
+                $this->setErrorMessage(lang('notification.invalidAddress', [$val]));
 
                 return false;
             }
@@ -1554,7 +1554,7 @@ class Email
         }
 
         if (! isset($this->headers['From'])) {
-            $this->setErrorMessage(lang('Email.noFrom'));
+            $this->setErrorMessage(lang('notification.noFrom'));
 
             return false;
         }
@@ -1568,7 +1568,7 @@ class Email
             && empty($this->BCCArray) && ! isset($this->headers['Bcc'])
             && ! isset($this->headers['Cc'])
         ) {
-            $this->setErrorMessage(lang('Email.noRecipients'));
+            $this->setErrorMessage(lang('notification.noRecipients'));
 
             return false;
         }
@@ -1694,13 +1694,13 @@ class Email
             $success = $this->{$method}();
         } catch (ErrorException $e) {
             $success = false;
-            log_message('error', 'Email: ' . $method . ' throwed ' . $e);
+            log_message('error', 'notification: ' . $method . ' throwed ' . $e);
         }
 
         if (! $success) {
-            $message = lang('Email.sendFailure' . ($protocol === 'mail' ? 'PHPMail' : ucfirst($protocol)));
+            $message = lang('notification.sendFailure' . ($protocol === 'mail' ? 'PHPMail' : ucfirst($protocol)));
 
-            log_message('error', 'Email: ' . $message);
+            log_message('error', 'notification: ' . $message);
             log_message('error', $this->printDebuggerRaw());
 
             $this->setErrorMessage($message);
@@ -1708,7 +1708,7 @@ class Email
             return false;
         }
 
-        $this->setErrorMessage(lang('Email.sent', [$protocol]));
+        $this->setErrorMessage(lang('notification.sent', [$protocol]));
 
         return true;
     }
@@ -1784,8 +1784,8 @@ class Email
         $status = pclose($fp);
 
         if ($status !== 0) {
-            $this->setErrorMessage(lang('Email.exitStatus', [$status]));
-            $this->setErrorMessage(lang('Email.noSocket'));
+            $this->setErrorMessage(lang('notification.exitStatus', [$status]));
+            $this->setErrorMessage(lang('notification.noSocket'));
 
             return false;
         }
@@ -1801,7 +1801,7 @@ class Email
     protected function sendWithSmtp()
     {
         if ($this->SMTPHost === '') {
-            $this->setErrorMessage(lang('Email.noHostname'));
+            $this->setErrorMessage(lang('notification.noHostname'));
 
             return false;
         }
@@ -1854,7 +1854,7 @@ class Email
         $this->SMTPEnd();
 
         if (! str_starts_with($reply, '250')) {
-            $this->setErrorMessage(lang('Email.SMTPError', [$reply]));
+            $this->setErrorMessage(lang('notification.SMTPError', [$reply]));
 
             return false;
         }
@@ -1902,7 +1902,7 @@ class Email
         );
 
         if (! is_resource($this->SMTPConnect)) {
-            $this->setErrorMessage(lang('Email.SMTPError', [$errno . ' ' . $errstr]));
+            $this->setErrorMessage(lang('notification.SMTPError', [$errno . ' ' . $errstr]));
 
             return false;
         }
@@ -1923,7 +1923,7 @@ class Email
             );
 
             if ($crypto !== true) {
-                $this->setErrorMessage(lang('Email.SMTPError', [$this->getSMTPData()]));
+                $this->setErrorMessage(lang('notification.SMTPError', [$this->getSMTPData()]));
 
                 return false;
             }
@@ -1995,7 +1995,7 @@ class Email
         $this->debugMessageRaw[] = $cmd . ': ' . $reply;
 
         if ($resp === null || ((int) static::substr($reply, 0, 3) !== $resp)) {
-            $this->setErrorMessage(lang('Email.SMTPError', [$reply]));
+            $this->setErrorMessage(lang('notification.SMTPError', [$reply]));
 
             return false;
         }
@@ -2017,7 +2017,7 @@ class Email
         }
 
         if ($this->SMTPUser === '' && $this->SMTPPass === '') {
-            $this->setErrorMessage(lang('Email.noSMTPAuth'));
+            $this->setErrorMessage(lang('notification.noSMTPAuth'));
 
             return false;
         }
@@ -2030,7 +2030,7 @@ class Email
         }
 
         if (! str_starts_with($reply, '334')) {
-            $this->setErrorMessage(lang('Email.failedSMTPLogin', [$reply]));
+            $this->setErrorMessage(lang('notification.failedSMTPLogin', [$reply]));
 
             return false;
         }
@@ -2039,7 +2039,7 @@ class Email
         $reply = $this->getSMTPData();
 
         if (! str_starts_with($reply, '334')) {
-            $this->setErrorMessage(lang('Email.SMTPAuthUsername', [$reply]));
+            $this->setErrorMessage(lang('notification.SMTPAuthUsername', [$reply]));
 
             return false;
         }
@@ -2048,7 +2048,7 @@ class Email
         $reply = $this->getSMTPData();
 
         if (! str_starts_with($reply, '235')) {
-            $this->setErrorMessage(lang('Email.SMTPAuthPassword', [$reply]));
+            $this->setErrorMessage(lang('notification.SMTPAuthPassword', [$reply]));
 
             return false;
         }
@@ -2095,7 +2095,7 @@ class Email
         }
 
         if (! is_int($result)) {
-            $this->setErrorMessage(lang('Email.SMTPDataFailure', [$data]));
+            $this->setErrorMessage(lang('notification.SMTPDataFailure', [$data]));
 
             return false;
         }
@@ -2220,7 +2220,7 @@ class Email
             } catch (ErrorException $e) {
                 $protocol = $this->getProtocol();
                 $method   = 'sendWith' . ucfirst($protocol);
-                log_message('error', 'Email: ' . $method . ' throwed ' . $e);
+                log_message('error', 'notification: ' . $method . ' throwed ' . $e);
             }
         }
     }

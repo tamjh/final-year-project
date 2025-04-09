@@ -66,7 +66,7 @@
                 </div>
             </div>
         <?php } else { ?>
-            <div class="empty-message empty-chatroom">
+            <div class="empty-chatroom">
                 <p>No chatroom yet!</p>
                 <p>Accept student to create chatroom!</p>
             </div>

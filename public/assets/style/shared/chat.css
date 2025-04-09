@@ -9,6 +9,7 @@ html, body {
 
 .content{
     overflow: hidden !important;
+    margin-top: 70px;
 }
 
 /* Base Styles */
@@ -229,7 +230,7 @@ html, body {
     position: absolute;
     top: 50%;
     left: 50%;
-    /*transform: translate(-50%, -50%);*/
+    transform: translate(-50%, -50%);
     text-align: center;
 }
 

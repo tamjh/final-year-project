@@ -77,6 +77,15 @@
     pointer-events: none;
 } */
 
+#empty-anno{
+    border: 1px grey solid;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
 /* Responsive Design */
 @media (max-width: 769px) {
 

@@ -32,9 +32,8 @@
 
     <div class="container py-5">
         <div class="row g-4">
-            <!-- Repeat this column for each card -->
-            <?php if (isset($students)) {
-                foreach($students as $student): ?>
+            <?php if (!empty($students)) {
+                foreach ($students as $student): ?>
                     <div class="col-md-4">
                         <div class="card position-relative">
                             <button class="remove-btn btnDialog" data-id="<?= $student['stu_id']; ?>">Remove</button>
@@ -47,7 +46,9 @@
                         </div>
                     </div>
                 <?php endforeach;
-            } ?>
+            } else { ?>
+                <h2 id="empty-stu">No Student</h2>
+            <?php } ?>
         </div>
     </div>
     <div class="modal fade" id="myModal" role="dialog">

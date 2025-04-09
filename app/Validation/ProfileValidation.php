@@ -15,7 +15,7 @@ class ProfileValidation {
             'required' => 'Name is required',
         ],
         'user_email' => [
-            'required' => 'Email is required',
+            'required' => 'notification is required',
             'valid_email' => 'Please provide a valid email address',
         ],
         'user_phone' => [

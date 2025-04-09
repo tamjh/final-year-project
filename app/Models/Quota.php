@@ -28,6 +28,14 @@ class Quota extends Model
     protected $deletedField  = 'deleted_at';
 
     /**
+     * CREATE
+     */
+    public function newSupervisor($sv_id, $batch_id, $qt_total){
+        return $this->insert(["sv_id" => $sv_id, "batch_id" => $batch_id, "qt_total" => $qt_total, "qt_used" => 0]);
+    }
+
+
+    /**
      * READ
      */
     public function getQuota($svid, $batchid){

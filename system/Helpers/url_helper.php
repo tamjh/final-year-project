@@ -339,7 +339,7 @@ if (! function_exists('auto_link')) {
     /**
      * Auto-linker
      *
-     * Automatically links URL and Email addresses.
+     * Automatically links URL and notification addresses.
      * Note: There's a bit of extra code here to deal with
      * URLs or emails that end in a period. We'll strip these
      * off and add them after the link.

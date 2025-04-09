@@ -84,6 +84,7 @@ class ComposerStaticInit4af92622a4d8d8eb2861dd2606e3a062
             'PhpParser\\' => 10,
             'PhpOffice\\PhpSpreadsheet\\' => 25,
             'PhpCsFixer\\' => 11,
+            'PHPMailer\\PHPMailer\\' => 20,
         ),
         'N' => 
         array (
@@ -124,6 +125,7 @@ class ComposerStaticInit4af92622a4d8d8eb2861dd2606e3a062
             'Composer\\Semver\\' => 16,
             'Composer\\Pcre\\' => 14,
             'Complex\\' => 8,
+            'CodeIgniter\\Queue\\' => 18,
             'CodeIgniter\\CodingStandard\\' => 27,
             'CodeIgniter\\' => 12,
             'Clue\\React\\NDJson\\' => 18,
@@ -304,6 +306,10 @@ class ComposerStaticInit4af92622a4d8d8eb2861dd2606e3a062
         array (
             0 => __DIR__ . '/..' . '/friendsofphp/php-cs-fixer/src',
         ),
+        'PHPMailer\\PHPMailer\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/phpmailer/phpmailer/src',
+        ),
         'Nexus\\CsConfig\\' => 
         array (
             0 => __DIR__ . '/..' . '/nexusphp/cs-config/src',
@@ -355,6 +361,10 @@ class ComposerStaticInit4af92622a4d8d8eb2861dd2606e3a062
         'Complex\\' => 
         array (
             0 => __DIR__ . '/..' . '/markbaker/complex/classes/src',
+        ),
+        'CodeIgniter\\Queue\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/codeigniter4/queue/src',
         ),
         'CodeIgniter\\CodingStandard\\' => 
         array (
@@ -682,6 +692,33 @@ class ComposerStaticInit4af92622a4d8d8eb2861dd2606e3a062
         'CodeIgniter\\Publisher\\ContentReplacer' => __DIR__ . '/../..' . '/system/Publisher/ContentReplacer.php',
         'CodeIgniter\\Publisher\\Exceptions\\PublisherException' => __DIR__ . '/../..' . '/system/Publisher/Exceptions/PublisherException.php',
         'CodeIgniter\\Publisher\\Publisher' => __DIR__ . '/../..' . '/system/Publisher/Publisher.php',
+        'CodeIgniter\\Queue\\BaseJob' => __DIR__ . '/..' . '/codeigniter4/queue/src/BaseJob.php',
+        'CodeIgniter\\Queue\\Commands\\Generators\\JobGenerator' => __DIR__ . '/..' . '/codeigniter4/queue/src/Commands/Generators/JobGenerator.php',
+        'CodeIgniter\\Queue\\Commands\\QueueClear' => __DIR__ . '/..' . '/codeigniter4/queue/src/Commands/QueueClear.php',
+        'CodeIgniter\\Queue\\Commands\\QueueFailed' => __DIR__ . '/..' . '/codeigniter4/queue/src/Commands/QueueFailed.php',
+        'CodeIgniter\\Queue\\Commands\\QueueFlush' => __DIR__ . '/..' . '/codeigniter4/queue/src/Commands/QueueFlush.php',
+        'CodeIgniter\\Queue\\Commands\\QueueForget' => __DIR__ . '/..' . '/codeigniter4/queue/src/Commands/QueueForget.php',
+        'CodeIgniter\\Queue\\Commands\\QueuePublish' => __DIR__ . '/..' . '/codeigniter4/queue/src/Commands/QueuePublish.php',
+        'CodeIgniter\\Queue\\Commands\\QueueRetry' => __DIR__ . '/..' . '/codeigniter4/queue/src/Commands/QueueRetry.php',
+        'CodeIgniter\\Queue\\Commands\\QueueStop' => __DIR__ . '/..' . '/codeigniter4/queue/src/Commands/QueueStop.php',
+        'CodeIgniter\\Queue\\Commands\\QueueWork' => __DIR__ . '/..' . '/codeigniter4/queue/src/Commands/QueueWork.php',
+        'CodeIgniter\\Queue\\Config\\Queue' => __DIR__ . '/..' . '/codeigniter4/queue/src/Config/Queue.php',
+        'CodeIgniter\\Queue\\Config\\Registrar' => __DIR__ . '/..' . '/codeigniter4/queue/src/Config/Registrar.php',
+        'CodeIgniter\\Queue\\Config\\Services' => __DIR__ . '/..' . '/codeigniter4/queue/src/Config/Services.php',
+        'CodeIgniter\\Queue\\Entities\\QueueJob' => __DIR__ . '/..' . '/codeigniter4/queue/src/Entities/QueueJob.php',
+        'CodeIgniter\\Queue\\Entities\\QueueJobFailed' => __DIR__ . '/..' . '/codeigniter4/queue/src/Entities/QueueJobFailed.php',
+        'CodeIgniter\\Queue\\Enums\\Status' => __DIR__ . '/..' . '/codeigniter4/queue/src/Enums/Status.php',
+        'CodeIgniter\\Queue\\Exceptions\\QueueException' => __DIR__ . '/..' . '/codeigniter4/queue/src/Exceptions/QueueException.php',
+        'CodeIgniter\\Queue\\Handlers\\BaseHandler' => __DIR__ . '/..' . '/codeigniter4/queue/src/Handlers/BaseHandler.php',
+        'CodeIgniter\\Queue\\Handlers\\DatabaseHandler' => __DIR__ . '/..' . '/codeigniter4/queue/src/Handlers/DatabaseHandler.php',
+        'CodeIgniter\\Queue\\Handlers\\PredisHandler' => __DIR__ . '/..' . '/codeigniter4/queue/src/Handlers/PredisHandler.php',
+        'CodeIgniter\\Queue\\Handlers\\RedisHandler' => __DIR__ . '/..' . '/codeigniter4/queue/src/Handlers/RedisHandler.php',
+        'CodeIgniter\\Queue\\Interfaces\\JobInterface' => __DIR__ . '/..' . '/codeigniter4/queue/src/Interfaces/JobInterface.php',
+        'CodeIgniter\\Queue\\Interfaces\\QueueInterface' => __DIR__ . '/..' . '/codeigniter4/queue/src/Interfaces/QueueInterface.php',
+        'CodeIgniter\\Queue\\Models\\QueueJobFailedModel' => __DIR__ . '/..' . '/codeigniter4/queue/src/Models/QueueJobFailedModel.php',
+        'CodeIgniter\\Queue\\Models\\QueueJobModel' => __DIR__ . '/..' . '/codeigniter4/queue/src/Models/QueueJobModel.php',
+        'CodeIgniter\\Queue\\Payload' => __DIR__ . '/..' . '/codeigniter4/queue/src/Payload.php',
+        'CodeIgniter\\Queue\\Queue' => __DIR__ . '/..' . '/codeigniter4/queue/src/Queue.php',
         'CodeIgniter\\RESTful\\BaseResource' => __DIR__ . '/../..' . '/system/RESTful/BaseResource.php',
         'CodeIgniter\\RESTful\\ResourceController' => __DIR__ . '/../..' . '/system/RESTful/ResourceController.php',
         'CodeIgniter\\RESTful\\ResourcePresenter' => __DIR__ . '/../..' . '/system/RESTful/ResourcePresenter.php',
@@ -1547,6 +1584,13 @@ class ComposerStaticInit4af92622a4d8d8eb2861dd2606e3a062
         'Nexus\\CsConfig\\Test\\FixerProvider' => __DIR__ . '/..' . '/nexusphp/cs-config/src/Test/FixerProvider.php',
         'Normalizer' => __DIR__ . '/..' . '/symfony/polyfill-intl-normalizer/Resources/stubs/Normalizer.php',
         'Override' => __DIR__ . '/..' . '/symfony/polyfill-php83/Resources/stubs/Override.php',
+        'PHPMailer\\PHPMailer\\DSNConfigurator' => __DIR__ . '/..' . '/phpmailer/phpmailer/src/DSNConfigurator.php',
+        'PHPMailer\\PHPMailer\\Exception' => __DIR__ . '/..' . '/phpmailer/phpmailer/src/Exception.php',
+        'PHPMailer\\PHPMailer\\OAuth' => __DIR__ . '/..' . '/phpmailer/phpmailer/src/OAuth.php',
+        'PHPMailer\\PHPMailer\\OAuthTokenProvider' => __DIR__ . '/..' . '/phpmailer/phpmailer/src/OAuthTokenProvider.php',
+        'PHPMailer\\PHPMailer\\PHPMailer' => __DIR__ . '/..' . '/phpmailer/phpmailer/src/PHPMailer.php',
+        'PHPMailer\\PHPMailer\\POP3' => __DIR__ . '/..' . '/phpmailer/phpmailer/src/POP3.php',
+        'PHPMailer\\PHPMailer\\SMTP' => __DIR__ . '/..' . '/phpmailer/phpmailer/src/SMTP.php',
         'PHPUnit\\Event\\Application\\Finished' => __DIR__ . '/..' . '/phpunit/phpunit/src/Event/Events/Application/Finished.php',
         'PHPUnit\\Event\\Application\\FinishedSubscriber' => __DIR__ . '/..' . '/phpunit/phpunit/src/Event/Events/Application/FinishedSubscriber.php',
         'PHPUnit\\Event\\Application\\Started' => __DIR__ . '/..' . '/phpunit/phpunit/src/Event/Events/Application/Started.php',

@@ -218,7 +218,7 @@ class Services extends BaseService
     }
 
     /**
-     * The Email class allows you to send email via mail, sendmail, SMTP.
+     * The notification class allows you to send email via mail, sendmail, SMTP.
      *
      * @param array|EmailConfig|null $config
      *

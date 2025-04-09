@@ -15,7 +15,8 @@ class DashboardController extends BaseController
 {
     private $announcement;
 
-    public function __construct(){
+    public function __construct()
+    {
         $this->announcement = new Announcement();
     }
 
@@ -92,29 +93,7 @@ class DashboardController extends BaseController
         } else {
             $this->announcement->insert($data);
 
-//            if ($data['ann_view'] == 1) {
-//                $students = new Student();
-//                $emails = $students->getAllStudentEmail();
-//                $failedEmails = [];
-//
-//                foreach ($emails as $email) {
-//                    if (!sendEmails($email, $data['ann_title'], $data['ann_detail'])) {
-//                        log_message('error', 'Failed to send email to: ' . $email);
-//                        $failedEmails[] = $email;
-//                    }
-//                }
-//
-//                if (!empty($failedEmails)) {
-//                    // Handle failed emails - maybe add to a retry queue or notify admin
-//                    log_message('error', 'Failed to send emails to: ' . implode(', ', $failedEmails));
-//                }
-//            } elseif ($data['ann_view'] == 2) {
-//                $svs = new Supervisor();
-//                $emails = $svs->getAllSVEmails();
-//                foreach ($emails as $email) {
-//                    sendEmails($email, $data['ann_title'], $data['ann_detail']);
-//                }
-//            }
+            $this->sendNotification($data['ann_view'], $data);
 
             $response = $this->response->setJSON([
                 'success' => true,
@@ -139,6 +118,84 @@ class DashboardController extends BaseController
         $res = $this->announcement->deleteAnnouncement($id);
         if ($res) {
             return redirect()->back()->with('success', 'Post deleted successfully');
+        }
+    }
+
+    private function sendNotification($ann_view, $data)
+    {
+        $batch_id = getCurrentBatch()['batch_id'];
+        if ($ann_view == 1) {
+            $students = new Student();
+            $allContacts = $students->getAllStudentContact($batch_id);
+            $emails = [];
+            foreach ($allContacts as $contact) {
+                if (isset($contact['stu_email'][0])) {
+                    $emails[] = $contact['stu_email'][0];
+                }
+            }
+            foreach ($emails as $email) {
+                $item = [
+                    'to' => $email,
+                    'message' => $data['ann_title'],
+                    'link' => base_url(),
+                    'view' => "email/dashboard_noti"
+                ];
+                Service('queue')->push("notifications", "notification", $item);
+            }
+
+        } elseif ($data['ann_view'] == 2) {
+            $svs = new Supervisor();
+            $allContacts = $svs->getAllSVContact();
+            $emails = [];
+            foreach ($allContacts as $contact) {
+                if (isset($contact['sv_email'][0])) {
+                    $emails[] = $contact['sv_email'][0];
+                }
+            }
+            foreach ($emails as $email) {
+                $item = [
+                    'to' => $email,
+                    'message' => $data['ann_title'],
+                    'link' => base_url(),
+                    'view' => "email/dashboard_noti"
+                ];
+                Service('queue')->push("notifications", "notification", $item);
+            }
+        }elseif ($ann_view == 3) {
+            $students = new Student();
+            $svs = new Supervisor();
+
+            // Get student contacts
+            $allStuContacts = $students->getAllStudentContact($batch_id);
+            $studentEmails = [];
+            foreach ($allStuContacts as $contact) {
+                if (isset($contact['stu_email'][0])) {
+                    $studentEmails[] = $contact['stu_email'][0];
+                }
+            }
+
+            // Get supervisor contacts
+            $allSVContacts = $svs->getAllSVContact();
+            $supervisorEmails = [];
+            foreach ($allSVContacts as $contact) {
+                if (isset($contact['sv_email'][0])) {
+                    $supervisorEmails[] = $contact['sv_email'][0];
+                }
+            }
+
+            // Combine student and supervisor emails
+            $emails = array_merge($studentEmails, $supervisorEmails);
+
+            // Send notifications to both students and supervisors
+            foreach ($emails as $email) {
+                $item = [
+                    'to' => $email,
+                    'message' => $data['ann_title'],
+                    'link' => base_url(),
+                    'view' => "email/dashboard_noti"
+                ];
+                Service('queue')->push("notifications", "notification", $item);
+            }
         }
     }
 }

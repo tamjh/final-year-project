@@ -88,6 +88,8 @@
       <excludeFolder url="file://$MODULE_DIR$/vendor/phrity/util-errorhandler" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/takielias/codeigniter4-websocket" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/textalk/websocket" />
+      <excludeFolder url="file://$MODULE_DIR$/vendor/codeigniter4/queue" />
+      <excludeFolder url="file://$MODULE_DIR$/vendor/phpmailer/phpmailer" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />

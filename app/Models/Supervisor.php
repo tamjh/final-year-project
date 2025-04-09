@@ -1,8 +1,6 @@
 <?php
 
 namespace App\Models;
-
-use App\Models\UsersModel;
 use CodeIgniter\Model;
 
 class Supervisor extends Model
@@ -33,7 +31,11 @@ class Supervisor extends Model
      */
     public function register($data)
     {
-        return $this->insert($data);
+        $res = $this->insert($data);
+        if($res){
+            return $this->db->insertID();
+        }
+        return false;
     }
 
     /**
@@ -115,6 +117,20 @@ class Supervisor extends Model
         $res = $query->getResult();
 
         return $res;
+    }
+
+    public function getAllSVContact(){
+        $user = new UsersModel();
+        $data = [];
+        $svs =  $this->select('user_id, sv_phone')->findAll();
+
+        foreach ($svs as $sv){
+            $data[] = [
+                'sv_email' => $user->where('user_id', $sv['user_id'])->findColumn('user_email'),
+                'sv_phone' => $sv['sv_phone'],
+            ];
+        }
+        return $data;
     }
 
 

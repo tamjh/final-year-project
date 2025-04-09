@@ -44,6 +44,7 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
         $routes->get('postingWithId/(:num)', 'CoordinatorController\DashboardController::newPost/$1   ', ['as' => 'postingWithId']);
 //          submit post
         $routes->post('posting', [\App\Controllers\CoordinatorController\DashboardController::class, 'submitPost'], ['as' => 'submitPosting']);
+        $routes->get('testingres', [\App\Controllers\CoordinatorController\DashboardController::class, 'testingRes']);
 
         /***************************
          *  student management
@@ -71,6 +72,9 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
         $routes->get('request', [\App\Controllers\CoordinatorController\RequestController::class, 'index'], ['as' => 'request']);
         $routes->post('updateRequestBatch', [\App\Controllers\CoordinatorController\RequestController::class, 'updateRequestBatch'], ['as' => 'updateRequestBatch']);
         $routes->post('changeRequestStatus', [\App\Controllers\CoordinatorController\RequestController::class, 'changeRequestStatus'], ['as' => 'changeRequestStatus']);
+
+
+        $routes->get("testingEmail", [\App\Controllers\CoordinatorController\LecturerController::class, 'testingEmail']);
     });
 
     /**

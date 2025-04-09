@@ -3,6 +3,7 @@
 namespace App\Controllers\CoordinatorController;
 
 use App\Controllers\BaseController;
+use App\Jobs\Notification;
 use App\Models\AcceptedStudent;
 use App\Models\Quota;
 use App\Models\Supervisor;
@@ -49,18 +50,19 @@ class LecturerController extends BaseController
 
 
     public function createSingle(){
-
+        $batch_id = getCurrentBatch()['batch_id'];
         $data = [
             'sv_name' => $this->request->getPost('sv_name'),
             'sv_phone' => $this->request->getPost('sv_phone'),
             'user_email' => $this->request->getPost('sv_email'),
             'dep_id' => $this->request->getPost('sv_department'),
             'sv_office' => $this->request->getPost('sv_office'),
+            'quota_number' => $this->request->getPost('sv_quota')
         ];
 
 //        validation ....
 
-        $temp_pwd = explode(' ', $data['sv_name'])[0];
+        $temp_pwd = explode('@', $data['sv_email'])[0];
         $temp_pwd = strtolower($temp_pwd);
         $temp_pwd = password_hash($temp_pwd, PASSWORD_DEFAULT);
         $userData = [
@@ -77,7 +79,8 @@ class LecturerController extends BaseController
             'sv_office' => $data['sv_office'],
             'department_id' => $data['dep_id'],
         ];
-        $res = $this->supervisor->register($svData);
+        $sv_id = $this->supervisor->register($svData);
+        $res = $this->quota->newSupervisor($sv_id, $batch_id, $data['quota_number']);
         if($res){
             return redirect()->back()->with('success', 'Supervisor created successfully');
         }else{
@@ -135,11 +138,11 @@ class LecturerController extends BaseController
                         'sv_phone' => $row[2],
                         'sv_office' => $row[3],
                         'department_id' => $dep_id,
+                        'qt_total' => $row[5],
                         'user_password' => password_hash(explode('@', strtolower($row[1]))[0], PASSWORD_DEFAULT),
                     ];
                 }
 
-                // Insert batch into the database
                 if ($this->insertBatch($batchData)) {
                     return redirect()->back()->with('success', 'Supervisors created successfully');
                 } else {
@@ -158,7 +161,6 @@ class LecturerController extends BaseController
 
     private function insertBatch(array $batchData)
     {
-        // Prepare batch data for users
         $userData = [];
         foreach ($batchData as $data) {
             $userData[] = [
@@ -168,15 +170,12 @@ class LecturerController extends BaseController
             ];
         }
 
-        // Load UsersModel to insert user data
-
-        // Insert the users in batch and get the inserted user IDs
         $this->usermodel->insertBatch($userData);
 
         // Now prepare the supervisor data
         $svData = [];
+        $batch_id = getCurrentBatch()['batch_id']; // Get current batch ID
         foreach ($batchData as $data) {
-            // Find the corresponding user ID (you may need to modify this logic based on your database)
             $user = $this->usermodel->where('user_email', $data['user_email'])->first();
 
             if ($user) {
@@ -190,8 +189,32 @@ class LecturerController extends BaseController
             }
         }
 
-        // Load Supervisor model and insert supervisor data in batch
-        return $this->supervisor->insertBatch($svData); // Insert supervisors in batch
+        $result = $this->supervisor->insertBatch($svData);
+
+        // After inserting supervisors, set up quotas for each one
+        if ($result) {
+            $quotaData = [];
+            foreach ($batchData as $data) {
+                $user = $this->usermodel->where('user_email', $data['user_email'])->first();
+                if ($user) {
+                    $sv = $this->supervisor->where('user_id', $user['user_id'])->first();
+                    if ($sv) {
+                        $quotaData[] = [
+                            'sv_id' => $sv['sv_id'],
+                            'batch_id' => $batch_id,
+                            'qt_total' => $data['qt_total'],
+                            'qt_used' => 0 // Initialize with 0 used quota
+                        ];
+                    }
+                }
+            }
+
+            if (!empty($quotaData)) {
+                $this->quota->insertBatch($quotaData);
+            }
+        }
+
+        return $result;
     }
 
     public function supervision()
@@ -301,5 +324,8 @@ class LecturerController extends BaseController
             return api_response(500, "Failed to update quota")->setHeader('X-CSRF-TOKEN', $new_csrf_token);
         }
     }
+
+
+
 
 }

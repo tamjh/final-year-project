@@ -25,3 +25,14 @@
     padding: 2px 8px;
     border-radius: 10px;
 }
+
+#empty-stu{
+    margin:auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 90%;
+    border-radius: 20px;
+    border: 1px solid grey;
+    padding-block: 10px;
+}

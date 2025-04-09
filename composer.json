@@ -14,7 +14,9 @@
         "ext-intl": "*",
         "ext-mbstring": "*",
         "cboden/ratchet": "^0.4.4",
+        "codeigniter4/queue": "dev-develop",
         "laminas/laminas-escaper": "^2.13",
+        "phpmailer/phpmailer": "^6.9",
         "phpoffice/phpspreadsheet": "^3.7",
         "psr/log": "^3.0",
         "takielias/codeigniter4-websocket": "^2.0"

@@ -70,8 +70,10 @@
                                 <option value="4">BIP</option>
                                 <option value="5">BIT</option>
                             </select>
+
                             <input type="text" name="sv_office" class="form-control" placeholder="Supervisor Office"
                                    required/>
+                            <input type="number" class="form-control" placeholder="Number of quota for this semester" name="sv_quota" required/>
                             <input type="submit" class="btn btn-primary" style="float: right" value="Submit">
                         </form>
                     </div>

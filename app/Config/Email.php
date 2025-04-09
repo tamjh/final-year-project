@@ -6,8 +6,8 @@ use CodeIgniter\Config\BaseConfig;
 
 class Email extends BaseConfig
 {
-    public string $fromEmail  = '';
-    public string $fromName   = '';
+    public string $fromEmail  = 'tamjinhorngdbb@gmail.com';
+    public string $fromName   = 'Final Year Project Supervisor Selection System';
     public string $recipients = '';
 
     /**
@@ -29,17 +29,17 @@ class Email extends BaseConfig
     /**
      * SMTP Server Hostname
      */
-    public string $SMTPHost = 'smtp-mail.outlook.com';
+    public string $SMTPHost = 'smtp.gmail.com';
 
     /**
      * SMTP Username
      */
-    public string $SMTPUser = 'JinHorng_05@hotmail.com';
+    public string $SMTPUser = 'tamjinhorngdbb@gmail.com';
 
     /**
      * SMTP Password
      */
-    public string $SMTPPass = 'nmfmktqcmlgnnkzw';
+    public string $SMTPPass = 'xdxsxxozqojxnxrm';
 
     /**
      * SMTP Port, original = 25
@@ -91,7 +91,7 @@ class Email extends BaseConfig
     public bool $validate = false;
 
     /**
-     * Email Priority. 1 = highest. 5 = lowest. 3 = normal
+     * notification Priority. 1 = highest. 5 = lowest. 3 = normal
      */
     public int $priority = 3;
 
