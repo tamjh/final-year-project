@@ -26,13 +26,13 @@
     if (!empty($isRequest)) {
         if ($isRequest['app_status'] == 'pending') {
             ?>
-            <div class="alert-design alert-warning">
+            <div class="alert alert-warning">
                 You are request to <?= esc($isRequest['sv_name']) ?>. Please waiting for approval.
             </div>
             <?php
         } else if ($isRequest['app_status'] == 'accepted') {
             ?>
-            <div class="alert-design alert-success">
+            <div class="alert alert-success">
                 You are accepted to <?= esc($isRequest['sv_name']) ?>. Congratulation!
             </div>
             <?php
@@ -49,8 +49,8 @@
                             <a href="<?= route_to('lecturerDetail', $supervisor['sv_id']) ?>" class="lect-link">
                                 <div>
                                     <div class="lect-name"><?= esc($supervisor['sv_name']) ?></div>
-                                    <div class="lect_quota">(<?= esc($supervisor['quota']['qt_total']-$supervisor['quota']['qt_used']) ?>
-                                        / <?= esc($supervisor['quota']['qt_total']) ?>)
+                                    <div class="lect_quota">Available Quota: <?= esc($supervisor['quota']['qt_total']-$supervisor['quota']['qt_used']) ?>
+                                        / <?= esc($supervisor['quota']['qt_total']) ?>
                                     </div>
                                 </div>
                             </a>
@@ -64,7 +64,9 @@
                 <?php endforeach;
             } ?>
         </div>
-        <div class="pagination-controls"></div>
+        <div class="control-class" style="float: right;">
+            <div class="pagination-controls"></div>
+        </div>
     </div>
 
 </div>

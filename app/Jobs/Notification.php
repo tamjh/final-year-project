@@ -12,10 +12,8 @@ class Notification extends BaseJob implements JobInterface
     {
         $data = (array) $this->data;
 
-        // Set default view if not provided
         $view = $data['view'] ?? 'email/default_notification';
 
-        // Prepare data with fallbacks
         $emailData = [
             'ann_title' => $data['message'] ?? 'New Notification',
             'link' => $data['link'] ?? base_url()

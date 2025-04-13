@@ -64,13 +64,13 @@
                     </div>
                 </div>
             <?php } else { ?>
-                <div class="empty-message empty-chatroom">
-                    <p>No chatroom yet!</p>
-                    <p>Accept student to create chatroom!</p>
-                </div>
+
             <?php }
         }else{ ?>
-            <div class="empty-message empty-chatroom">Please find sv first!</div>
+            <div class="empty-chatroom">
+                <p>No chatroom yet!</p>
+                <p>Please find a supervisor first!</p>
+            </div>
         <?php } ?>
     </div>
 

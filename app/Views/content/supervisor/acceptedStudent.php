@@ -47,7 +47,7 @@
                     </div>
                 <?php endforeach;
             } else { ?>
-                <h2 id="empty-stu">No Student</h2>
+                <h2 id="empty-stu">No student for this batch</h2>
             <?php } ?>
         </div>
     </div>
