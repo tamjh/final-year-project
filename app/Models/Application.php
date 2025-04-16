@@ -103,6 +103,10 @@ class Application extends Model
             ->getResultArray();
     }
 
+    public function getApplicationById($app_id){
+        return $this->where('app_id', $app_id)->first();
+    }
+
     /**
      * CREATE
      */

@@ -18,6 +18,7 @@
     <!--    page title for each pages-->
     <link rel="stylesheet" href="<?= base_url('assets/style/shared/pageTitle.css') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/style/shared/alert-flash.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/style/shared/modal.css') ?>">
     <?= $this->renderSection('stylePattern') ?>
     <title><?= $this->renderSection('title') ?></title>
 </head>

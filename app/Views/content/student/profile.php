@@ -24,7 +24,9 @@
             <div class="avatar-area">
                 <?php if (getAvatar() != base_url("assets/image/user_avatar/default_user.jpg")): ?>
                     <form id="deleteAva" action="" data-submit-url="<?= route_to('deleteStudentAvatar') ?>">
-                        <i class="fa-solid fa-circle-xmark avatar-delete-btn"></i>
+                        <div class="avatar-delete-btn">
+                            <i class="fas fa-times"></i> <!-- or fa-xmark -->
+                        </div>
                     </form>
                 <?php endif; ?>
                 <img src="<?= getAvatar(); ?>" alt="">
@@ -92,7 +94,7 @@
                                value="<?= esc($student['cgpa']); ?>"
                                step="0.01"
                                min="0"
-                            <?= $student['cgpa'] ? "" : "placeholder='Please insert your CGPA'" ?>>
+                            <?= $student['cgpa'] ? "" : "placeholder=''" ?>>
                         <label for="user_cgpa">CGPA</label>
                     </div>
                 </div>

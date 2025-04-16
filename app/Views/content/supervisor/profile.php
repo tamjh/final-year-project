@@ -1,7 +1,7 @@
 <?= $this->extend('layout/supervisor_nav') ?>
 
 <?= $this->section('stylePattern') ?>
-<link rel="stylesheet" href="<?= base_url('assets/style/supervisor/profile.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/style/student/profile.css') ?>">
 <link rel="stylesheet" href="<?= base_url('assets/style/shared/alert-flash.css') ?>">
 <link href="
 https://cdn.jsdelivr.net/npm/@toast-ui/editor@3.2.2/dist/toastui-editor.min.css
@@ -29,7 +29,9 @@ https://cdn.jsdelivr.net/npm/@toast-ui/editor@3.2.2/dist/toastui-editor.min.css
         <div class="avatar-area">
             <?php if (getAvatar() != base_url("assets/image/user_avatar/default_user.jpg")): ?>
                 <form id="deleteAva" action="" data-submit-url="<?= route_to('deleteSVAvatar') ?>">
-                    <i class="fa-solid fa-circle-xmark avatar-delete-btn"></i>
+                    <div class="avatar-delete-btn">
+                        <i class="fas fa-times"></i> <!-- or fa-xmark -->
+                    </div>
                 </form>
             <?php endif; ?>
             <img src="<?= getAvatar(); ?>" alt="">
@@ -38,7 +40,7 @@ https://cdn.jsdelivr.net/npm/@toast-ui/editor@3.2.2/dist/toastui-editor.min.css
             Update Avatar
         </button>
     </div>
-    <form id="profileForm" action="<?= route_to("updateSVProfile") ?>" method="post">
+    <form id="profileForm" class="profile_form" action="<?= route_to("updateSVProfile") ?>" method="post">
 
         <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>">
         <div class="title-option">

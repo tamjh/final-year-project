@@ -1,110 +1,233 @@
-.content{
-    margin-top: 70px;
+:root {
+    --primary-color: #3498db;
+    --secondary-color: #2980b9;
+    --success-color: #2ecc71;
+    --danger-color: #e74c3c;
+    --warning-color: #f39c12;
+    --light-color: #f8f9fa;
+    --dark-color: #343a40;
+    --border-radius: 8px;
+    --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --transition-speed: 0.3s;
 }
 
-.top {
-    width: 90%;
-    margin-top: 2vw;
-    margin-left: 3vw;
+.student-detail-container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
 }
 
-.stu-top{
+.student-header {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    gap: 1.5rem;
 }
 
-.stu-top p{
-    font-weight: bold;
+.student-title h1 {
     font-size: 2rem;
+    color: var(--dark-color);
+    margin-bottom: 0.5rem;
 }
 
-.option-btn:last-child {
-    margin-left: 1rem;
-}
-
-.stu-info{
-    margin-top: 3vw;
-    font-size: 1.5vw;
-}
-
-.info-top{
+.student-meta {
     display: flex;
-    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
 }
 
-.info-bottom p{
-    margin-bottom: 1rem;
-}
-
-.capsule{
-    background: grey;
+.department-badge {
+    background-color: var(--primary-color);
     color: white;
-    padding: 10px;
+    padding: 0.4rem 0.8rem;
     border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 500;
 }
 
-.des-content{
-    border: 1px solid black;
-    padding: 10px;
-    border-radius: 1rem;
-    text-align: justify;
+.matric-number {
+    color: #6c757d;
+    font-size: 0.9rem;
 }
 
-#my-pdf {
-    width: 100%;
-    min-height: 500px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    margin-top: 20px;
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn {
+    padding: 0.6rem 1.2rem;
+    border-radius: var(--border-radius);
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all var(--transition-speed);
+    border: none;
+    cursor: pointer;
+}
+
+.btn i {
+    font-size: 1rem;
+}
+
+.btn-accept {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.btn-accept:hover {
+    background-color: #27ae60;
+    transform: translateY(-2px);
+}
+
+.btn-reject {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.btn-reject:hover {
+    background-color: #c0392b;
+    transform: translateY(-2px);
+}
+
+.student-detail-card {
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
     overflow: hidden;
 }
 
-/* Responsive adjustments */
-@media (max-width: 992px) {
-    #my-pdf {
-        min-height: 400px;
-    }
+.detail-section {
+    padding: 1.5rem;
+    border-bottom: 1px solid #eee;
 }
 
-@media (max-width: 769px) {
-    .stu-info{
-        font-size: 1rem;
+.detail-section:last-child {
+    border-bottom: none;
+}
+
+.detail-section h2 {
+    font-size: 1.3rem;
+    color: var(--dark-color);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-label {
+    font-weight: 500;
+    color: #6c757d;
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+}
+
+.info-value {
+    font-size: 1rem;
+    color: var(--dark-color);
+}
+
+.proposal-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.proposal-title, .proposal-description, .proposal-document {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.label {
+    font-weight: 500;
+    color: #6c757d;
+}
+
+.value {
+    font-weight: 500;
+    color: var(--dark-color);
+}
+
+.description-content {
+    padding: 1rem;
+    background-color: var(--light-color);
+    border-radius: var(--border-radius);
+    line-height: 1.6;
+}
+
+.pdf-container {
+    width: 100%;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    border: 1px solid #ddd;
+    margin-top: 1rem;
+}
+
+.pdf-fallback {
+    padding: 2rem;
+    text-align: center;
+    color: #6c757d;
+}
+
+.pdf-fallback i {
+    font-size: 3rem;
+    color: #e74c3c;
+    margin-bottom: 1rem;
+}
+
+.pdf-fallback p {
+    margin-bottom: 1.5rem;
+}
+
+
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .student-header {
+        flex-direction: column;
+        align-items: flex-start;
     }
 
-    #my-pdf {
-        min-height: 300px;
+    .action-buttons {
+        width: 100%;
+        flex-direction: column;
     }
 
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
 
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-width: 576px) {
-    #my-pdf {
-        min-height: 250px;
+    .student-detail-container {
+        padding: 0 1rem;
     }
 
-    .stu-top {
-        flex-direction: column;
-        gap: 15px;
+    .student-title h1 {
+        font-size: 1.5rem;
     }
 
-    .option-btn {
-        display: flex;
-        gap: 10px;
-    }
-}
-
-@media (max-width: 426px) {
-    .info-top{
-        display: block;
-    }
-
-    .stu-top{
-        margin-bottom: 30px;
-        gap: 0;
-    }
-
-    .option-btn:last-child {
-        margin-left: 0;
+    .detail-section {
+        padding: 1rem;
     }
 }

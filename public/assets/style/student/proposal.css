@@ -1,97 +1,169 @@
 html, body {
     margin: 0;
     padding: 0;
-    overflow-x: hidden; /* Prevent horizontal scrolling */
+    overflow-x: hidden;
     height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
 }
 
-.content{
-    margin-top: 70px;
-}
-
-/* Main container styling */
 .top {
-    width: 80%;
-    margin-left: auto;
-    margin-right: auto;
-    overflow: auto; /* Allow vertical scrolling for this container */
+    background: #fff;
+    padding: 40px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+    border-radius: 10px;
+}
+
+.container{
+    max-width: 95%;
+}
+
+label {
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+textarea.form-control,
+input.form-control {
+    border-radius: 8px;
+    font-size: 15px;
+    padding: 10px;
+}
+
+.submit-btn {
+    float: right;
+    padding-inline: 30px;
+    font-weight: 500;
+    border-radius: 8px;
+}
+
+.custom-file-upload {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.custom-file-upload button {
+    padding: 8px 20px;
+    border-radius: 6px;
+}
+
+.custom-file-upload input[type="file"] {
+    display: none;
+}
+
+#file-name {
+    font-style: italic;
+    color: #6c757d;
+}
+
+.proposal-content {
+    margin-top: 80px;
+}
+
+.pdf_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.proposal-display {
+    font-weight: bold;
+    font-size: 18px;
+    margin: 0;
+}
+
+.delete_pdf_btn {
+    border-radius: 6px;
+    font-size: 14px;
+    padding: 6px 18px;
 }
 
 .pdf-container {
     width: 100%;
-    height: 0;
-    padding-bottom: 56.25%; /* 16:9 aspect ratio (change as needed) */
+    height: 1000px; /* Fixed height instead of padding-bottom */
     position: relative;
-    margin: 20px 0;
-    border: 1px solid #ddd;
+    border: 1px solid #ccc;
+    border-radius: 6px;
     overflow: hidden;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.03);
+    margin-bottom: 30px;
 }
 
 #my-pdf {
-    position: absolute;
-    top: 0;
-    left: 0;
     width: 100%;
     height: 100%;
     border: none;
 }
 
-/* Proposal content */
-.proposal-content {
-    margin-top: 100px; /* Adjust spacing above the PDF viewer */
+.modal-content {
+    border-radius: 8px;
+    padding: 20px;
 }
 
-.proposal-display {
-    font-weight: bold;
-    font-size: large;
-    margin-bottom: 10px;
+.modal-header {
+    border-bottom: 1px solid #dee2e6;
 }
 
-/* File upload styling */
-.custom-file-upload {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+.modal-title {
+    font-weight: 600;
 }
 
-.custom-file-upload input[type="file"] {
-    display: none; /* Hide default file input */
+.modal-body {
+    font-size: 16px;
 }
 
-.custom-file-upload button {
-    cursor: pointer;
-}
-
-/* Submit button */
-.submit-btn {
-    float: right;
-}
-
-.pdf_header{
-    margin-bottom: 20px;
-    display: flex;
-    justify-content: space-between;
-}
-
-.delete_pdf_btn{
-    float: right;
+.modal-footer input[type="submit"] {
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-weight: 500;
 }
 
 @media (max-width: 769px) {
-    .content{
-        margin-top: 15px;
+    .top {
+        width: 95%;
+        padding: 20px;
     }
 
     .pdf-container {
-        padding-bottom: 141.42%; /* 1:√2 ratio for mobile */
-    }
-    .top {
-        width: 95%; /* More width for mobile */
+        height: 800px; /* Smaller fixed height for tablets */
     }
 }
 
 @media (max-width: 480px) {
     .pdf-container {
-        padding-bottom: 177.78%; /* 9:16 ratio */
+        height: 600px; /* Even smaller for mobile */
+        margin-bottom: 20px;
+        border-radius: 4px;
+        box-shadow: 0 0 5px rgba(0, 0, 0, 0.03);
+        border-width: 0.5px;
+        border-color: #e0e0e0;
+        background-color: #f9f9f9;
+        overflow-y: auto; /* Allow vertical scrolling */
+        -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+        overscroll-behavior: contain; /* Prevent overscroll glow */
+        position: static; /* Remove positioning for mobile */
+        height: auto; /* Let it grow with content */
+        min-height: 400px; /* Minimum height */
+    }
+
+    #my-pdf {
+        min-height: 400px; /* Ensure PDF has minimum height */
+    }
+
+    .submit-btn {
+        float: none;
+        width: 100%;
+    }
+
+    .custom-file-upload {
+        flex-direction: column;
+        align-items: flex-start;
     }
 }

@@ -1,38 +1,205 @@
-.content{
-    margin-top: 70px;
+:root {
+    --primary-color: #3498db;
+    --secondary-color: #2980b9;
+    --success-color: #2ecc71;
+    --danger-color: #e74c3c;
+    --warning-color: #f39c12;
+    --light-color: #f8f9fa;
+    --dark-color: #343a40;
+    --border-radius: 8px;
+    --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --transition-speed: 0.3s;
 }
 
-.card {
-    border-radius: 15px;
-    overflow: hidden;
-    text-align: center;
-    background: #f8d9a7;
-}
-.card img {
-    border-radius: 50%;
-    width: 100px;
-    height: 100px;
-    margin: 10px auto;
-}
-.remove-btn {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    font-size: 12px;
-    color: white;
-    background-color: #ff6f61;
-    border: none;
-    padding: 2px 8px;
-    border-radius: 10px;
+.supervisor-students-container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
 }
 
-#empty-stu{
-    margin:auto;
+.page-header {
+    margin-bottom: 2rem;
+}
+
+.header-content {
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    justify-content: center;
-    width: 90%;
-    border-radius: 20px;
-    border: 1px solid grey;
-    padding-block: 10px;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.page-title {
+    font-size: 2rem;
+    color: var(--dark-color);
+    margin: 0;
+}
+
+.batch-selector {
+    min-width: 200px;
+}
+
+.form-select {
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius);
+    border: 1px solid #ced4da;
+    background-color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+}
+
+.form-select:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+}
+
+.students-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.student-card {
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    overflow: hidden;
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+    position: relative;
+}
+
+.student-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.card-header {
+    padding: 0.75rem 1rem;
+    text-align: right;
+}
+
+.remove-student-btn {
+    background-color: var(--danger-color);
+    color: white;
+    border: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.remove-student-btn:hover {
+    background-color: #c0392b;
+    transform: translateY(-1px);
+}
+
+.remove-student-btn i {
+    font-size: 0.8rem;
+}
+
+.student-avatar {
+    padding: 1rem;
+    text-align: center;
+}
+
+.profile-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--light-color);
+    box-shadow: var(--box-shadow);
+}
+
+.student-info {
+    padding: 1rem;
+    text-align: center;
+}
+
+.student-name {
+    font-size: 1.25rem;
+    color: var(--dark-color);
+    margin-bottom: 0.75rem;
+}
+
+.student-meta {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.project-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    margin: 0;
+}
+
+.project-title i {
+    color: var(--primary-color);
+    font-size: 1.1rem;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 3rem;
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    margin-top: 2rem;
+}
+
+.empty-state i {
+    font-size: 3rem;
+    color: #bdc3c7;
+    margin-bottom: 1.5rem;
+}
+
+.empty-state h2 {
+    color: var(--dark-color);
+    margin-bottom: 0.5rem;
+}
+
+.empty-state p {
+    color: #6c757d;
+    margin: 0;
+}
+
+
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .batch-selector {
+        width: 100%;
+    }
+
+    .students-grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .supervisor-students-container {
+        padding: 0 1rem;
+    }
+
+    .page-title {
+        font-size: 1.5rem;
+    }
+
+    .student-card {
+        max-width: 100%;
+    }
 }

@@ -4,28 +4,33 @@ $(document).ready(function () {
     $("#rejectModal").modal("show");
   });
 
-  const accept = $(".option-btn .btn-success");
+  const accept = $("#accept-btn");
   const reject = $("#reject-form");
-  const stuid = $(".stu-info #id").val();
-  const arr = [stuid];
-  const url = $(".option-btn").data("submit-url");
+  const stuid = $("#id").val(); // Get from hidden input
+  const appid = $(".student-detail-container").data("app-id");
+  const url = $(".action-buttons").data("submit-url");
 
   accept.on("click", function () {
-    sendResult(url, arr, "accepted");
+    sendResult(url, stuid, appid, "accepted");
   });
 
   reject.on("submit", function (event) {
-    event.preventDefault(); // Stop form from submitting
-
+    event.preventDefault();
     var reason = $("#rejectReason").val().trim();
     if (reason === "") {
       alert("Please provide a reason for rejection.");
       return;
     }
-    sendResult(url, arr, "rejected", reason);
+    sendResult(url, stuid, appid, "rejected", reason);
   });
 
-  function sendResult(url, arr, result, reason = null) {
+  function sendResult(url, stuid, appid, result, reason = null) {
+    const requestData = {
+      result: result,
+      data: [{ app_id: appid, stu_id: stuid }], // Send as array of objects
+      reason: reason,
+    };
+
     $.ajax({
       url: url,
       method: "POST",
@@ -33,11 +38,7 @@ $(document).ready(function () {
       headers: {
         "X-CSRF-TOKEN": $("meta[name='csrf-token']").attr("content"),
       },
-      data: JSON.stringify({
-        result: result,
-        reason: reason,
-        data: arr,
-      }),
+      data: JSON.stringify(requestData),
       success: function () {
         setTimeout(function () {
           window.location.href = "/supervisor/application";
@@ -52,7 +53,8 @@ $(document).ready(function () {
         });
       },
       error: function (xhr, status, error) {
-        $.alert("Action Failed! Please try again.   ", {
+        console.error("Error:", xhr.responseText);
+        $.alert("Action Failed! Please try again.", {
           autoClose: true,
           withTime: true,
           type: "danger",

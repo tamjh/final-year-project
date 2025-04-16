@@ -10,5 +10,5 @@ fileInput.addEventListener("change", function () {
 });
 
 $(".delete_pdf_btn").click(function () {
-  $("#myModal").modal("show"); // Manually show the modal using Bootstrap's JS
+  $("#myModal").modal("show");
 });

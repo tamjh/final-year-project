@@ -66,12 +66,14 @@ class SVApplicationController extends BaseController
 
 
 
-    public function studentDetail($stu_id)
+    public function studentDetail($app_id)
     {
+        $application = $this->application->getApplicationById($app_id);
+        $stu_id = $application['stu_id'];
         $student = $this->student->getStudentByStuID($stu_id);
-
+        $student['app_id'] = $application['app_id'];
         $student['email'] = $this->user->getUser($student['user_id'])['user_email'];
-        $student['proposal'] = $this->proposal->getProposal($stu_id);
+        $student['proposal'] = $this->proposal->getProposal($app_id);
         return view('content/supervisor/undergraduateDetails', ['student' => $student]);
     }
 

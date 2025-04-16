@@ -1,48 +1,53 @@
 $(document).ready(function () {
-  function sendResult(submitUrl, selected, result, reason = null) {
+  // Get the submit URL once when page loads
+  const submitUrl = $(".action-buttons").data("submit-url");
+
+  function sendResult(selected, result, reason = null) {
     $.ajax({
-      url: submitUrl,
+      url: submitUrl, // Use the pre-captured URL
       type: "POST",
       contentType: "application/json",
       headers: {
-        "X-CSRF-TOKEN": $("meta[name='csrf-token']").attr("content"), // ✅ Use latest CSRF token
+        "X-CSRF-TOKEN": $("meta[name='csrf-token']").attr("content"),
       },
       data: JSON.stringify({
         result: result,
-        data: selected, // Now contains both app_id and stu_id
+        data: selected,
         reason: reason,
       }),
       success: function (response, textStatus, jqXHR) {
         console.log("Success:", response);
 
+        // Update CSRF token if needed
         var newCsrfToken = jqXHR.getResponseHeader("X-CSRF-TOKEN");
         if (newCsrfToken) {
           $("meta[name='csrf-token']").attr("content", newCsrfToken);
         }
 
+        // Show success message
         $.alert("Action Successful!", {
+          type: "success",
           autoClose: true,
           withTime: true,
-          type: "success",
           icon: false,
         });
 
-        for (let i = 0; i < response.data.length; i++) {
-          var stu = "#student-" + response.data[i].stu_id; // Access stu_id property
-          $(stu).hide();
-        }
+        // Hide processed applications
+        response.data.forEach((item) => {
+          $(`#student-${item.stu_id}`).hide();
+        });
 
+        // Update quota display if accepted
         if (result === "accepted") {
           const leave = $("#qt_used");
-          var leave_num = parseInt(leave.text()) + selected.length;
-          leave.text(leave_num);
+          leave.text(parseInt(leave.text()) + selected.length);
         }
       },
-      error: function (jqXHR, textStatus, errorThrown) {
+      error: function () {
         $.alert("Failed to process! Please try again.", {
+          type: "danger",
           autoClose: true,
           withTime: true,
-          type: "danger",
           icon: false,
         });
       },
@@ -53,9 +58,12 @@ $(document).ready(function () {
   document.querySelectorAll(".stu-application").forEach((appElement) => {
     let createdAt = appElement.getAttribute("data-created-at");
     let timeDisplay = appElement.querySelector("#time");
-    let rightContainer = appElement.querySelector(".right");
+    let rightContainer = appElement.querySelector(".progress-indicator");
 
-    if (!createdAt || !timeDisplay || !rightContainer) return;
+    if (!createdAt || !timeDisplay || !rightContainer) {
+      console.log("not found");
+      return;
+    }
 
     let createdDate = new Date(createdAt);
     let expirationDate = new Date(
@@ -65,7 +73,6 @@ $(document).ready(function () {
     function updateTimer() {
       let now = new Date();
       let timeDiff = expirationDate - now;
-
       if (timeDiff <= 0) {
         timeDisplay.innerText = "0";
         rightContainer.style.backgroundColor = "hsl(0, 80%, 50%)";
@@ -81,10 +88,7 @@ $(document).ready(function () {
       let hue = (percentageLeft / 100) * 140;
       let color = `hsl(${hue}, 70%, 45%)`;
 
-      rightContainer.style.setProperty(
-        "--progress-width",
-        percentageLeft + "%",
-      );
+      rightContainer.style.setProperty("width", percentageLeft + "%");
 
       setTimeout(updateTimer, 60000); // Update every 60 seconds
     }
@@ -92,8 +96,7 @@ $(document).ready(function () {
     updateTimer();
   });
 
-  function handleSelection(action, event) {
-    event.preventDefault();
+  function handleSelection(action, event, submitUrl) {
     var selected = [];
 
     $(".stu-application input[type='checkbox']:checked").each(function () {
@@ -108,33 +111,79 @@ $(document).ready(function () {
       return;
     }
 
-    const submitUrl = $(".button-group").data("submit-url");
-
     if (action === "rejected") {
-      $("#myModal").modal("show");
+      $("#rejectionModal").modal("show");
 
-      $(".modal-footer input[type='submit']")
-        .off("click")
-        .on("click", function (e) {
+      $("#reject-form")
+        .off("submit")
+        .on("submit", function (e) {
           e.preventDefault();
-          var reason = $(".reason").val().trim();
+          var reason = $("#rejectionReason").val().trim();
           if (reason === "") {
             alert("Please provide a reason for rejection.");
             return;
           }
 
-          $("#myModal").modal("hide");
+          $("#rejectionModal").modal("hide");
           sendResult(submitUrl, selected, action, reason);
         });
     } else {
       sendResult(submitUrl, selected, action);
     }
   }
+
   $("#accept-btn").on("click", function (event) {
-    handleSelection("accepted", event);
+    event.preventDefault(); // Crucial: prevent default form submission
+
+    const selected = getSelectedApplications();
+    if (selected.length === 0) {
+      alert("Please select at least one application.");
+      return;
+    }
+
+    sendResult(selected, "accepted");
   });
 
   $("#reject-btn").on("click", function (event) {
-    handleSelection("rejected", event);
+    event.preventDefault(); // Crucial: prevent default form submission
+
+    const selected = getSelectedApplications();
+    if (selected.length === 0) {
+      alert("Please select at least one application.");
+      return;
+    }
+
+    $("#rejectionModal").modal("show");
+
+    // Handle modal submission
+    $("#reject-form")
+      .off("submit")
+      .on("submit", function (e) {
+        e.preventDefault();
+        const reason = $("#rejectionReason").val().trim();
+
+        if (!reason) {
+          alert("Please provide a reason for rejection.");
+          return;
+        }
+
+        $("#rejectionModal").modal("hide");
+        sendResult(selected, "rejected", reason);
+
+        // Reset form
+        $("#rejectionReason").val("");
+      });
   });
+
+  // Helper function to get selected applications
+  function getSelectedApplications() {
+    const selected = [];
+    $(".stu-application input[type='checkbox']:checked").each(function () {
+      selected.push({
+        app_id: $(this).val(),
+        stu_id: $(this).data("stu-id"),
+      });
+    });
+    return selected;
+  }
 });

@@ -270,7 +270,7 @@ html, body {
 /* Content Area */
 .content-wrapper {
     margin-left: var(--sidebar-width);
-    margin-top: var(--header-height);
+    /*margin-top: var(--header-height);*/
     padding: 25px;
     min-height: calc(100% - var(--header-height));
     transition: margin-left var(--transition-speed);

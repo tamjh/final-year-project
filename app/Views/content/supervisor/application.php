@@ -1,109 +1,123 @@
 <?= $this->extend('layout/supervisor_nav') ?>
 
 <?= $this->section('stylePattern') ?>
-<link rel="stylesheet" href="<?= base_url('assets/style/shared/pageTitle.css') ?>">
-<link rel="stylesheet" href="<?= base_url('assets/style/supervisor/application.css') ?>">
-<link rel="stylesheet" href="<?= base_url('assets/style/shared/alert-flash.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/style/shared/pageTitle.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/style/supervisor/application.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/style/shared/alert-flash.css') ?>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <?= $this->endSection() ?>
 
-
 <?= $this->section('scriptPattern') ?>
-<script src="<?= base_url('assets/script/supervisor/application.js'); ?>"></script>
-<script src="<?= base_url('assets/script/shared/bootstrap-flash-alert.js'); ?>"></script>
+    <script src="<?= base_url('assets/script/supervisor/application.js'); ?>"></script>
+    <script src="<?= base_url('assets/script/shared/bootstrap-flash-alert.js'); ?>"></script>
 <?= $this->endSection() ?>
 
 <?= $this->section('main') ?>
 
-<?= view('shared/page_title', ['title' => 'Application', 'role' => 'Supervisor']) ?>
+    <div class="application-container">
+        <?= view('shared/page_title', ['title' => 'Student Applications', 'role' => 'Supervisor']) ?>
 
-<div class="container">
-    <div class="current">
-        <p>Current Accepted Student: <span id="qt_used"><?= $quota['qt_used'] ?? 0 ?></span>
-            / <?= $quota['qt_total'] ?? 0 ?></p>
-    </div>
-    <?php if (count($application) > 0) {?>
-        <div class="reminder">
-            <p>Please reply student application ASAP, the application will auto rejected after 7 days.</p>
-        </div>
-    <?php } ?>
-
-    <?php if (count($application) > 0) {
-        foreach ($application as $app): ?>
-            <div class="stu-application" id="student-<?= $app['stu_id'] ?>"
-                 data-created-at="<?= $app['app_create_at'] ?>">
-                <div class="left">
-                    <!-- Unique id for each input -->
-                    <input type="checkbox"
-                           value="<?= $app['app_id'] ?>"
-                           data-stu-id="<?= $app['stu_id'] ?>"
-                           id="student-application-approved-<?= $app['stu_id'] ?>">
+        <div class="application-header">
+            <div class="quota-indicator">
+                <div class="quota-progress">
+                    <div class="progress-bar" style="width: <?= ($quota['qt_used']/$quota['qt_total'])*100 ?>%"></div>
                 </div>
-                <div class="right">
-                    <!-- Label for attribute points to the input's id -->
-                    <label for="student-application-approved-<?= $app['stu_id'] ?>">
-                        <div class="stu-inform">
-                            <div class="row">
-                                <div class="col-md-8 col-sm-12 stu-name"><?= $app['student']['stu_name'] ?>
-                                    (<?= getCertainDepartment($app['student']['dep_id']) ?>)
+                <span class="quota-text">Supervision Quota: <?= $quota['qt_used'] ?? 0 ?> of <?= $quota['qt_total'] ?? 0 ?> students</span>
+            </div>
+
+            <?php if (count($application) > 0): ?>
+                <div class="reminder-alert">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <p>Please respond to student applications promptly. Unanswered applications will be automatically rejected after 7 days.</p>
+                </div>
+            <?php endif; ?>
+        </div>
+
+        <div class="application-list">
+            <?php if (count($application) > 0): ?>
+                <?php foreach ($application as $app): ?>
+                    <div class="stu-application" id="student-<?= $app['stu_id'] ?>" data-created-at="<?= $app['app_create_at'] ?>">
+                        <div class="application-card-header">
+                            <div class="student-info">
+                                <h3 class="student-name">
+                                    <?= $app['student']['stu_name'] ?>
+                                    <span class="student-department">(<?= getCertainDepartment($app['student']['dep_id']) ?>)</span>
+                                </h3>
+                                <div class="time-remaining">
+                                    <i class="far fa-clock"></i>
+                                    <span id="time"></span>  hours remaining
                                 </div>
-                                <div class="col-md-4 col-sm-12 stu-name">Leave <span id="time"></span> hours</div>
                             </div>
-                            <div class="row">
-                                <div class="col-md-8 col-sm-12 stu-title">
-                                    <p>Proposed
-                                        Title: <?= $app['proposal']['pro_title'] ?? "Haven't propose any title yet" ?></p>
-                                </div>
-                                <div class="col-md-4 col-sm-12">
-                                    <a href="<?= route_to("studentDetail", $app['stu_id']) ?>" class="btn btn-primary">View
-                                        Details</a>
-                                </div>
+                            <div class="application-actions">
+                                <a href="<?= route_to("studentDetail", $app['app_id']) ?>" class="btn view-details">
+                                    <i class="fas fa-eye"></i> View Details
+                                </a>
                             </div>
                         </div>
-                    </label>
+
+                        <div class="application-card-body">
+                            <div class="proposal-info">
+                                <h4>Proposed Title:</h4>
+                                <p class="proposal-title"><?= $app['proposal']['pro_title'] ?? "No title proposed yet" ?></p>
+                            </div>
+                        </div>
+
+                        <div class="application-card-footer">
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input"
+                                       value="<?= $app['app_id'] ?>"
+                                       data-stu-id="<?= $app['stu_id'] ?>"
+                                       id="student-application-approved-<?= $app['stu_id'] ?>">
+                                <label class="form-check-label" for="student-application-approved-<?= $app['stu_id'] ?>">
+                                    Select for action
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="progress-indicator"></div>
+                    </div>
+                <?php endforeach; ?>
+
+                <div class="action-buttons" data-submit-url="<?= route_to('result') ?>">
+                    <button type="button" class="btn btn-accept" id="accept-btn">
+                        <i class="fas fa-check-circle"></i> Accept Selected
+                    </button>
+                    <button type="button" class="btn btn-reject" id="reject-btn">
+                        <i class="fas fa-times-circle"></i> Reject Selected
+                    </button>
                 </div>
-
-            </div>
-        <?php endforeach; ?>
-    <?php } else {
-        ?>
-        <div class="empty-hint">No application requests found.</div>
-        <?php
-    } ?>
-
-    <?php if (count($application) > 0): ?>
-        <div class="button-group" data-submit-url="<?= route_to("result") ?>">
-            <button class="btn btn-primary" id="accept-btn">Accept</button>
-            <button class="btn btn-danger" id="reject-btn">Reject</button>
-        </div>
-    <?php endif; ?>
-</div>
-
-<div class="modal fade" id="myModal" role="dialog">
-    <div class="modal-dialog">
-        <!-- Modal content-->
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title">Reject student?</h4>
-            </div>
-            <form action="#" id="reject-form" method="post">
-                <!--enable csrf-->
-                <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>">
-                <div class="modal-body">
-                    <p>Please provide a rejected reason.</p>
-                    <!--                    <input type="text" class="reason form-control" name="reason">-->
-                    <textarea name="reason" cols="30" rows="10" class="reason form-control"></textarea>
+            <?php else: ?>
+                <div class="empty-state">
+                    <i class="fas fa-inbox"></i>
+                    <h3>No Applications Found</h3>
+                    <p>You currently have no pending student applications.</p>
                 </div>
-                <div class="modal-footer">
-                    <input type="submit" class="btn btn-success" value="Yes">
-                    <button type="button" class="btn btn-secondary cancel-btn" data-dismiss="modal">Cancel</button>
-                </div>
-
-            </form>
-
-
+            <?php endif; ?>
         </div>
     </div>
-</div>
+
+    <!-- Rejection Modal -->
+    <div class="modal fade" id="rejectionModal" tabindex="-1" role="dialog" aria-labelledby="rejectionModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="rejectionModalLabel">Confirm Rejection</h5>
+                </div>
+                <form id="reject-form">
+                    <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>">
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="rejectionReason">Please provide a reason for rejection:</label><br><br>
+                            <textarea class="form-control" id="rejectionReason" name="reason" rows="4" required></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-danger">Confirm Rejection</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 
 <?= $this->endSection() ?>
-}

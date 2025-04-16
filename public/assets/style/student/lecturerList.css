@@ -24,7 +24,7 @@
 
 /* Lecturer List Container */
 .lec-cont {
-    width: 90%;
+    width: 100%;
     margin-inline: auto;
     min-height: 100px; /* Adjust for responsiveness */
     border: 1px solid grey;

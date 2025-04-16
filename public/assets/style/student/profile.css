@@ -1,146 +1,213 @@
-.content{
-    margin-top: 10vh;
+:root {
+    --primary-color: #4361ee;
+    --primary-hover: #3a56d4;
+    --text-color: #2b2d42;
+    --light-gray: #f8f9fa;
+    --border-color: #e0e0e0;
+    --error-color: #ef233c;
+}
+
+.content {
+    margin-top: 2rem;
+    padding: 0 1rem;
 }
 
 .top {
+    max-width: 900px;
+    margin: 0 auto;
     width: 100%;
-    justify-content: flex-start; /* Aligns items at the top */
-    align-items: center; /* Horizontally centers the content */
-    display: flex;
-    flex-direction: column; /* Stacks the avatar and button vertically */
-    gap: 40px; /* Adds space between avatar and form */
 }
 
+.container{
+    max-width: none !important;
+}
 
+.title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    padding: 0 1rem;
+}
+
+.title-row h1 {
+    margin: 0;
+}
+
+/* Avatar Section */
 .avatar {
     display: flex;
-    flex-direction: column; /* Vertically stacks the image and button */
-    align-items: center; /* Horizontally centers the image and button */
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 2rem;
 }
 
 .avatar-area {
     position: relative;
-    display: inline-block; /* Ensures the image and button are grouped together */
+    margin-bottom: 1.5rem;
+    overflow: visible; /* <-- allow button to overflow */
 }
 
-.avatar-area .avatar-delete-btn {
-    position: absolute;
-    top: 5px; /* Adjust as needed for spacing */
-    right: -15px; /* Adjust as needed for spacing */
-    background-color: rgba(255, 255, 255, 0.8); /* Optional: To make the button more visible */
-    padding: 0px; /* Optional: Add some padding for a better look */
-    border-radius: 50%; /* Optional: Make it circular */
-    cursor: pointer; /* Make it clickable */
-    z-index: 10; /* Ensure it stays above the image */
-    font-size: 16px; /* Adjust the size of the icon */
-    font-size: 30px;
-}
-
-.avatar-area .avatar-delete-btn:hover{
-    color: white;
-    background-color: black;
-}
 
 .avatar img {
-    border-radius: 50%;
     width: 150px;
     height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-.avatar button {
-    margin-top: 10px;
-    width: max-content;
-}
-
-.submit-container {
+.avatar-delete-btn {
+    position: absolute;
+    top: 0;   /* adjust based on your needs */
+    right: 0;
+    background: var(--error-color);
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
     display: flex;
-    justify-content: flex-end;
-    width: 100%; /* Ensures the submit button is aligned to the right edge */
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 0 0 2px white;
+    font-size: 18px;
+    line-height: 1;
+    z-index: 1;
 }
 
 
-.submit_btn {
-    align-self: flex-end;
+
+
+
+.avatar_btn {
+    background: var(--primary-color);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
 }
 
-.profile_form{
-    width: 80%;
+.avatar_btn:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
 }
 
-/* Style for the form container */
+/* Form Styling */
+.profile_form {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.row {
+    margin-bottom: 1rem;
+}
+
 .input-container {
     position: relative;
-    margin-bottom: 20px;  /* Space between input fields */
+    margin-bottom: 1.5rem;
 }
 
-/* Style for the input field */
 .input-container input {
     width: 100%;
-    padding: 10px 10px 10px 10px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 16px;
-    background: transparent;
-    outline: none;
-}
-
-/* Style for the label */
-.input-container label {
-    position: absolute;
-    left: 10px;
-    top: 10px;
-    color: #aaa;
-    font-size: 1vw;
-    transition: all 0.2s ease-out;
-    pointer-events: none;
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.2s ease;
     background: white;
 }
 
-/* When the input is focused, move the label to the top */
-.input-container input:focus + label,
-.input-container input:not(:placeholder-shown) + label {
-    top: -10px;
-    font-size: 14px;
-    color: #007bff; /* Change the color when focused */
+.input-container input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+    outline: none;
 }
 
-/* Style for inputs with content */
-.input-container input:not(:focus):valid + label {
-    top: -10px;
-    font-size: 16px;
-    color: #007bff;
+.input-container input[readonly] {
+    background-color: var(--light-gray);
+    cursor: not-allowed;
+}
+
+.input-container label {
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    color: #6c757d;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    background: white;
+    padding: 0 0.5rem;
+    pointer-events: none;
+}
+
+.input-container input:focus + label,
+.input-container input:not(:placeholder-shown) + label {
+    top: -0.5rem;
+    font-size: 0.875rem;
+    color: var(--primary-color);
 }
 
 .profile_form input[type="submit"] {
-    float: right;
-    margin-top: 20px;
-    margin-bottom: 20px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.75rem 2rem;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    margin-top: 1rem;
 }
 
-.title-row{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+.profile_form input[type="submit"]:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
 }
 
-#changePwd{
-    margin-right: 10px;
-    width: fit-content;
-    height: fit-content;
+/* Modal Styling */
+
+
+.avatar_file {
+    width: 100%;
+    padding: 1rem;
+    border: 1px dashed var(--border-color);
+    border-radius: 8px;
+    text-align: center;
 }
 
-@media (max-width: 1025px){
-    .profile_form{
-        width: fit-content;
+/* Responsive Design */
+@media (max-width: 768px) {
+    .title-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .profile_form {
+        padding: 1.5rem;
+    }
+
+    .input-container label {
+        font-size: 0.875rem;
     }
 }
 
-@media (max-width: 768px){
-    .input-container input:not(:focus):valid + label {
-        font-size: 15px;
+@media (max-width: 576px) {
+    .avatar img {
+        width: 120px;
+        height: 120px;
     }
 
-    .content{
-        margin-top: 20px;
+    .profile_form {
+        padding: 1.25rem;
+    }
+
+    .modal-body {
+        padding: 1.5rem;
     }
 }

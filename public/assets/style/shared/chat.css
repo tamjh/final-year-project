@@ -1,23 +1,48 @@
-/* Base Styles */
+:root {
+    --header-height: 60px; /* Must match your actual nav height */
+    --chat-primary-color: #2196f3;
+    --chat-bg-color: #f8f9fa;
+    --chat-border-color: #dee2e6;
+}
+
+/* Reset and base styles */
 html, body {
     height: 100%;
     margin: 0;
     padding: 0;
-    overflow-y: scroll;
     font-family: Arial, sans-serif;
+    overflow-y: hidden;
+
 }
 
-.content{
-    overflow: hidden !important;
-    margin-top: 70px;
+.content-wrapper{
+    width: -webkit-fill-available;
+    position: absolute;
+    top: var(--header-height);
+}
+
+.content {
+    height: calc(100vh - var(--header-height));
+    margin-top: var(--header-height);
+    padding: 0;
+    overflow: hidden;
+}
+
+.content {
+    height: calc(100vh - var(--header-height));
+    margin-top: var(--header-height);
+}
+
+.content-wrapper{
+
+    padding: 0px !important;
 }
 
 /* Base Styles */
 .chatting-container {
     display: flex;
-    height: calc(100vh - 60px);
-    background: #fff;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    height: 100%;
+    background: var(--chat-bg-color);
 }
 
 .chat-list {
@@ -44,6 +69,7 @@ html, body {
     border-radius: 20px;
     font-size: 14px;
     outline: none;
+    margin-left: 10px;
 }
 
 .search i {

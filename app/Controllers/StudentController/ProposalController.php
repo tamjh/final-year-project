@@ -34,16 +34,13 @@ class ProposalController extends BaseController
     public function submitProposal()
     {
         $stu_id = $this->student->getStudentByUserId(user_id())['stu_id'];
-        //拿到proposal file
         $file = $this->request->getFile('pro_filePath');
 
-        // 创建data
         $data = [
             'pro_title' => $this->request->getPost('pro_title'),
             'pro_description' => $this->request->getPost('pro_description'),
         ];
 
-        //如果有file
         if ($file && $file->isValid() && !$file->hasMoved()) {
             if($file->getExtension() != 'pdf'){
                 return redirect()->back()->with('errors', 'Please upload a PDF file');
@@ -66,7 +63,6 @@ class ProposalController extends BaseController
             }
         }
 
-        // 提交且成功
         if ($this->proposal->submitProposal($stu_id, $data)) {
             if (isset($fileName)) {
                 $file->move(FCPATH . 'assets/pdf/', $fileName);
@@ -80,15 +76,14 @@ class ProposalController extends BaseController
 
     public function deleteProposal()
     {
-        helper('auth_helper');
-        $stu_id = user_id();
-
+        $user_id = user_id();
+        $stu_id = $this->student->getStudentByUserId(user_id())['stu_id'];
         $res = $this->proposal->deleteProposal($stu_id);
         if ($res) {
             $fileName = "user_" . $stu_id . "_proposal.pdf";
             $oldPath = FCPATH . 'assets/pdf/' . $fileName;
             if (file_exists($oldPath)) {
-                unlink($oldPath);
+                 unlink($oldPath);
             }
             return redirect()->to('student/proposal')->with('success', 'Proposal deleted successfully');
         } else {
