@@ -5,6 +5,82 @@ $(document).on("click", ".remove-student-btn", function () {
   $("#removeStudentModal").data("stu_id", id);
 });
 
+$("select[name='selection_batch']").on("change", function () {
+  loadAcceptedStudent($(this).val());
+});
+
+function loadAcceptedStudent(batchId) {
+  const url = "updateStu";
+  const data = {
+    batch_id: batchId,
+  };
+
+  requesting(
+    url,
+    "post",
+    data,
+    (response) => {
+      console.log(response.data);
+      // Clear existing content
+      $(".students-grid-container").empty();
+
+      // If no data, show empty state
+      if (!response.data || response.data.length === 0) {
+        $(".students-grid-container").html(`
+          <div class="empty-state">
+            <i class="fas fa-user-graduate"></i>
+            <h2>No Students in This Batch</h2>
+            <p>You currently have no students assigned for the selected academic year.</p>
+          </div>
+        `);
+        return;
+      }
+
+      // Create container and grid
+      const $container = $('<div class="students-grid-container"></div>');
+      const $grid = $('<div class="students-grid"></div>');
+      $container.append($grid);
+
+      // Add student cards
+      response.data.forEach((student) => {
+        const projectTitle = student.pro_title || "No title yet";
+        const cardHtml = `
+          <div class="student-card">
+            <div class="card-header">
+              <button class="remove-student-btn" data-id="${student.stu_id}">
+                <i class="fas fa-user-minus"></i> Remove
+              </button>
+            </div>
+            <div class="student-avatar">
+              <img src="${student.avatar_url}"
+                   alt="${student.stu_name}'s profile picture"
+                   class="profile-image">
+            </div>
+            <div class="student-info">
+              <h3 class="student-name">${student.stu_name}</h3>
+              <div class="student-meta">
+                <p class="project-title">
+                  <i class="fas fa-file-alt"></i>
+                  <span>${projectTitle}</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        `;
+        $grid.append(cardHtml);
+      });
+
+      // Add the container to the DOM
+      $(".students-grid-container").replaceWith($container);
+    },
+    () => {
+      showAlert("Error", "Failed to load students", "danger");
+    },
+    (xhr) =>
+      showAlert("Error", `An error occurred: ${xhr.responseText}`, "error"),
+  );
+}
+
 $("form").submit(function (event) {
   event.preventDefault();
   let selectBatch = $('select[name="selection_batch"]').val();

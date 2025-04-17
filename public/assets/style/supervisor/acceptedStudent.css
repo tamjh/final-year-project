@@ -147,6 +147,14 @@
     font-size: 1.1rem;
 }
 
+.project-title span{
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 1; /* number of lines to show */
+    line-clamp: 1;
+    -webkit-box-orient: vertical;
+}
+
 .empty-state {
     text-align: center;
     padding: 3rem;

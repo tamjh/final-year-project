@@ -17,7 +17,7 @@ $(document).ready(function () {
       }),
       success: function (response, textStatus, jqXHR) {
         console.log("Success:", response);
-
+        updateApplicationBadge();
         // Update CSRF token if needed
         var newCsrfToken = jqXHR.getResponseHeader("X-CSRF-TOKEN");
         if (newCsrfToken) {
@@ -61,7 +61,7 @@ $(document).ready(function () {
     let rightContainer = appElement.querySelector(".progress-indicator");
 
     if (!createdAt || !timeDisplay || !rightContainer) {
-      console.log("not found");
+      console.log("Required elements not found, skipping timer");
       return;
     }
 

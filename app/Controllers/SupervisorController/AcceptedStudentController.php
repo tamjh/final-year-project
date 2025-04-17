@@ -26,4 +26,23 @@ class AcceptedStudentController extends BaseController
         return view('content/supervisor/acceptedStudent', ['students' => $allStudents]);
     }
 
+    public function updateStudent(){
+        $newCsrfToken = csrf_hash();
+        $data = $this->request->getJSON(true);
+        $batch = $data['batch_id'];
+        $uid = user_id();
+        $sv_id = $this->sv->SVProfileByUserId($uid)['sv_id'];
+
+        $allStudents = $this->acc->getAllStudents($sv_id, (int)$batch);
+
+        // Use reference (&) to modify the original array elements
+        foreach($allStudents as &$student) {
+            $student['avatar_url'] = getAvatar($student['user_id'] ?? '', 'student');
+        }
+        // Always unset the reference after the loop
+        unset($student);
+
+        return api_response(200, 'success', $allStudents)->setHeader('X-CSRF-TOKEN', $newCsrfToken);
+    }
+
 }

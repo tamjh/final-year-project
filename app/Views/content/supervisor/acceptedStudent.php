@@ -21,6 +21,7 @@
                             <option value="<?= $batch['batch_id'] ?>">
                                 <?= $batch['start_year'] . '/' . $batch['end_year'] ?>
                             </option>
+                            <option value="2">2025/2026</option>
                         <?php endforeach; ?>
                     </select>
                 </div>

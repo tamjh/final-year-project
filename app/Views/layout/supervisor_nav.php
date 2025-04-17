@@ -50,7 +50,7 @@
             <a href="<?= route_to('applicationList') ?>" class="mobile-nav-item">
                 <i class="fas fa-file-alt"></i>
                 <span>Applications</span>
-                <span class="badge">5</span>
+                <span class="badge badge-application">5</span>
             </a>
             <a href="<?= route_to("acceptedStudentList") ?>" class="mobile-nav-item">
                 <i class="fas fa-user-graduate"></i>
@@ -90,7 +90,6 @@
                 <a href="<?= route_to('applicationList') ?>" class="menu-link">
                     <i class="fas fa-file-alt"></i>
                     <span>Applications</span>
-                    <span class="badge">5</span>
                 </a>
             </li>
 
@@ -105,7 +104,6 @@
                 <a href="<?= route_to("sv_chat") ?>" class="menu-link">
                     <i class="fas fa-comments"></i>
                     <span>Chat</span>
-                    <span class="badge">2</span>
                 </a>
             </li>
         </ul>

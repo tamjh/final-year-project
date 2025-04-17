@@ -90,7 +90,6 @@
                 <a href="<?= route_to('proposal') ?>" class="menu-link">
                     <i class="fas fa-file-alt"></i>
                     <span>Proposal</span>
-                    <span class="badge">1</span>
                 </a>
             </li>
 
@@ -105,7 +104,6 @@
                 <a href="<?= route_to('stu_chat') ?>" class="menu-link">
                     <i class="fas fa-comments"></i>
                     <span>Chat</span>
-                    <span class="badge">3</span>
                 </a>
             </li>
         </ul>

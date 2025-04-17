@@ -164,6 +164,7 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
          */
         $routes->get('accepted', [\App\Controllers\SupervisorController\AcceptedStudentController::class, 'index'], ['as' => 'acceptedStudentList']);
         $routes->post('remove', [\App\Controllers\SupervisorController\SVApplicationController::class, 'removeStudent'], ['as' => 'removeStudent']);
+        $routes->post('updateStu', [\App\Controllers\SupervisorController\AcceptedStudentController::class, 'updateStudent'], ['as' => 'updateStudent']);
 
         /********************************
          *  Chat
