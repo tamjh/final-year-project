@@ -26,11 +26,6 @@
                 <div class="user-profile">
                     <img src="<?= getAvatar() ?>" class="user-avatar" alt="User Avatar">
                     <span class="user-name"><?= user()->name ?? 'User' ?></span>
-                    <div class="user-dropdown">
-                        <a href="<?= route_to('profile') ?>"><i class="fas fa-user"></i> My Profile</a>
-                        <a href="<?= route_to('settings') ?>"><i class="fas fa-cog"></i> Settings</a>
-                        <a href="<?= route_to('logout') ?>"><i class="fas fa-sign-out-alt"></i> Logout</a>
-                    </div>
                 </div>
             </div>
         </div>
@@ -59,6 +54,11 @@
             <a href="<?= route_to("supervision") ?>" class="mobile-nav-item">
                 <i class="fas fa-project-diagram"></i>
                 <span>Supervision</span>
+            </a>
+
+            <a href="<?= route_to("control") ?>" class="mobile-nav-item">
+                <i class="fas fa-project-diagram"></i>
+                <span>System Control</span>
             </a>
         </div>
     </div>
@@ -104,6 +104,13 @@
                 <a href="<?= route_to("supervision") ?>" class="menu-link">
                     <i class="fas fa-project-diagram"></i>
                     <span>Supervision</span>
+                </a>
+            </li>
+
+            <li class="menu-item">
+                <a href="<?= route_to("control") ?>" class="menu-link">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>System Control</span>
                 </a>
             </li>
         </ul>

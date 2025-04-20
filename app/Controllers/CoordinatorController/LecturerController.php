@@ -31,6 +31,7 @@ class LecturerController extends BaseController
             $userDetails = $this->usermodel->getUser($supervisor['user_id']);
             $quota1 = $this->quota->getQuota($supervisor['sv_id'], getCurrentBatch()['batch_id']);
 
+
             // Merge supervisor details with user email
             $supervisors[] = [
 //                'user_id' => $supervisor['user_id'],
@@ -70,7 +71,7 @@ class LecturerController extends BaseController
             'role_id' => 3,
             'user_password' => $temp_pwd
         ];
-        $uid = $this->usermodel->registerSV($userData);
+        $uid = $this->usermodel->registerPerson($userData);
 
         $svData = [
             'user_id' => $uid,
@@ -325,7 +326,14 @@ class LecturerController extends BaseController
         }
     }
 
-
+    public function testingJson(){
+        $value = getRegistrationLimit();
+        $period = checkRegistrationPeriod();
+        $start = $period['start'];
+        $end = $period['end'];
+        var_dump("Registration limit: $value, Start period: $start, End period: $end");
+        exit();
+    }
 
 
 }

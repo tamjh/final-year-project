@@ -83,7 +83,7 @@ allStudentTable = $("#all-student-id").DataTable({
       select.append('<option value="' + course + '">' + course + "</option>");
     });
   },
-  columnDefs: [{ targets: [4, 5], orderable: false }],
+  columnDefs: [{ targets: [4], orderable: false }],
 });
 
 // Apply styling to DataTables elements
@@ -424,3 +424,25 @@ function reinitializeCourseFilter() {
       });
   });
 }
+
+$("#new-btn").click(function () {
+  $("#myModal").modal("show");
+});
+
+$(".cancel-btn").click(function () {
+  $("#myModal").modal("hide");
+});
+
+$("#single-stu").click(function () {
+  $(".form-single").show();
+  $(".form-multi").hide();
+});
+
+$("#multi-stu").click(() => {
+  $(".form-single").hide();
+  $(".form-multi").show();
+});
+
+$("#batch-btn").click(() => {
+  $("#batchModel").modal("show");
+});

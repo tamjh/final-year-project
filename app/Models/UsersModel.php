@@ -50,7 +50,7 @@ class UsersModel extends Model
         }
     }
 
-    public function registerSV($data) {
+    public function registerPerson($data) {
         $res = $this->insert($data); // Perform the insert operation
         if ($res) {
             return $this->db->insertID(); // Return the primary key (insert ID)

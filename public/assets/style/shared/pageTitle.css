@@ -1,31 +1,91 @@
-.page-title h1{
-    font-family: "Itim", cursive;
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #7f8c8d;
+    --text-dark: #2c3e50;
+    --text-light: #95a5a6;
+    --spacing-unit: 1rem;
+}
+
+.page-title {
+    display: flex;
+    flex-direction: column;
+    margin: 3rem 0 1.5rem 3rem;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.page-title::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 4px;
+    background: var(--primary-color);
+    border-radius: 2px;
+}
+
+.page-title h1 {
+    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 600;
+    font-size: 2.25rem;
+    color: var(--text-dark);
+    margin: 0;
+    line-height: 1.25;
+    letter-spacing: -0.25px;
+}
+
+.page-title p {
+    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
     font-weight: 400;
-    font-style: normal;
-    font-size: 50px;
+    font-size: 1.25rem;
+    color: var(--secondary-color);
+    margin: 0.5rem 0 0 0;
+    line-height: 1.4;
+    letter-spacing: 0.25px;
 }
 
-.page-title p{
-    font-family: "Itim", cursive;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 30px;
-}
-
-.page-title{
-    margin-top: 3vw;
-    margin-left: 3vw;
-    margin-bottom: 1vw;
-}
-
-
-
-@media (max-width: 376px){
-    .page-title h1{
-        font-size:30px !important;
+@media (max-width: 1024px) {
+    .page-title {
+        margin-left: 2rem;
     }
 
-    .page-title p{
-        font-size:20px !important;
+    .page-title h1 {
+        font-size: 2rem;
+    }
+
+    .page-title p {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-title {
+        margin: 1.5rem 0 1rem 1.5rem;
+        padding-left: 1rem;
+    }
+
+    .page-title h1 {
+        font-size: 1.75rem;
+    }
+
+    .page-title p {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-title {
+        margin: 1.25rem 0 0.75rem 1rem;
+    }
+
+    .page-title h1 {
+        font-size: 1.5rem;
+        letter-spacing: -0.1px;
+    }
+
+    .page-title p {
+        font-size: 0.9rem;
+        margin-top: 0.25rem;
     }
 }

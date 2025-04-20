@@ -53,6 +53,9 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
         $routes->get('undergraduate_list', [\App\Controllers\CoordinatorController\undergraduateController::class, 'index'], ['as' => 'undergraduateList']);
         $routes->post('updateUndergraduateList', [\App\Controllers\CoordinatorController\undergraduateController::class, 'updateUndergraduateList'], ['as' => 'updateUndergraduateList']);
         $routes->post('changeDepartment', [\App\Controllers\CoordinatorController\undergraduateController::class, 'changeDepartment'], ['as' => 'changeDepartment']);
+        $routes->post('create_single', [\App\Controllers\CoordinatorController\undergraduateController::class, 'createSingle'], ['as' => 'createStuSingle']);
+        $routes->post('create_batch', [\App\Controllers\CoordinatorController\undergraduateController::class, 'createBatch'], ['as' => 'createStuBatch']);
+        $routes->post('new_batch', [\App\Controllers\CoordinatorController\undergraduateController::class, 'createNewBatch'], ['as' => 'newBatch']);
 
         /***************************
          *  supervisor management
@@ -73,8 +76,14 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
         $routes->post('updateRequestBatch', [\App\Controllers\CoordinatorController\RequestController::class, 'updateRequestBatch'], ['as' => 'updateRequestBatch']);
         $routes->post('changeRequestStatus', [\App\Controllers\CoordinatorController\RequestController::class, 'changeRequestStatus'], ['as' => 'changeRequestStatus']);
 
+        /**
+         * Control
+         */
+        $routes->get('control', [\App\Controllers\CoordinatorController\SystemController::class, 'index'], ['as' => 'control']);
+        $routes->post('update', [\App\Controllers\CoordinatorController\SystemController::class, 'updateToggle'], ['as' => 'update']);
+        $routes->post('updateDate', [\App\Controllers\CoordinatorController\SystemController::class, 'updateDate'], ['as' => 'updateDate']);
 
-        $routes->get("testingEmail", [\App\Controllers\CoordinatorController\LecturerController::class, 'testingEmail']);
+        $routes->get("testingJson", [\App\Controllers\CoordinatorController\LecturerController::class, 'testingJson']);
     });
 
     /**

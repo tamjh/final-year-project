@@ -95,10 +95,7 @@
                     </div>
 
                 </div>
-                <div class="modal-footer">
-                    <!--                    <input type="submit" class="btn btn-primary" value="Delete">-->
-                    <button type="button" class="btn btn-secondary cancel-btn" data-dismiss="modal">Cancel</button>
-                </div>
+
             </div>
         </div>
     </div>

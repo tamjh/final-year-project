@@ -7,7 +7,15 @@
 
 <?= $this->section('main') ?>
 
-<?= view('shared/page_title', ['title' => 'Student List']) ?>
+    <div class="header">
+        <?= view('shared/page_title', ['title' => 'Student List']) ?>
+        <div class="new-group">
+            <button class="btn btn-primary" id="new-btn">Add New Student</button>
+<!--            <button class="btn btn-primary" id="batch-btn">Create New Batch</button>-->
+        </div>
+    </div>
+
+<?= view("shared/msg") ?>
 
     <div class="student-list-container">
         <div class="container">
@@ -55,10 +63,9 @@
                     Selection batch:
                     <select name="selection_batch">
                         <?php foreach (getAllBatches() as $batch): ?>
-                            <option value="<?php echo $batch['batch_id']; ?>">
+                            <option value="<?php echo $batch['batch_id']; ?>" selected="<?= getCurrentBatch()['batch_id'] == $batch['batch_id'] ?>">
                                 <?php echo $batch['start_year'] . '/' . $batch['end_year']; ?>
                             </option>
-                            <option value="2">2</option>
                         <?php endforeach; ?>
                     </select>
                 </div>
@@ -70,7 +77,6 @@
                         <th>Phone</th>
                         <th>Email</th>
                         <th>Course</th>
-                        <th>Action</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -92,9 +98,6 @@
                                         <?php endforeach; ?>
                                     </select>
                                 </td>
-                                <td class="action-grp">
-                                    <button class="btn btn-danger" data-stu-id="<?= $student['stu_id'] ?>">X</button>
-                                </td>
                             </tr>
                         <?php endforeach;
                     } ?>
@@ -105,6 +108,96 @@
         </div>
     </div>
 
+    <div class="modal fade" id="myModal" role="dialog">
+        <div class="modal-dialog">
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">Add new student?</h4>
+                </div>
+                <div class="modal-body" style="text-align: center">
+                    <button class="btn btn-primary" id="single-stu">Insert One Student</button>
+                    <button class="btn btn-primary" id="multi-stu">Insert Batch of Student</button>
+
+                    <div class="form-single">
+                        <form action="<?= route_to("createStuSingle") ?>" method="post">
+                            <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>">
+
+                            <input type="text" name="stu_name" class="form-control" placeholder="Student Name"
+                                   required/>
+                            <input type="text" name="stu_matric" class="form-control" placeholder="Student Matric"
+                                   required/>
+                            <input type="email" name="stu_email" class="form-control" placeholder="Student Email"
+                                   required/>
+                            <input type="text" name="stu_phone" class="form-control" placeholder="Student Phone"
+                                   required/>
+                            <select name="stu_department" class="form-select" id="stu_department">
+                                <option value="1">BIS</option>
+                                <option value="2">BIM</option>
+                                <option value="3">BIW</option>
+                                <option value="4">BIP</option>
+                                <option value="5">BIT</option>
+                            </select>
+
+                            <input type="submit" class="btn btn-primary" style="float: right" value="Submit">
+                        </form>
+                    </div>
+
+                    <div class="form-multi">
+                        <form action="<?= route_to("createStuBatch") ?>" method="post" enctype="multipart/form-data">
+                            <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>">
+
+                            <p class="form-description">Upload an Excel file containing supervisor records.</p>
+                            <p class="template-info">
+                                Excel Template:
+                                <a href="<?= base_url('assets/library/stu_register_template.xlsx') ?>"
+                                   class="template-link"
+                                   download>Download Template</a>
+                            </p>
+                            <label for="stu_file" class="file-label">Choose Excel File:</label>
+                            <input type="file" name="stu_file" id="stu_file" class="form-control" accept=".xls, .xlsx"/>
+                            <button type="submit" class="btn btn-primary">Upload File</button>
+                        </form>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="batchModel" role="dialog">
+        <div class="modal-dialog">
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">Create new batch?</h4>
+                </div>
+                <div class="modal-body">
+                    <?php
+                    $next_start = getCurrentBatch()['start_year'] + 1;
+                    $next_end = getCurrentBatch()['end_year'] + 1;
+                    ?>
+                    <h5>Confirm start a new batch?</h5>
+                    <h6>Batch: (<?= $next_start ?> / <?= $next_end ?>)</h6>
+
+                    <div class="reminder" style="color: red; text-align: center">
+                        <p>This step cannot be rollback! The new register student will auto assign to this batch</p>
+                    </div>
+
+                    <form action="<?= route_to("newBatch") ?>" method="post">
+                        <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>">
+                        <label for="quota-total" class="form-label">Please provide initial available quota for all supervisor</label><br>
+                        <input type="number" name="quota_total" id="quota-total" min="1" class="form-control" placeholder="Quota" required>
+                        <input type="submit" class="btn btn-primary" style="float: right" value="Submit">
+                    </form>
+
+
+                </div>
+
+            </div>
+        </div>
+    </div>
 
 <?= $this->endSection() ?>
 

@@ -3,16 +3,22 @@
 namespace App\Controllers\CoordinatorController;
 
 use App\Controllers\BaseController;
+use App\Models\Batch;
+use App\Models\Quota;
 use App\Models\Student;
+use App\Models\Supervisor;
 use App\Models\UsersModel;
 
 class undergraduateController extends BaseController
 {
-    private $student, $userModel;
+    private $student, $userModel, $batch, $sv, $quota;
 
     public function __construct(){
         $this->student = new Student();
         $this->userModel = new UsersModel();
+        $this->batch = new Batch();
+        $this->sv = new Supervisor();
+        $this->quota = new Quota();
     }
 
     public function index()
@@ -97,4 +103,179 @@ class undergraduateController extends BaseController
             return api_response(500, "Update Failed")->setHeader('X-CSRF-TOKEN', $newCsrfToken);
         }
     }
+
+    public function createSingle(){
+        $batch_id = getCurrentBatch()['batch_id'];
+        $name = $this->request->getPost('stu_name');
+        $matric = $this->request->getPost('stu_matric');
+        $email = $this->request->getPost('stu_email');
+        $phone = $this->request->getPost('stu_phone');
+        $dep_id = $this->request->getPost('stu_department');
+
+        $userData = [
+          'user_email' => $email,
+          'role_id' => 2,
+          'user_password' => password_hash($matric, PASSWORD_DEFAULT),
+        ];
+
+        $user_id = $this->userModel->registerPerson($userData);
+
+        $studentData = [
+            'user_id' => $user_id,
+            'stu_name' => $name,
+            'stu_matric' => $matric,
+            'stu_phone' => $phone,
+            'batch_id' => $batch_id,
+            'dep_id' => $dep_id,
+        ];
+
+        $res = $this->student->register($studentData);
+        if($res){
+            return redirect()->back()->with('success', 'Supervisor created successfully');
+        }else{
+            return redirect()->back()->with('errors', 'Failed to create supervisor');
+        }
+    }
+
+    public function createBatch(){
+        $file = $this->request->getFile('stu_file');
+        // Validate the uploaded file
+        if ($file->isValid() && !$file->hasMoved()) {
+            // Get the file path to read from
+            $filePath = $file->getTempName();
+
+            try {
+                // Use IOFactory to automatically detect the file type and load it
+                $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($filePath);
+
+                // Get active sheet and convert to array
+                $sheet = $spreadsheet->getActiveSheet();
+                $data = $sheet->toArray();
+
+                $batchData = [];
+
+                // Adjust the loop to start from row 4 (index 3, because arrays are 0-indexed)
+                for ($i = 3; $i < count($data); $i++) {
+                    $row = $data[$i];
+
+                    // Check if the row has enough data (you can customize this based on your data structure)
+                    if (count($row) < 5) {
+                        continue; // Skip rows that don't have enough data
+                    }
+
+                    $dep_id = 0;
+                    // Set department id based on the 5th column (index 4)
+                    if ($row[4] == 'BIS') {
+                        $dep_id = 1;
+                    } elseif ($row[4] == 'BIM') {
+                        $dep_id = 2;
+                    } elseif ($row[4] == 'BIW') {
+                        $dep_id = 3;
+                    } elseif ($row[4] == 'BIP') {
+                        $dep_id = 4;
+                    } elseif ($row[4] == 'BIT') {
+                        $dep_id = 5;
+                    } else {
+                        return redirect()->back()->with('errors', 'Invalid department in file format');
+                    }
+
+                    $batchData[] = [
+                        'stu_name' => $row[0],
+                        'user_email' => $row[1],
+                        'stu_phone' => $row[2],
+                        'stu_matric' => $row[3],
+                        'department_id' => $dep_id,
+                        'user_password' => password_hash($row[3], PASSWORD_DEFAULT),
+                    ];
+                }
+
+                if ($this->insertBatch($batchData)) {
+                    return redirect()->back()->with('success', 'Supervisors created successfully');
+                } else {
+                    return redirect()->back()->with('errors', 'Failed to create supervisors');
+                }
+
+            } catch (\PhpOffice\PhpSpreadsheet\Reader\Exception $e) {
+                return redirect()->back()->with('errors', 'Failed to load file: ' . $e->getMessage());
+            }
+        } else {
+            return redirect()->back()->with('errors', 'No file uploaded or file is invalid');
+        }
+    }
+
+    public function createNewBatch(){
+        $currentBatch = getCurrentBatch();
+        $start_year = $currentBatch['start_year'] + 1;
+        $end_year = $currentBatch['end_year'] + 1;
+
+
+        $quota_total = $this->request->getPost('quota_total');
+
+        $data = [
+            'start_year' => $start_year,
+            'end_year' => $end_year,
+        ];
+
+        $batch_id = $this->batch->insert($data);
+        if($batch_id){
+            $svId = [];
+            $all_sv = $this->sv->getAllSV();
+            foreach ($all_sv as $sv) {
+                $svId[] = [
+                    'sv_id' => $sv['sv_id'],
+                    'qt_total' => $quota_total,
+                    'qt_used' => 0,
+                    'batch_id' => $batch_id
+                ];
+            }
+
+            $quota_res = $this->quota->insertBatch($svId);
+
+            if($quota_res){
+                return redirect()->back()->with('success', 'Batch created successfully');
+
+            }else{
+                return redirect()->back()->with('errors', 'Failed to create batch');
+            }
+
+        }else{
+            return redirect()->back()->with('errors', 'Failed to create batch');
+        }
+
+    }
+
+    private function insertBatch(array $batchData)
+    {
+        $userData = [];
+        foreach ($batchData as $data) {
+            $userData[] = [
+                'user_email' => $data['user_email'],
+                'role_id' => 2,
+                'user_password' => $data['user_password'],
+            ];
+        }
+
+        $this->userModel->insertBatch($userData);
+
+        // Now prepare the student data
+        $stuData = [];
+        $batch_id = getCurrentBatch()['batch_id'];
+        foreach ($batchData as $data) {
+            $user = $this->userModel->where('user_email', $data['user_email'])->first();
+
+            if ($user) {
+                $stuData[] = [
+                    'user_id' => $user['user_id'], // Assign the user ID
+                    'stu_name' => $data['stu_name'],
+                    'stu_phone' => $data['stu_phone'],
+                    'stu_matric' => $data['stu_matric'],
+                    'department_id' => $data['department_id'],
+                ];
+            }
+        }
+
+        $result = $this->student->insertBatch($stuData);
+        return $result;
+    }
+
 }

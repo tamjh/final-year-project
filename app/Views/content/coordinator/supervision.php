@@ -8,17 +8,17 @@
 <?= $this->section('main') ?>
 <?= view('shared/page_title', ['title' => 'Supervision']) ?>
 <?= view("shared/msg") ?>
+    <label for="batch_id">Selection Batch : </label>
+    <select name="selection_batch" class="batch-select form-select">
+        <?php foreach (getAllBatches() as $batch): ?>
+            <option value="<?php echo $batch['batch_id']; ?>" selected="<?= getCurrentBatch()['batch_id'] == $batch['batch_id'] ?>">
+                <?php echo $batch['start_year'] . '/' . $batch['end_year']; ?>
+            </option>
+        <?php endforeach; ?>
+    </select>
     <div class="supervisor-list-container">
         <div class="container" data-submit-url="<?= route_to("supervision") ?>">
-            <label for="batch_id">Selection Batch : </label>
-            <select name="selection_batch" class="batch-select">
-                <?php foreach (getAllBatches() as $batch): ?>
-                    <option value="<?php echo $batch['batch_id']; ?>">
-                        <?php echo $batch['start_year'] . '/' . $batch['end_year']; ?>
-                    </option>
-                    <option value="2">2025/2026</option>
-                <?php endforeach; ?>
-            </select>
+
             <div class="table-section">
                 <table id="sv-table" class="supervisor-table">
                     <thead>

@@ -1,0 +1,33 @@
+{
+    "notifications": {
+        "announcements": {
+            "email": {
+                "enabled": true,
+                "template": "default_announcement.html"
+            },
+            "whatsapp": {
+                "enabled": true,
+                "template": "default_announcement.txt"
+            }
+        },
+        "requests": {
+            "email": {
+                "enabled": true,
+                "template": "default_request.html"
+            },
+            "whatsapp": {
+                "enabled": true,
+                "template": "default_request.txt"
+            }
+        }
+    },
+    "registration": {
+        "date-limits": {
+            "enabled": true
+        },
+        "period": {
+            "start": "2024-06-03",
+            "end": "2024-06-28"
+        }
+    }
+}
