@@ -133,6 +133,19 @@ class Supervisor extends Model
         return $data;
     }
 
+    public function getCertainSVContact($sv_id){
+        $user = new UsersModel();
+        $svProfile = $this->SVProfileById($sv_id);
+        $user_id = $svProfile['user_id'];
+        $sv_email = $user->where('user_id', $user_id)->findColumn('user_email');
+        $data = [
+            'email' => $sv_email,
+            'phone' => $svProfile['sv_phone'],
+        ];
+
+        return $data;
+    }
+
 
 
     /**

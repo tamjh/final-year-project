@@ -93,7 +93,9 @@ class DashboardController extends BaseController
         } else {
             $this->announcement->insert($data);
 
-            $this->sendNotification($data['ann_view'], $data);
+            if(getAnnouncementNoti()['email']){
+                $this->sendNotification($data['ann_view'], $data);
+            }
 
             $response = $this->response->setJSON([
                 'success' => true,

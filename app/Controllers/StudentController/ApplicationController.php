@@ -77,11 +77,27 @@ class ApplicationController extends BaseController
         $stu = $this->student->getStudentByUserId(user_id());
         $batch_id = getCurrentBatch()['batch_id'];
         $res = $this->application->addApplication($svid, $stu['stu_id'], $batch_id);
+        $sv_contact_method = $this->supervisor->getCertainSVContact($svid);
         if ($res) {
+            if(getRequestNoti()['email']){
+                $this->sendNotification($sv_contact_method['email']);
+            }
+            if(getRequestNoti()['whatsapp']){
+//                send whatsapp ...
+            }
             return redirect()->to("/student/lecturer_list")->with("success", "Application sent!");
         } else {
             return redirect()->to("/student/lecturer_list")->with("error", "Application not sent!");
         }
+    }
+
+    private function sendNotification($email){
+        $item = [
+            'to' => $email,
+            'link' => base_url(),
+            'view' => "email/request_noti"
+        ];
+        Service('queue')->push("notifications", "notification", $item);
     }
 
 }

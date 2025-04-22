@@ -26,7 +26,17 @@ document.addEventListener("DOMContentLoaded", function () {
           field: "enabled",
           action: isChecked,
         };
-        saveConfig(data);
+        saveConfig(data, null, () => {
+          const startDateInput = $('input[name="registration_period_start"]');
+          const endDateInput = $('input[name="registration_period_end"]');
+          if (isChecked) {
+            startDateInput.removeAttr("readonly");
+            endDateInput.removeAttr("readonly");
+          } else {
+            startDateInput.attr("readonly", true);
+            endDateInput.attr("readonly", true);
+          }
+        });
       }
     },
   );
@@ -45,12 +55,12 @@ document.addEventListener("DOMContentLoaded", function () {
         action: value,
       };
 
-      saveConfig("updateDate", data);
+      saveConfig(data, "updateDate", () => {});
     },
   );
 });
 
-function saveConfig(urlPost = null, data) {
+function saveConfig(data, urlPost = null, success = null) {
   const url = urlPost ?? "update";
 
   $.ajax({
@@ -65,6 +75,9 @@ function saveConfig(urlPost = null, data) {
       // Update CSRF token
       $('meta[name="csrf-token"]').attr("content", response.csrf_token);
       showAlert("Success", "Configuration updated", "success");
+      if (success) {
+        success();
+      }
     },
     error: function (xhr) {
       console.error(xhr);

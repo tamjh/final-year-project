@@ -52,6 +52,7 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
          */
         $routes->get('undergraduate_list', [\App\Controllers\CoordinatorController\undergraduateController::class, 'index'], ['as' => 'undergraduateList']);
         $routes->post('updateUndergraduateList', [\App\Controllers\CoordinatorController\undergraduateController::class, 'updateUndergraduateList'], ['as' => 'updateUndergraduateList']);
+        $routes->post('updateNonSVUndergraduateList', [\App\Controllers\CoordinatorController\undergraduateController::class, 'updateNonSVUndergraduateList'], ['as' => 'updateNonSVUndergraduateList']);
         $routes->post('changeDepartment', [\App\Controllers\CoordinatorController\undergraduateController::class, 'changeDepartment'], ['as' => 'changeDepartment']);
         $routes->post('create_single', [\App\Controllers\CoordinatorController\undergraduateController::class, 'createSingle'], ['as' => 'createStuSingle']);
         $routes->post('create_batch', [\App\Controllers\CoordinatorController\undergraduateController::class, 'createBatch'], ['as' => 'createStuBatch']);

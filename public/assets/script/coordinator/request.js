@@ -13,7 +13,7 @@ const config = {
   },
   defaultFilters: {
     dep_id: 0,
-    batch_id: 1,
+    batch_id: initialBatchID,
   },
   tableColumns: {
     department: 0,
@@ -98,14 +98,15 @@ const RequestManager = (function () {
     // Course radio button change
     $("input[name='course']").on("change", function (e) {
       filters.dep_id = e.target.value;
-      console.log("Department filter changed to:", filters.dep_id);
+      // console.log("Department filter changed to:", filters.dep_id);
+      // console.log("Batch using: ", filters.batch_id);
       updateRequestTable();
     });
 
     // Batch select change
     $("select[name='batch_id']").on("change", function () {
       filters.batch_id = this.value;
-      console.log("Batch filter changed to:", filters.batch_id);
+      // console.log("Batch filter changed to:", filters.batch_id);
       updateRequestTable();
     });
 

@@ -26,6 +26,16 @@
                 <button class="download-button btn btn-primary" id="download_non">Download</button>
             </div>
             <div class="table-section" id="non-sv-student-table">
+                <div class="batch-selection">
+                    Selection batch:
+                    <select name="non_stu_selection_batch">
+                        <?php foreach (getAllBatches() as $batch): ?>
+                            <option value="<?php echo $batch['batch_id']; ?>" selected="<?= getCurrentBatch()['batch_id'] == $batch['batch_id'] ?>">
+                                <?php echo $batch['start_year'] . '/' . $batch['end_year']; ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
                 <table id="non-sv-table" class="student-table">
                     <thead>
                     <tr>

@@ -90,6 +90,31 @@ class undergraduateController extends BaseController
         return api_response(200, "", $students)->setHeader('X-CSRF-TOKEN', $newCsrfToken);
     }
 
+    public function updateNonSVUndergraduateList(){
+        $newCsrfToken = csrf_hash(); // Get new CSRF token
+        $res = $this->request->getJSON(true);
+        $batch_id = $res['batch_id'];
+
+        $nonSvStudent = $this->student->getAllNonSVByBatch($batch_id);
+        $non = [];
+        foreach ($nonSvStudent as $student) {
+            $userDetails = $this->userModel->getUser($student['user_id']);
+            $non[] = [
+                'user_id' => $student['user_id'],
+                'stu_id' => $student['stu_id'],
+                'name' => $student['stu_name'],
+                'matric' => $student['stu_matric'],
+                'email' => $userDetails['user_email'],
+                'phone' => $student['stu_phone'],
+                'cgpa' => $student['stu_cgpa'],
+                'department_id' => $student['dep_id'],
+            ];
+        }
+
+        return api_response(200, "", $non)->setHeader('X-CSRF-TOKEN', $newCsrfToken);
+
+    }
+
     public function changeDepartment(){
         $newCsrfToken = csrf_hash();
         $res = $this->request->getJSON(true);

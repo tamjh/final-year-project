@@ -327,11 +327,22 @@ class LecturerController extends BaseController
     }
 
     public function testingJson(){
-        $value = getRegistrationLimit();
-        $period = checkRegistrationPeriod();
-        $start = $period['start'];
-        $end = $period['end'];
-        var_dump("Registration limit: $value, Start period: $start, End period: $end");
+//        $value = getRegistrationLimit();
+//        $period = checkRegistrationPeriod();
+//        $start = $period['start'];
+//        $end = $period['end'];
+//        var_dump("Registration limit: $value, Start period: $start, End period: $end");
+
+
+        if(getAnnouncementNoti()['email']){
+            $item = [
+                'to' => "tamjinhorngdbb@gmail.com",
+                'message' => "testing 01",
+                'link' => base_url(),
+                'view' => "email/dashboard_noti"
+            ];
+            Service('queue')->push("notifications", "notification", $item);
+        }
         exit();
     }
 

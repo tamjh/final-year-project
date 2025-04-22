@@ -82,6 +82,19 @@ class LoginController extends BaseController
 
     public function register()
     {
+        if (getRegistrationLimit()) {
+            $period = checkRegistrationPeriod();
+            $currentDate = date('Y-m-d');
+            $startDate = date('Y-m-d', strtotime($period['start']));
+            $endDate = date('Y-m-d', strtotime($period['end']));
+
+            if ($currentDate < $startDate || $currentDate > $endDate) {
+                return redirect()->back()
+                    ->with('errors', "The system is currently not accepting registrations.")
+                    ->withInput();
+            }
+        }
+
         $validation = \Config\Services::validation();
         $request = new RegisterValidation();
 

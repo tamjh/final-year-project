@@ -2,21 +2,21 @@
     "notifications": {
         "announcements": {
             "email": {
-                "enabled": true,
+                "enabled": false,
                 "template": "default_announcement.html"
             },
             "whatsapp": {
-                "enabled": true,
+                "enabled": false,
                 "template": "default_announcement.txt"
             }
         },
         "requests": {
             "email": {
-                "enabled": true,
+                "enabled": false,
                 "template": "default_request.html"
             },
             "whatsapp": {
-                "enabled": true,
+                "enabled": false,
                 "template": "default_request.txt"
             }
         }
@@ -26,8 +26,8 @@
             "enabled": true
         },
         "period": {
-            "start": "2024-06-03",
-            "end": "2024-06-28"
+            "start": "2025-04-22",
+            "end": "2025-04-23"
         }
     }
 }

@@ -228,6 +228,26 @@ $("select[name='selection_batch']").on("change", function () {
   sendAJAX(batch_id);
 });
 
+$("select[name='non_stu_selection_batch']").on("change", function () {
+  batch_id = $(this).val();
+  const url = "updateNonSVUndergraduateList";
+  const data = {
+    batch_id: batch_id,
+  };
+  requesting(
+    url,
+    "post",
+    data,
+    (response) => {
+      updateNonSV(response.data);
+    },
+    (response) => {
+      console.log(response);
+    },
+    (xhr) => console.log("Error:", xhr.responseText),
+  );
+});
+
 $("#arrow-down").on("click", function () {
   let arrow = $("#arrow-down");
   let content = $("#non-sv-student-table");
@@ -291,6 +311,7 @@ function updateDepartment(e, studentId, ori_department) {
 
       // Refresh the All Student table
       allStudentTable.draw(false);
+      reinitializeAllStudentCourseFilter();
 
       nonSvTable.rows().every(function () {
         let rowData = this.data();
@@ -357,51 +378,125 @@ function populateTable(data) {
     console.log("No data received");
     return;
   }
-  console.log(data);
+
   // Append new rows
   data.forEach((student) => {
-    // 选中的部门 ID
-    const selectedDepId = student.department_id;
-
-    // 生成 <option> 选项
+    // Generate options
     const options = Object.keys(department)
       .map(
         (dep_id) =>
-          `<option value="${dep_id}" ${department[dep_id] == student.department_id ? "selected" : ""}>
-                ${department[dep_id]}
-            </option>`,
+          `<option value="${dep_id}" ${Number(dep_id) === Number(student.department_id) ? "selected" : ""}>
+          ${department[dep_id]}
+      </option>`,
       )
       .join("");
 
-    // 生成 <select> 组件
+    // Generate select component
     const selectHTML = `
-        <select name="dep_id" class="form-select" onchange="updateDepartment(this, ${student.stu_id})">
-            ${options}
-        </select>
-    `;
+      <select name="dep_id" class="form-select" onchange="updateDepartment(this, ${student.stu_id}, ${student.department_id})">
+        ${options}
+      </select>`;
 
-    // 添加到 DataTables
+    // Add to DataTables
     table.row
       .add([
         student.name,
         student.matric,
         student.phone,
         student.email,
-        selectHTML, // 插入生成的 select
-        `<button class="btn btn-danger" data-stu-id="${student.stu_id}">X</button>`,
+        selectHTML,
       ])
       .draw(false);
   });
 
   // Reinitialize dropdown filter after data update
-  reinitializeCourseFilter();
+  reinitializeAllStudentCourseFilter();
 }
 
-function reinitializeCourseFilter() {
-  var table = $("#all-student-id").DataTable();
+function reinitializeAllStudentCourseFilter() {
+  var table = allStudentTable;
+
+  // Clear the existing dropdown in the header
+  $("#all-student-id thead tr:eq(0) th:eq(4) select").remove();
+
+  // Create a new dropdown filter
+  var select = $(
+    '<select class="form-select input-sm"><option value="">Course</option></select>',
+  )
+    .appendTo($("#all-student-id thead tr:eq(0) th:eq(4)").empty())
+    .on("change", function () {
+      var selectedCourse = $(this).val();
+
+      // Custom filtering function
+      $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
+        if (selectedCourse === "") return true; // Show all if "All Courses" selected
+
+        var row = allStudentTable.row(dataIndex).node();
+        var selectedOption = $(row)
+          .find("td:eq(4) select option:selected")
+          .text()
+          .trim();
+        return selectedOption === selectedCourse;
+      });
+
+      allStudentTable.draw();
+      $.fn.dataTable.ext.search.pop(); // Remove filter after applying
+    });
+
+  // Extract course names from the select elements in the table body
+  var courses = [];
+  $("#all-student-id tbody tr").each(function () {
+    var courseText = $(this)
+      .find("td:eq(4) select option:selected")
+      .text()
+      .trim();
+    if (courseText && !courses.includes(courseText)) {
+      courses.push(courseText);
+    }
+  });
+
+  // Add sorted options
+  courses.sort().forEach(function (course) {
+    select.append('<option value="' + course + '">' + course + "</option>");
+  });
+}
+
+function updateNonSV(data) {
+  let table = $("#non-sv-table").DataTable();
+  table.clear().draw();
+
+  if (!data || data.length === 0) {
+    console.log("No data received");
+    return;
+  }
+
+  // Append new rows
+  data.forEach((student) => {
+    // Fix department handling - use the department object
+    const departmentName = department[student.department_id];
+
+    // Add to DataTables
+    table.row
+      .add([
+        student.name,
+        student.matric,
+        student.phone,
+        student.email,
+        departmentName,
+      ])
+      .draw(false);
+  });
+
+  // Reinitialize the course filter after updating data
+  reinitializeNonSVCourseFilter();
+}
+
+// Add new function to reinitialize non-sv course filter
+function reinitializeNonSVCourseFilter() {
+  var table = nonSvTable;
 
   // Clear the existing dropdown and reinitialize
-  $("#all-student-id thead select").remove();
+  $("#non-sv-table thead tr:eq(0) th:eq(4) select").remove();
 
   table.columns(4).every(function () {
     var column = this;

@@ -99,12 +99,12 @@
         </div>
     </div>
 
-    <!--
-        如果accept了，可以换成Remove button
-        如果reject了，可以换成Reconsider button
-    -->
+
 <?= $this->endSection() ?>
 
 <?= $this->section('scriptPattern') ?>
+    <script>
+        let initialBatchID = "<?= getCurrentBatch()['batch_id'] ?>";
+    </script>
     <script src="<?= base_url('assets/script/coordinator/request.js'); ?>"></script>
 <?= $this->endSection() ?>

@@ -1,5 +1,6 @@
 $(document).ready(function () {
   let table;
+  let filteredData = []; // Store the current filtered data
 
   function loadSupervisors(batch_id) {
     $.ajax({
@@ -17,6 +18,7 @@ $(document).ready(function () {
         );
 
         if (response?.data?.length) {
+          filteredData = response.data; // Store all data initially
           let flattenedData = response.data.flatMap((supervisor) =>
             supervisor.students.length
               ? supervisor.students.map((student) => ({
@@ -83,7 +85,7 @@ $(document).ready(function () {
                 api.columns(2).every(function () {
                   var column = this;
                   var select = $(
-                    '<select class="form-select input-sm"><option value="">Department</option></select>',
+                    '<select class="form-select input-sm department-filter"><option value="">Department</option></select>',
                   )
                     .appendTo($(column.header()).empty())
                     .on("change", function () {
@@ -91,6 +93,9 @@ $(document).ready(function () {
                       column
                         .search(val ? "^" + val + "$" : "", true, false)
                         .draw();
+
+                      // Update the PDF report content based on the department filter
+                      updateReportContent(val);
                     });
 
                   column
@@ -119,10 +124,14 @@ $(document).ready(function () {
               mergeVisibleCellsByGroup();
             }, 100);
           }
+
+          // Initially populate the report content with all data
+          updateReportContent("");
         } else {
           $("#sv-table tbody").html(
             "<tr><td colspan='5' class='text-center'>No available data</td></tr>",
           );
+          $("#report-pdf ol").html("<li>No supervisors found</li>");
         }
       },
       error: function (xhr) {
@@ -132,6 +141,51 @@ $(document).ready(function () {
         );
       },
     });
+  }
+
+  // Function to update the PDF report content based on department filter
+  function updateReportContent(departmentFilter) {
+    let filteredSupervisors = filteredData;
+
+    // If a department filter is applied, filter the data
+    if (departmentFilter) {
+      filteredSupervisors = filteredData.filter(
+        (supervisor) => supervisor.department === departmentFilter,
+      );
+    }
+
+    // Generate HTML content for the filtered supervisors
+    let htmlContent = filteredSupervisors
+      .map((sv) => {
+        let studentList =
+          sv.students.length > 0
+            ? sv.students
+                .map(
+                  (student) =>
+                    `<li>${student.stu_name} - (${student.stu_matric})</li>`,
+                )
+                .join("")
+            : "<li>No students assigned</li>";
+
+        return `
+          <li>
+              ${sv.sv_name}
+              <ul>
+                  ${studentList}
+              </ul>
+          </li>
+        `;
+      })
+      .join("");
+
+    // Update the report-pdf content
+    if (htmlContent) {
+      $("#report-pdf ol").html(htmlContent);
+    } else {
+      $("#report-pdf ol").html(
+        "<li>No supervisors found in this department</li>",
+      );
+    }
   }
 
   $('select[name="selection_batch"]').on("change", function () {
@@ -193,7 +247,6 @@ $(document).ready(function () {
     const qtUsed = rowData.qt_used ?? 0;
     const oldQuota = rowData.qt_total ?? 0;
 
-    // 更健壮的验证函数
     function isValidQuotaChange(qtUsed, newTotal, oldTotal) {
       if (newTotal < 0) return false;
       return newTotal >= qtUsed;
@@ -206,7 +259,6 @@ $(document).ready(function () {
       return;
     }
 
-    // AJAX请求保持不变
     $.ajax({
       url: "/coordinator/updateSupervisorQuota",
       method: "POST",
@@ -230,6 +282,19 @@ $(document).ready(function () {
             rowData.qt_total = newQuota;
             table.row(row).data(rowData).draw(false);
             mergeVisibleCellsByGroup();
+
+            // Also update the data in filteredData to keep it in sync
+            for (let i = 0; i < filteredData.length; i++) {
+              if (filteredData[i].sv_id === supervisorId) {
+                filteredData[i].qt_total = newQuota;
+                break;
+              }
+            }
+
+            // Update the PDF report content to reflect the change
+            const departmentFilter = $(".department-filter").val();
+            updateReportContent(departmentFilter);
+
             showAlert("Success", "Quota updated successfully!", "success");
           } else {
             $input.val(oldQuota);
@@ -255,3 +320,53 @@ $(document).ready(function () {
     });
   });
 });
+
+function downloadStart() {
+  const hiddenContent = document.getElementById("report-pdf");
+
+  // Clone the hidden div
+  const clone = hiddenContent.cloneNode(true);
+  clone.style.display = "block";
+  clone.style.padding = "0px";
+  clone.style.width = "100%";
+  clone.style.height = "100vh";
+  clone.style.margin = "0";
+  clone.style.paddingTop = "0";
+  clone.style.paddingBottom = "0";
+  clone.style.paddingLeft = "0";
+  clone.style.paddingRight = "0";
+  clone.style.position = "relative";
+
+  // Optional: Add a header/title
+  const title = document.createElement("h2");
+
+  // Check if a department filter is applied
+  const departmentFilter = $(".department-filter").val();
+  if (departmentFilter) {
+    title.innerText = `Supervisor Report - ${departmentFilter} Department`;
+  } else {
+    title.innerText = "Supervisor Report - All Departments";
+  }
+
+  clone.insertBefore(title, clone.firstChild);
+
+  // Append temporarily to body
+  document.body.appendChild(clone);
+
+  // Convert to PDF
+  html2pdf()
+    .set({
+      margin: 0.5,
+      filename: departmentFilter
+        ? `supervision_report_${departmentFilter}.pdf`
+        : "supervision_report.pdf",
+      image: { type: "jpeg", quality: 0.98 },
+      html2canvas: { scale: 2 },
+      jsPDF: { unit: "in", format: "a4", orientation: "portrait" },
+    })
+    .from(clone)
+    .save()
+    .then(() => {
+      document.body.removeChild(clone);
+    });
+}

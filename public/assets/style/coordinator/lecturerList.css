@@ -189,6 +189,18 @@
     display: inline-block;
 }
 
+.download-button{
+    float: right;
+    margin: 1rem;
+}
+
+#report-pdf {
+    display: none; /* Hidden by default */
+    width: 210mm; /* A4 width */
+    padding: 15mm;
+    background: white;
+}
+
 /* Responsive adjustments */
 @media (max-width: 1024px) {
     .content {

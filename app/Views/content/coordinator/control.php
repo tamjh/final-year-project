@@ -10,7 +10,7 @@
 
 <?= $this->section('main') ?>
 
-        <?= view("shared/page_title", ['title' => 'System Control']) ?>
+<?= view("shared/page_title", ['title' => 'System Control']) ?>
 
 <?= view("shared/msg") ?>
 
@@ -50,7 +50,7 @@
                             <input type="checkbox" name="registration_date-limits-enabled" id="registrationToggle"
                                 <?= $data['config']['registration']['date-limits']['enabled'] ? 'checked' : '' ?>>
                             <label for="registrationToggle"></label>
-                            <span>Disabled</span>
+                            <span>Enable</span>
                         </div>
                     </div>
                     <div class="control-actions">
@@ -58,16 +58,28 @@
                             <div class="date-input">
                                 <label>Start:</label>
                                 <input type="date" name="registration_period_start" class="form-control"
-                                       value="<?= !empty($data['config']['registration']['period']['start'])
-                                           ? date('Y-m-d', strtotime($data['config']['registration']['period']['start']))
-                                           : ''?>">
+                                    <?php if (getRegistrationLimit()): ?>
+                                        value=""
+                                        readonly
+                                    <?php else: ?>
+                                        value="<?= !empty($data['config']['registration']['period']['start'])
+                                            ? date('Y-m-d', strtotime($data['config']['registration']['period']['start']))
+                                            : '' ?>"
+                                    <?php endif ?>>
+
                             </div>
                             <div class="date-input">
                                 <label>End:</label>
                                 <input type="date" name="registration_period_end" class="form-control"
-                                       value="<?= !empty($data['config']['registration']['period']['end'])
-                                           ? date('Y-m-d', strtotime($data['config']['registration']['period']['end']))
-                                           : '' ?>">
+                                    <?php if (getRegistrationLimit()): ?>
+                                        value=""
+                                        readonly
+                                    <?php else: ?>
+                                        value="<?= !empty($data['config']['registration']['period']['end'])
+                                            ? date('Y-m-d', strtotime($data['config']['registration']['period']['end']))
+                                            : '' ?>"
+                                    <?php endif ?>>
+
                             </div>
                         </div>
                     </div>
@@ -149,7 +161,8 @@
                 <div class="current-batch">
                     <h3>Current Active Batch</h3>
                     <div class="batch-card">
-                        <div class="batch-years"><?= getCurrentBatch()['start_year'] ?>/<?= getCurrentBatch()['end_year'] ?></div>
+                        <div class="batch-years"><?= getCurrentBatch()['start_year'] ?>
+                            /<?= getCurrentBatch()['end_year'] ?></div>
                         <div class="batch-meta">
                             <span><i class="fas fa-users"></i> <?= $data['numberStu'] ?> Students</span>
                             <span><i class="fas fa-user-tie"></i> <?= $data['numberSv'] ?> Supervisors</span>
@@ -165,9 +178,11 @@
                             <div class="form-group">
                                 <label>Academic Year:</label>
                                 <div class="year-inputs">
-                                    <input type="number" class="form-control" value="<?= getCurrentBatch()['start_year']+1 ?>" disabled>
+                                    <input type="number" class="form-control"
+                                           value="<?= getCurrentBatch()['start_year'] + 1 ?>" disabled>
                                     <span>/</span>
-                                    <input type="number" class="form-control" value="<?= getCurrentBatch()['end_year']+1 ?>" disabled>
+                                    <input type="number" class="form-control"
+                                           value="<?= getCurrentBatch()['end_year'] + 1 ?>" disabled>
                                 </div>
                             </div>
                             <div class="form-group">
@@ -181,7 +196,8 @@
 
                         <div class="warning-message">
                             <i class="fas fa-exclamation-triangle"></i>
-                            <p>This action cannot be undone. All new registrations will automatically join this batch.</p>
+                            <p>This action cannot be undone. All new registrations will automatically join this
+                                batch.</p>
                         </div>
                     </div>
                 </div>
