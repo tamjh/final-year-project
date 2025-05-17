@@ -39,8 +39,7 @@ class SystemController extends BaseController
 
     public function updateToggle()
     {
-        // Get the input data properly
-        $input = $this->request->getJSON(true); // true converts to associative array
+        $input = $this->request->getJSON(true);
 
         if (!$input) {
             return $this->response->setStatusCode(400)->setJSON([
@@ -68,6 +67,12 @@ class SystemController extends BaseController
                 case 'registration':
                     if ($input['category'] === 'date-limits') {
                         $config['registration']['date-limits']['enabled'] = (bool)$input['action'];
+                    }
+                    break;
+
+                case 'application':
+                    if ($input['category'] === 'date-limits') {
+                        $config['application']['date-limits']['enabled'] = (bool)$input['action'];
                     }
                     break;
 
@@ -116,8 +121,15 @@ class SystemController extends BaseController
                 throw new \RuntimeException('Invalid JSON config: ' . json_last_error_msg());
             }
 
+            // Use the type to determine which section to update
+            if ($input['type'] === 'application') {
+                $config['application']['period'][$input['field']] = $input['action'];
+            } else if ($input['type'] === 'registration') {
+                $config['registration']['period'][$input['field']] = $input['action'];
+            } else {
+                throw new \RuntimeException('Invalid update type');
+            }
 
-            $config['registration']['period'][$input['field']] = $input['action'];
             // Save the updated config
             if (file_put_contents($configPath, json_encode($config, JSON_PRETTY_PRINT)) === false) {
                 throw new \RuntimeException('Failed to write config file');
@@ -136,5 +148,4 @@ class SystemController extends BaseController
                 'debug' => $e->getMessage()
             ]);
         }
-    }
-}
+    }}

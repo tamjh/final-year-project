@@ -1,4 +1,6 @@
-$(document).on("click", ".remove-student-btn", function () {
+$(document).on("click", ".remove-student-btn", function (event) {
+  event.preventDefault(); // ⛔ Prevent the <a> link from triggering
+  event.stopPropagation();
   const id = $(this).data("id");
   $("input[name='stu_id']").val(id);
   $("#removeStudentModal").removeAttr("aria-hidden").modal("show");
@@ -45,28 +47,36 @@ function loadAcceptedStudent(batchId) {
       response.data.forEach((student) => {
         const projectTitle = student.pro_title || "No title yet";
         const cardHtml = `
-          <div class="student-card">
-            <div class="card-header">
-              <button class="remove-student-btn" data-id="${student.stu_id}">
-                <i class="fas fa-user-minus"></i> Remove
-              </button>
-            </div>
-            <div class="student-avatar">
-              <img src="${student.avatar_url}"
-                   alt="${student.stu_name}'s profile picture"
-                   class="profile-image">
-            </div>
-            <div class="student-info">
-              <h3 class="student-name">${student.stu_name}</h3>
-              <div class="student-meta">
-                <p class="project-title">
-                  <i class="fas fa-file-alt"></i>
-                  <span>${projectTitle}</span>
-                </p>
-              </div>
-            </div>
+      
+        <div class="student-card">
+        <a href="/supervisor/stuInfo/${student.stu_id}">
+          <div class="card-header">
+            <button class="remove-student-btn" data-id="${student.stu_id}">
+              <i class="fas fa-user-minus"></i> Remove
+            </button>
           </div>
-        `;
+          <div class="student-avatar">
+            <img src="${student.avatar_url}"
+                 alt="${student.stu_name}'s profile picture"
+                 class="profile-image">
+          </div>
+          <div class="student-info">
+            <div class="student-contact">
+              <h3 class="student-name">${student.stu_name}</h3>
+              <a href="https://wa.me/+60${student.stu_phone}" target="_blank">
+                <img src='${whatsappIcon}' alt='whatsapp'>
+              </a>
+            </div>
+            <div class="student-meta">
+              <p class="project-title">
+                <i class="fas fa-file-alt"></i>
+                <span>${projectTitle}</span>
+              </p>
+            </div>
+          </div></a>
+        </div>
+      
+    `;
         $grid.append(cardHtml);
       });
 

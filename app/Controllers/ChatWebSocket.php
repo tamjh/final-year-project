@@ -17,7 +17,6 @@ class ChatWebsocket extends Websocket
         $this->chatParticipate = new ChatroomParticipate();
     }
 
-    // We don't need to override start() since we're using the parent method
 
     public function _auth($datas = null)
     {

@@ -49,7 +49,6 @@
             <a href="<?= route_to('request') ?>" class="mobile-nav-item">
                 <i class="fas fa-envelope"></i>
                 <span>Requests</span>
-                <span class="badge">3</span>
             </a>
             <a href="<?= route_to("supervision") ?>" class="mobile-nav-item">
                 <i class="fas fa-project-diagram"></i>
@@ -57,7 +56,7 @@
             </a>
 
             <a href="<?= route_to("control") ?>" class="mobile-nav-item">
-                <i class="fas fa-project-diagram"></i>
+                <i class="fa-solid fa-gear"></i>
                 <span>System Control</span>
             </a>
         </div>
@@ -96,7 +95,6 @@
                 <a href="<?= route_to('request') ?>" class="menu-link">
                     <i class="fas fa-envelope"></i>
                     <span>Requests</span>
-                    <span class="badge">3</span>
                 </a>
             </li>
 
@@ -109,7 +107,7 @@
 
             <li class="menu-item">
                 <a href="<?= route_to("control") ?>" class="menu-link">
-                    <i class="fas fa-project-diagram"></i>
+                    <i class="fa-solid fa-gear"></i>
                     <span>System Control</span>
                 </a>
             </li>

@@ -18,10 +18,10 @@ const config = {
   tableColumns: {
     department: 0,
     studentName: 1,
-    createDate: 2,
-    proposalTitle: 3,
-    status: 4,
-    actions: 5,
+    requestedTo: 2,
+    createDate: 3,
+    proposalTitle: 4,
+    status: 5,
   },
 };
 const RequestManager = (function () {
@@ -34,13 +34,14 @@ const RequestManager = (function () {
     console.log("Initializing Request Manager");
     initDataTable();
     setupEventHandlers();
+    // Load initial data
+    updateRequestTable();
   }
 
   // Initialize DataTable
   function initDataTable() {
     reqTable = $(config.tableId).DataTable({
       select: true,
-      initComplete: initTableFilters,
       autoWidth: false,
       columnDefs: [
         {
@@ -52,44 +53,20 @@ const RequestManager = (function () {
           targets: [
             config.tableColumns.proposalTitle,
             config.tableColumns.status,
-            config.tableColumns.actions,
           ],
           orderable: false,
         },
         {
-          targets: [0, 1, 2, 4, 5],
+          targets: [0, 1, 3, 5],
           className: "text-center",
         },
       ],
       language: {
         emptyTable: "No requests available for the selected criteria",
       },
-    });
-  }
-
-  // Initialize table filters
-  function initTableFilters(settings, json) {
-    const api = this.api();
-    api.columns(config.tableColumns.status).every(function () {
-      const column = this;
-      const select = $(
-        '<select class="form-select input-sm"><option value="">Status</option></select>',
-      )
-        .appendTo($(column.header()).empty())
-        .on("change", function () {
-          const val = $.fn.dataTable.util.escapeRegex($(this).val());
-          column.search(val ? "^" + val + "$" : "", true, false).draw();
-        });
-
-      if (api.data().length) {
-        column
-          .data()
-          .unique()
-          .sort()
-          .each(function (d) {
-            select.append(`<option value="${d}">${d}</option>`);
-          });
-      }
+      initComplete: function () {
+        // We'll add the dropdown filter after data is loaded
+      },
     });
   }
 
@@ -98,57 +75,14 @@ const RequestManager = (function () {
     // Course radio button change
     $("input[name='course']").on("change", function (e) {
       filters.dep_id = e.target.value;
-      // console.log("Department filter changed to:", filters.dep_id);
-      // console.log("Batch using: ", filters.batch_id);
       updateRequestTable();
     });
 
     // Batch select change
     $("select[name='batch_id']").on("change", function () {
       filters.batch_id = this.value;
-      // console.log("Batch filter changed to:", filters.batch_id);
       updateRequestTable();
     });
-
-    // Action buttons (delegated)
-    $(config.tableId).on("click", ".submit-btn", handleActionButtonClick);
-  }
-
-  // Handle action buttons
-  function handleActionButtonClick(e) {
-    e.preventDefault();
-    const $btn = $(this);
-    const student_id = $btn.data("student-id");
-    const action = $btn.data("action");
-    const app_id = $btn.closest("td").data("appid");
-    console.log(app_id);
-    console.log(
-      `Processing request for student ${student_id}, action: ${action}`,
-    );
-
-    requesting(
-      config.apiUrls.processRequest,
-      "post",
-      {
-        stu_id: student_id,
-        action: action,
-        batch_id: filters.batch_id,
-        app_id: app_id,
-      },
-      (response) => {
-        //draw table again, change the button and status ****
-        if (response.data == "pending") {
-          $(`#status-${app_id}`).text("pending");
-
-          // Update the buttons
-          $(`#button-${app_id}`).html(createActionButtons(student_id));
-        }
-        showAlert("Success", "Change Status Success", "success");
-      },
-      () => showAlert("Error", "Failed to process request", "error"),
-      (xhr) =>
-        showAlert("Error", `An error occurred: ${xhr.responseText}`, "error"),
-    );
   }
 
   // Update the request table
@@ -176,9 +110,51 @@ const RequestManager = (function () {
         reqTable.row.add(createTableRow(request));
       });
       reqTable.draw();
+
+      updateStatusFilter();
     } else {
       handleEmptyResponse();
     }
+  }
+
+  // Add or update status filter dropdown
+  function updateStatusFilter() {
+    // Get the status column
+    const statusColumn = reqTable.column(config.tableColumns.status);
+
+    // Remove existing select if any
+    const headerCell = $(statusColumn.header());
+    const existingSelect = headerCell.find("select");
+    if (existingSelect.length) {
+      existingSelect.remove();
+    }
+
+    // Create new select element
+    const select = $(
+      '<select class="form-select input-sm"><option value="">Status</option></select>',
+    );
+
+    // Add the select to the header
+    headerCell.empty().append(select);
+
+    // Get unique status values and add to dropdown
+    const statusValues = new Set();
+    statusColumn.data().each(function (value) {
+      if (value) statusValues.add(value);
+    });
+
+    // Sort and add options
+    Array.from(statusValues)
+      .sort()
+      .forEach(function (status) {
+        select.append('<option value="' + status + '">' + status + "</option>");
+      });
+
+    // Add change event
+    select.on("change", function () {
+      const val = $.fn.dataTable.util.escapeRegex($(this).val());
+      statusColumn.search(val ? "^" + val + "$" : "", true, false).draw();
+    });
   }
 
   // Create table row from request data
@@ -186,27 +162,20 @@ const RequestManager = (function () {
     return [
       getDepartmentName(request.dep_id),
       request.stu_name,
+      request.sv_name,
       request.app_create_at,
       request.pro_title || "No propose title",
       request.app_status,
-      createActionButtons(request.stu_id),
     ];
-  }
-
-  // Create action buttons HTML
-  function createActionButtons(studentId) {
-    return `
-      <button class="submit-btn btn btn-success" data-student-id="${studentId}" data-action="accept">
-        Accept
-      </button>
-      <button class="submit-btn btn btn-danger" data-student-id="${studentId}" data-action="reject">
-        Reject
-      </button>
-    `;
   }
 
   // Empty response handler
   function handleEmptyResponse() {
+    const statusColumn = reqTable.column(config.tableColumns.status);
+
+    // Remove existing select if any
+    const headerCell = $(statusColumn.header());
+    headerCell.empty().append("Status");
     reqTable.clear().draw();
     $(`${config.tableId} tbody`).html(
       '<tr><td colspan="6" class="text-center">No available data</td></tr>',

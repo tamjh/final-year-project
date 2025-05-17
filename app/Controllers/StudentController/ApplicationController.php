@@ -82,9 +82,7 @@ class ApplicationController extends BaseController
             if(getRequestNoti()['email']){
                 $this->sendNotification($sv_contact_method['email']);
             }
-            if(getRequestNoti()['whatsapp']){
-//                send whatsapp ...
-            }
+
             return redirect()->to("/student/lecturer_list")->with("success", "Application sent!");
         } else {
             return redirect()->to("/student/lecturer_list")->with("error", "Application not sent!");

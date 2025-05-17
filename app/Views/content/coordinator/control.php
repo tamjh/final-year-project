@@ -21,26 +21,6 @@
                 <i class="fas fa-sliders-h"></i> System Controls
             </h2>
             <div class="control-panel">
-                <!-- Submission Control -->
-                <div class="control-group">
-                    <div class="control-header">
-                        <h3>Submission System</h3>
-                        <div class="toggle-switch">
-                            <input type="checkbox" id="submissionToggle">
-                            <label for="submissionToggle"></label>
-                            <span>Enabled</span>
-                        </div>
-                    </div>
-                    <div class="control-actions">
-                        <div class="date-input">
-                            <label>Deadline:</label>
-                            <input type="datetime-local" class="form-control" value="2024-05-15T23:59">
-                        </div>
-                        <button class="btn btn-outline">
-                            <i class="fas fa-download"></i> Export All
-                        </button>
-                    </div>
-                </div>
 
                 <!-- Registration Control -->
                 <div class="control-group">
@@ -58,7 +38,7 @@
                             <div class="date-input">
                                 <label>Start:</label>
                                 <input type="date" name="registration_period_start" class="form-control"
-                                    <?php if (getRegistrationLimit()): ?>
+                                    <?php if (!getRegistrationLimit()): ?>
                                         value=""
                                         readonly
                                     <?php else: ?>
@@ -71,7 +51,7 @@
                             <div class="date-input">
                                 <label>End:</label>
                                 <input type="date" name="registration_period_end" class="form-control"
-                                    <?php if (getRegistrationLimit()): ?>
+                                    <?php if (!getRegistrationLimit()): ?>
                                         value=""
                                         readonly
                                     <?php else: ?>
@@ -107,16 +87,7 @@
 
                             </div>
 
-                            <div class="toggle-option">
-                                <div class="toggle-switch">
-                                    <input type="checkbox" id="announcementWhatsAppToggle"
-                                           name="notifications_announcements_whatsapp" value="1"
-                                        <?= $data['config']['notifications']['announcements']['whatsapp']['enabled'] ? 'checked' : '' ?>>
-                                    <label for="announcementWhatsAppToggle"></label>
-                                    <span>WhatsApp</span>
-                                </div>
 
-                            </div>
                         </div>
                     </div>
 
@@ -135,16 +106,7 @@
 
                             </div>
 
-                            <div class="toggle-option">
-                                <div class="toggle-switch">
-                                    <input type="checkbox" id="requestWhatsAppToggle"
-                                           name="notifications_requests_whatsapp" value="1"
-                                        <?= $data['config']['notifications']['requests']['whatsapp']['enabled'] ? 'checked' : '' ?>>
-                                    <label for="requestWhatsAppToggle"></label>
-                                    <span>WhatsApp</span>
-                                </div>
 
-                            </div>
                         </div>
                     </div>
 
@@ -176,14 +138,39 @@
                         <form action="<?= route_to("newBatch") ?>" method="post">
                             <?= csrf_field() ?>
                             <div class="form-group">
-                                <label>Academic Year:</label>
-                                <div class="year-inputs">
-                                    <input type="number" class="form-control"
-                                           value="<?= getCurrentBatch()['start_year'] + 1 ?>" disabled>
-                                    <span>/</span>
-                                    <input type="number" class="form-control"
-                                           value="<?= getCurrentBatch()['end_year'] + 1 ?>" disabled>
-                                </div>
+                                <label>Next Academic Batch:</label>
+
+                                <?php
+                                    if(getCurrentBatch()['semester'] === 2){
+                                        ?>
+                                            <div class="year-inputs">
+                                                <input type="number" class="form-control"
+                                                       value="<?= getCurrentBatch()['start_year'] + 1 ?>" disabled>
+                                                <span>/</span>
+                                                <input type="number" class="form-control"
+                                                       value="<?= getCurrentBatch()['end_year'] + 1 ?>" disabled>
+
+                                                <input type="number" class="form-control" name="semester"
+                                                       value="1" readonly>
+                                            </div>
+                                        <?php
+                                    }else{
+                                        ?>
+                                            <div class="year-inputs">
+                                                <input type="number" class="form-control"
+                                                       value="<?= getCurrentBatch()['start_year'] ?>" disabled>
+                                                <span>/</span>
+                                                <input type="number" class="form-control"
+                                                       value="<?= getCurrentBatch()['end_year'] ?>" disabled>
+
+                                                <input type="number" class="form-control" name="semester"
+                                                       value="2" readonly>
+                                            </div>
+                                        <?php
+                                    }
+                                ?>
+
+
                             </div>
                             <div class="form-group">
                                 <label>Supervisor Quota For New Batch:</label>

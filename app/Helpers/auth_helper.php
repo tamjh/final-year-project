@@ -30,7 +30,17 @@ function user_role()
     }
 }
 
+function getIsCurrentBatch(){
+    $uid = user_id();
+    $current_batch_id = getCurrentBatch()['batch_id'];
+    $stu = new \App\Models\Student();
+    $stu_batch = $stu->where("user_id", $uid)->find()[0]['batch_id'];
+//    var_dump($stu_batch == $current_batch_id);exit();
+    return $stu_batch == $current_batch_id;
+}
+
 function isLoggedIn()
 {
     return auth()->get('logged_in') === true;
 }
+

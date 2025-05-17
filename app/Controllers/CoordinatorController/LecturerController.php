@@ -14,12 +14,14 @@ class LecturerController extends BaseController
 {
     private $supervisor, $usermodel, $quota, $acc;
 
-    public function __construct(){
+    public function __construct()
+    {
         $this->supervisor = new Supervisor();
         $this->usermodel = new UsersModel();
         $this->quota = new Quota();
         $this->acc = new AcceptedStudent();
     }
+
     public function index()
     {
 
@@ -50,7 +52,8 @@ class LecturerController extends BaseController
     }
 
 
-    public function createSingle(){
+    public function createSingle()
+    {
         $batch_id = getCurrentBatch()['batch_id'];
         $data = [
             'sv_name' => $this->request->getPost('sv_name'),
@@ -61,9 +64,7 @@ class LecturerController extends BaseController
             'quota_number' => $this->request->getPost('sv_quota')
         ];
 
-//        validation ....
-
-        $temp_pwd = explode('@', $data['sv_email'])[0];
+        $temp_pwd = explode('@', $data['user_email'])[0];
         $temp_pwd = strtolower($temp_pwd);
         $temp_pwd = password_hash($temp_pwd, PASSWORD_DEFAULT);
         $userData = [
@@ -72,7 +73,6 @@ class LecturerController extends BaseController
             'user_password' => $temp_pwd
         ];
         $uid = $this->usermodel->registerPerson($userData);
-
         $svData = [
             'user_id' => $uid,
             'sv_name' => $data['sv_name'],
@@ -82,9 +82,9 @@ class LecturerController extends BaseController
         ];
         $sv_id = $this->supervisor->register($svData);
         $res = $this->quota->newSupervisor($sv_id, $batch_id, $data['quota_number']);
-        if($res){
+        if ($res) {
             return redirect()->back()->with('success', 'Supervisor created successfully');
-        }else{
+        } else {
             return redirect()->back()->with('errors', 'Failed to create supervisor');
         }
     }
@@ -93,32 +93,22 @@ class LecturerController extends BaseController
     {
         $file = $this->request->getFile('sv_file');
 
-        // Validate the uploaded file
         if ($file->isValid() && !$file->hasMoved()) {
             // Get the file path to read from
             $filePath = $file->getTempName();
 
             try {
-                // Use IOFactory to automatically detect the file type and load it
                 $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($filePath);
-
-                // Get active sheet and convert to array
                 $sheet = $spreadsheet->getActiveSheet();
                 $data = $sheet->toArray();
 
                 $batchData = [];
-
-                // Adjust the loop to start from row 4 (index 3, because arrays are 0-indexed)
                 for ($i = 3; $i < count($data); $i++) {
                     $row = $data[$i];
-
-                    // Check if the row has enough data (you can customize this based on your data structure)
                     if (count($row) < 5) {
                         continue; // Skip rows that don't have enough data
                     }
-
                     $dep_id = 0;
-                    // Set department id based on the 5th column (index 4)
                     if ($row[4] == 'BIS') {
                         $dep_id = 1;
                     } elseif ($row[4] == 'BIM') {
@@ -132,7 +122,6 @@ class LecturerController extends BaseController
                     } else {
                         return redirect()->back()->with('errors', 'Invalid department in file format');
                     }
-
                     $batchData[] = [
                         'sv_name' => $row[0],
                         'user_email' => $row[1],
@@ -143,13 +132,11 @@ class LecturerController extends BaseController
                         'user_password' => password_hash(explode('@', strtolower($row[1]))[0], PASSWORD_DEFAULT),
                     ];
                 }
-
                 if ($this->insertBatch($batchData)) {
                     return redirect()->back()->with('success', 'Supervisors created successfully');
                 } else {
                     return redirect()->back()->with('errors', 'Failed to create supervisors');
                 }
-
             } catch (\PhpOffice\PhpSpreadsheet\Reader\Exception $e) {
                 return redirect()->back()->with('errors', 'Failed to load file: ' . $e->getMessage());
             }
@@ -157,7 +144,6 @@ class LecturerController extends BaseController
             return redirect()->back()->with('errors', 'No file uploaded or file is invalid');
         }
     }
-
 
 
     private function insertBatch(array $batchData)
@@ -260,7 +246,8 @@ class LecturerController extends BaseController
         return view('content/coordinator/supervision', ['supervisors' => $supervisors]);
     }
 
-    public function updateSupervision(){
+    public function updateSupervision()
+    {
         $newCsrfToken = csrf_hash(); // Get new CSRF token
 
         $batch_id = $this->request->getJSON(true)['batch_id'];
@@ -304,8 +291,6 @@ class LecturerController extends BaseController
     {
         $new_csrf_token = csrf_hash();
         $res = $this->request->getJSON(true);
-
-        // Check if request contains required fields
         if (!isset($res['sv_id'], $res['newQuota'], $res['batch_id'])) {
             return api_response(400, "Invalid input")->setHeader('X-CSRF-TOKEN', $new_csrf_token);
         }
@@ -313,8 +298,6 @@ class LecturerController extends BaseController
         $sv_id = $res['sv_id'];
         $new_quota = $res['newQuota'];
         $batch_id = $res['batch_id'];
-
-        // Debugging: Check if values are received correctly
         log_message('debug', "Received data: sv_id=$sv_id, newQuota=$new_quota, batch_id=$batch_id");
 
         $result = $this->quota->updateQuota($sv_id, $new_quota, $batch_id);
@@ -326,7 +309,8 @@ class LecturerController extends BaseController
         }
     }
 
-    public function testingJson(){
+    public function testingJson()
+    {
 //        $value = getRegistrationLimit();
 //        $period = checkRegistrationPeriod();
 //        $start = $period['start'];
@@ -334,15 +318,18 @@ class LecturerController extends BaseController
 //        var_dump("Registration limit: $value, Start period: $start, End period: $end");
 
 
-        if(getAnnouncementNoti()['email']){
-            $item = [
-                'to' => "tamjinhorngdbb@gmail.com",
-                'message' => "testing 01",
-                'link' => base_url(),
-                'view' => "email/dashboard_noti"
-            ];
-            Service('queue')->push("notifications", "notification", $item);
-        }
+//        if(getAnnouncementNoti()['email']){
+//            $item = [
+//                'to' => "tamjinhorngdbb@gmail.com",
+//                'message' => "testing 01",
+//                'link' => base_url(),
+//                'view' => "email/dashboard_noti"
+//            ];
+//            Service('queue')->push("notifications", "notification", $item);
+//        }
+
+
+
         exit();
     }
 

@@ -2,32 +2,22 @@
     "notifications": {
         "announcements": {
             "email": {
-                "enabled": false,
-                "template": "default_announcement.html"
-            },
-            "whatsapp": {
-                "enabled": false,
-                "template": "default_announcement.txt"
+                "enabled": false
             }
         },
         "requests": {
             "email": {
-                "enabled": false,
-                "template": "default_request.html"
-            },
-            "whatsapp": {
-                "enabled": false,
-                "template": "default_request.txt"
+                "enabled": false
             }
         }
     },
     "registration": {
         "date-limits": {
-            "enabled": true
+            "enabled": false
         },
         "period": {
-            "start": "2025-04-22",
-            "end": "2025-04-23"
+            "start": "2025-04-01",
+            "end": "2025-04-03"
         }
     }
 }

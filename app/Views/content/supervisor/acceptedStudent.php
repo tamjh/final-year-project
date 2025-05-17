@@ -8,6 +8,9 @@
 
 <?= $this->section('scriptPattern') ?>
     <script src="<?= base_url('assets/script/supervisor/acceptedStudent.js') ?>"></script>
+    <script>
+        const whatsappIcon = "<?= base_url("assets/image/whatsappIcon.png") ?>"
+    </script>
 <?= $this->endSection() ?>
 
 <?= $this->section('main') ?>
@@ -18,10 +21,11 @@
                 <div class="batch-selector">
                     <select name="selection_batch" class="form-select" id="batch-select">
                         <?php foreach (getAllBatches() as $batch): ?>
-                            <option value="<?= $batch['batch_id'] ?>">
-                                <?= $batch['start_year'] . '/' . $batch['end_year'] ?>
+                            <option value="<?= $batch['batch_id'] ?>"
+                                <?= $batch['batch_id'] === getCurrentBatch()['batch_id'] ? 'selected' : '' ?>
+                            >
+                                <?= $batch['start_year'] . '/' . $batch['end_year'] . ' Semester '. $batch['semester'] ?>
                             </option>
-                            <option value="2">2025/2026</option>
                         <?php endforeach; ?>
                     </select>
                 </div>
@@ -33,6 +37,8 @@
                 <div class="students-grid">
                     <?php foreach ($students as $student): ?>
                         <div class="student-card">
+                            <a href="<?= route_to("accStudentDetail", $student['stu_id']) ?>">
+
                             <div class="card-header">
                                 <button class="remove-student-btn" data-id="<?= $student['stu_id'] ?>">
                                     <i class="fas fa-user-minus"></i> Remove
@@ -44,14 +50,20 @@
                                      class="profile-image">
                             </div>
                             <div class="student-info">
-                                <h3 class="student-name"><?= $student['stu_name'] ?></h3>
+                                <div class="student-contact">
+                                    <h3 class="student-name"><?= $student['stu_name'] ?></h3>
+                                    <a href="https://wa.me/+60<?= $student['stu_phone'] ?>" target="_blank">
+                                        <img src="<?= base_url("assets/image/whatsappIcon.png") ?>" alt="whatsapp">
+                                    </a>
+                                </div>
+
                                 <div class="student-meta">
                                     <p class="project-title">
                                         <i class="fas fa-file-alt"></i>
                                         <span><?= $student['pro_title'] ?? "No title yet" ?></span>
                                     </p>
                                 </div>
-                            </div>
+                            </div></a>
                         </div>
                     <?php endforeach; ?>
                 </div>

@@ -51,7 +51,10 @@ Register
                 </div>
                 <div class="col-md-6">
                     <label for="phone" class="form-label">Phone</label>
-                    <input type="tel" id="phone" name="phone" class="form-control" value="<?= old('phone') ?>">
+                    <div class="input-group">
+                        <span class="input-group-addon">+60</span>
+                        <input type="tel" id="phone" name="phone" class="form-control" value="<?= old('phone') ?>">
+                    </div>
                 </div>
             </div>
 

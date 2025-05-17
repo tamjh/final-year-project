@@ -19,6 +19,15 @@ body {
 .login-card input {
     border-radius: 8px;
 }
+
+.input-group-addon{
+    background-color: white;
+    display: flex;
+    align-items: center;
+    padding-inline: 5px;
+    border-radius: 5%;
+}
+
 .login-btn {
     background-color: #333;
     color: white;

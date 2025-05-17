@@ -40,34 +40,42 @@
     }
     ?>
 
-    <div class="lect-list">
-        <div class="paginated-items">
-            <?php if (isset($supervisors)) {
-                foreach ($supervisors as $supervisor): ?>
-                    <div class="row lec-cont">
-                        <div class="lect col-md-8 col-sm-12">
-                            <a href="<?= route_to('lecturerDetail', $supervisor['sv_id']) ?>" class="lect-link">
-                                <div>
-                                    <div class="lect-name"><?= esc($supervisor['sv_name']) ?></div>
-                                    <div class="lect_quota">Available Quota: <?= esc($supervisor['quota']['qt_total']-$supervisor['quota']['qt_used']) ?>
-                                        / <?= esc($supervisor['quota']['qt_total']) ?>
+    <?php if(getIsCurrentBatch()): ?>
+        <div class="lect-list">
+            <div class="paginated-items">
+                <?php if (isset($supervisors)) {
+                    foreach ($supervisors as $supervisor): ?>
+                        <div class="row lec-cont">
+                            <div class="lect col-md-8 col-sm-12">
+                                <a href="<?= route_to('lecturerDetail', $supervisor['sv_id']) ?>" class="lect-link">
+                                    <div>
+                                        <div class="lect-name"><?= esc($supervisor['sv_name']) ?></div>
+                                        <div class="lect_quota">Available Quota: <?= esc($supervisor['quota']['qt_total']-$supervisor['quota']['qt_used']) ?>
+                                            / <?= esc($supervisor['quota']['qt_total']) ?>
+                                        </div>
                                     </div>
-                                </div>
-                            </a>
+                                </a>
+                            </div>
+                            <div class="col-md-4 col-sm-12 d-flex justify-content-center align-items-center">
+                                <button class="applyButton btn btn-primary" data-id="<?= $supervisor['sv_id'] ?>"
+                                        data-name="<?= $supervisor['sv_name'] ?>">Apply
+                                </button>
+                            </div>
                         </div>
-                        <div class="col-md-4 col-sm-12 d-flex justify-content-center align-items-center">
-                            <button class="applyButton btn btn-primary" data-id="<?= $supervisor['sv_id'] ?>"
-                                    data-name="<?= $supervisor['sv_name'] ?>">Apply
-                            </button>
-                        </div>
-                    </div>
-                <?php endforeach;
-            } ?>
+                    <?php endforeach;
+                } ?>
+            </div>
+            <div class="control-class" style="float: right;">
+                <div class="pagination-controls"></div>
+            </div>
         </div>
-        <div class="control-class" style="float: right;">
-            <div class="pagination-controls"></div>
+    <?php else: ?>
+        <div class="empty-state">
+            <i class="fas fa-user-graduate"></i>
+            <h2>Not Student in This Batch</h2>
+            <p>You are not belonging to this batch.</p>
         </div>
-    </div>
+    <?php endif; ?>
 
 </div>
 

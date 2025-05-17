@@ -21,21 +21,25 @@
         <div class="container">
             <div class="header-section">
                 <div class="header-content" id="arrow-down">
-                    <p>Non-Supervisor Student ▼</p>
+                    <p>Student with no supervisor ▼</p>
                 </div>
-                <button class="download-button btn btn-primary" id="download_non">Download</button>
+                <div class="btn-options">
+                    <button class="download-button btn btn-primary" id="download_non_pdf" onclick="non_downloadPDF()">Download As PDF</button>
+                    <button class="download-button btn btn-primary" id="download_non">Download As Excel</button>
+                </div>
+
             </div>
             <div class="table-section" id="non-sv-student-table">
-                <div class="batch-selection">
-                    Selection batch:
-                    <select name="non_stu_selection_batch">
-                        <?php foreach (getAllBatches() as $batch): ?>
-                            <option value="<?php echo $batch['batch_id']; ?>" selected="<?= getCurrentBatch()['batch_id'] == $batch['batch_id'] ?>">
-                                <?php echo $batch['start_year'] . '/' . $batch['end_year']; ?>
-                            </option>
-                        <?php endforeach; ?>
-                    </select>
-                </div>
+<!--                <div class="batch-selection">-->
+<!--                    Selection batch:-->
+<!--                    <select name="non_stu_selection_batch">-->
+<!--                        --><?php //foreach (getAllBatches() as $batch): ?>
+<!--                            <option value="--><?php //echo $batch['batch_id']; ?><!--" selected="--><?php //= getCurrentBatch()['batch_id'] == $batch['batch_id'] ?><!--">-->
+<!--                                --><?php //echo $batch['start_year'] . '/' . $batch['end_year']; ?>
+<!--                            </option>-->
+<!--                        --><?php //endforeach; ?>
+<!--                    </select>-->
+<!--                </div>-->
                 <table id="non-sv-table" class="student-table">
                     <thead>
                     <tr>
@@ -66,7 +70,12 @@
                 <div class="header-content" id="all-arrow-down">
                     <p>All Student ▼</p>
                 </div>
-                <button class="download-button btn btn-primary" id="download_all">Download</button>
+                <div class="btn-options">
+
+                <button class="download-button btn btn-primary" id="download_all_pdf" onclick="all_downloadPDF()">Download As PDF</button>
+
+                <button class="download-button btn btn-primary" id="download_all">Download As Excel</button>
+                </div>
             </div>
             <div class="table-section" id="all-student-table">
                 <div class="batch-selection">
@@ -74,7 +83,7 @@
                     <select name="selection_batch">
                         <?php foreach (getAllBatches() as $batch): ?>
                             <option value="<?php echo $batch['batch_id']; ?>" selected="<?= getCurrentBatch()['batch_id'] == $batch['batch_id'] ?>">
-                                <?php echo $batch['start_year'] . '/' . $batch['end_year']; ?>
+                                <?php echo $batch['start_year'] . '/' . $batch['end_year'] . ' Semester ' . $batch['semester']; ?>
                             </option>
                         <?php endforeach; ?>
                     </select>
@@ -98,15 +107,8 @@
                                 <td><?= htmlspecialchars($student['phone']) ?></td>
                                 <td><?= htmlspecialchars($student['email']) ?></td>
                                 <td>
-                                    <select name="dep_id" class="form-select"
-                                            onchange="updateDepartment(this, <?= $student['stu_id'] ?>, <?= $student['department_id'] ?>)">
-                                        <?php foreach (getDepartment() as $dep_id => $dep_name): ?>
-                                            <option value="<?= $dep_id ?>"
-                                                <?= ($student['department_id'] == $dep_id) ? "selected" : "" ?>>
-                                                <?= htmlspecialchars($dep_name) ?>
-                                            </option>
-                                        <?php endforeach; ?>
-                                    </select>
+
+                                    <?= getCertainDepartment($student['department_id']) ?>
                                 </td>
                             </tr>
                         <?php endforeach;
@@ -115,6 +117,15 @@
                     </tbody>
                 </table>
             </div>
+
+            <div class="non-sv-student-pdf-section">
+                <?= view("content/coordinator/non_sv_student_pdf") ?>
+            </div>
+
+            <div class="all-student-pdf-section">
+                <?= view("content/coordinator/all_student_pdf") ?>
+            </div>
+
         </div>
     </div>
 
@@ -215,7 +226,8 @@
     <script>
         var start_year = <?php echo getCurrentBatch()['start_year'] ?>;
         var end_year = <?php echo getCurrentBatch()['end_year'] ?>;
-        var batch = start_year + "/" + end_year;
+        var semester = <?php echo getCurrentBatch()['semester'] ?>;
+        var batch = start_year + "/" + end_year + " Semester " + semester;
     </script>
     <script>
         const department = <?= json_encode(getDepartment(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
@@ -223,4 +235,6 @@
     <script src="<?= base_url('assets/library/table2excel/dist/table2excel.js') ?>"></script>
     <script type="text/javascript" src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
     <script src="<?= base_url('assets/script/coordinator/undergraduateList.js'); ?>"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
 <?= $this->endSection() ?>

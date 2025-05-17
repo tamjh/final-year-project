@@ -12,7 +12,7 @@
         <p>Batch </p>
         <select class="form-select" name="batch_id" id="batch">
             <?php foreach ($batches as $batch) { ?>
-                <option value="<?= $batch['batch_id'] ?>" selected="<?= getCurrentBatch()['batch_id'] == $batch['batch_id'] ?>"><?= $batch['start_year'] ?> / <?= $batch['end_year'] ?></option>
+                <option value="<?= $batch['batch_id'] ?>" selected="<?= getCurrentBatch()['batch_id'] == $batch['batch_id'] ?>"><?= $batch['start_year'] ?> / <?= $batch['end_year'] ?> Semester <?= $batch['semester'] ?></option>
             <?php } ?>
         </select>
     </div>
@@ -52,10 +52,10 @@
                 <tr>
                     <th>Course</th>
                     <th>Student</th>
+                    <th>Requested to</th>
                     <th>Requested Date</th>
                     <th class="propose-title-col">Propose Title</th>
                     <th>Status</th>
-                    <th>Accept</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -65,31 +65,10 @@
                         <tr>
                             <td><?= getCertainDepartment($request['dep_id']) ?></td>
                             <td><?= $request['stu_name'] ?></td>
+                            <td><?= $request['sv_name'] ?></td>
                             <td><?= $request['app_create_at'] ?></td>
                             <td class="propose-title-col"><?= $request['pro_title'] ?? "No propose title" ?></td>
                             <td id="status-<?= $request['app_id'] ?>"><?= $request['app_status'] ?></td>
-                            <td id="button-<?= $request['app_id'] ?>" data-appId="<?= $request['app_id'] ?>">
-                                <?php if ($request['app_status'] === 'pending') { ?>
-                                    <button class="submit-btn btn btn-success"
-                                            data-student-id="<?= $request['stu_id'] ?>"
-                                            data-action="accept">Accept
-                                    </button>
-                                    <button class="submit-btn btn btn-danger"
-                                            data-student-id="<?= $request['stu_id'] ?>"
-                                            data-action="reject">Reject
-                                    </button>
-                                <?php } elseif ($request['app_status'] === 'rejected') { ?>
-                                    <button class="submit-btn btn btn-primary"
-                                            data-student-id="<?= $request['stu_id'] ?>"
-                                            data-action="reconsider">Reconsider
-                                    </button>
-                                <?php }else{ ?>
-                                <button class="submit-btn btn btn-danger"
-                                        data-student-id="<?= $request['stu_id'] ?>"
-                                        data-action="remove">Remove
-                                </button>
-                                <?php } ?>
-                            </td>
                         </tr>
                         <?php
                     }

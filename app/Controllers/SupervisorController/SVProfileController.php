@@ -85,12 +85,9 @@ class SVProfileController extends BaseController
 
     public function updateSVProfile()
     {
-
         $uid = user_id();
         $request = new svProfileValidation();
         $validation = \Config\Services::validation();
-
-        // Retrieve the form fields
         $editorContent = $this->request->getPost('editorContent');
         $userName = $this->request->getPost('user_name');
         $userEmail = $this->request->getPost('user_email');
@@ -104,10 +101,7 @@ class SVProfileController extends BaseController
             'user_phone' => $userPhone,
             'requirement' => $editorContent
         ];
-
         Services::validation()->setRules($request->getRules(), $request->getMessages());
-
-        // Run the validation
         if (!Services::validation()->run($userData)) {
             // Return to the form with errors if validation fails
             return redirect()->back()->with('errors', Services::validation()->getErrors())->withInput();
@@ -116,20 +110,14 @@ class SVProfileController extends BaseController
         $user_data = [
             'user_email' => $userData['user_email'],
         ];
-
         $sv_data = [
             'sv_name' => $userData['user_name'],
             'sv_office' => $userData['user_office'],
             'sv_phone' => $userData['user_phone'],
             'sv_requirement' => $userData['requirement'],
         ];
-
-        // Proceed with profile update logic here
-
         $sv_res = $this->supervisor->updateProfile($uid, $sv_data);
         $user_res = $this->usermodel->updateUser($uid, $user_data);
-
-        // Check if both updates were successful
         if ($sv_res && $user_res) {
             return redirect()->back()->with('success', 'Profile updated successfully');
         } else {

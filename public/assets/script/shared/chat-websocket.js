@@ -111,7 +111,7 @@ class ChatWebSocket {
 
     this.messagePollingInterval = setInterval(() => {
       if (this.connected) {
-        console.log("Polling for new messages");
+        // console.log("Polling for new messages");
         this.loadMessages();
       }
     }, 1500);
@@ -154,11 +154,14 @@ class ChatWebSocket {
   async loadMessages() {
     try {
       const role = document.getElementById("user-role").value;
+      const chatroomId = this.chatroomId; // Store for closure
+      // Add the chatroom ID as a query parameter to properly filter messages
       const response = await fetch(
         role === "supervisor"
-          ? `/supervisor/chat/messages/${this.chatroomId}`
-          : `/student/chat/messages/${this.chatroomId}`,
+          ? `/supervisor/chat/messages/${chatroomId}`
+          : `/student/chat/messages/${chatroomId}`,
       );
+
       if (!response.ok) {
         const data = await response.json();
         throw new Error(data.error || "Failed to load messages");
@@ -166,10 +169,20 @@ class ChatWebSocket {
 
       const data = await response.json();
       if (data.status === "success") {
-        console.log("Messages loaded:", data.messages.length);
-        // Trigger message display update in the main chat.js
+        // Filter messages to ensure only those matching current chatroom ID are processed
+        const filteredMessages = data.messages.filter((msg) => {
+          // Check both possible property names for chatroom ID
+          console.log(msg);
+          const msgChatroomId = msg.cr_id || msg.chatroom_id;
+          return String(msgChatroomId) === String(chatroomId); // Use string comparison
+        });
+
+        // Dispatch event with filtered messages and include chatroom ID
         const event = new CustomEvent("messagesLoaded", {
-          detail: { messages: data.messages },
+          detail: {
+            messages: filteredMessages,
+            chatroomId: chatroomId,
+          },
         });
         document.dispatchEvent(event);
       }
@@ -202,9 +215,11 @@ class ChatWebSocket {
           sender_id: message.userId,
           content: message.content,
           timestamp: message.timestamp,
+          chatroomId: this.chatroomId, // Include chatroom ID for filtering
         },
       });
       document.dispatchEvent(event);
+
       const role = document.getElementById("user-role").value;
       const endpoint =
         role === "supervisor"
@@ -297,12 +312,10 @@ window.addEventListener("beforeunload", () => {
 });
 
 document.addEventListener("DOMContentLoaded", function () {
-  // 移动端菜单切换
   const menuToggle = document.querySelector(".menu-toggle");
   const chatList = document.querySelector(".chat-list");
 
   if (menuToggle && chatList) {
-    // 添加点击事件监听器
     menuToggle.addEventListener("click", (e) => {
       e.stopPropagation();
       chatList.classList.toggle("active");
@@ -312,7 +325,6 @@ document.addEventListener("DOMContentLoaded", function () {
       );
     });
 
-    // 点击聊天室时关闭菜单（在移动端）
     const chatPersons = document.querySelectorAll(".person");
     chatPersons.forEach((person) => {
       person.addEventListener("click", () => {

@@ -21,7 +21,7 @@ class Notification extends BaseJob implements JobInterface
 
         $email = Services::email();
         $email->setTo($data['to']);
-        $email->setSubject("New Notification from FSKTM FYP Supervisor Selection System");
+        $email->setSubject("New Notification from FSKTM FYP Supervision System");
         $email->setMessage(view($view, $emailData));
 
         try {

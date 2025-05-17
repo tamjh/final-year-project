@@ -13,7 +13,7 @@ class Batch extends Model
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
-    protected $allowedFields    = ['start_year', 'end_year'];
+    protected $allowedFields    = ['start_year', 'end_year', 'semester'];
 
     protected bool $allowEmptyInserts = false;
     protected bool $updateOnlyChanged = true;
@@ -39,14 +39,14 @@ class Batch extends Model
     }
 
     public function getLatestBatch(){
-        $res = $this->orderBy('end_year', 'desc')->first();
+        $res = $this->orderBy('end_year', 'desc')->orderBy('semester', 'desc')->first();
 
         return $res;
     }
 
     public function getBatch($id){
         $res = $this->where('batch_id', $id)->first();
-        return $res['start_year']. "/" .$res['end_year'];
+        return $res['start_year']. "/" .$res['end_year'] . " Semester " . $res['semester'];
     }
 
     public function getAllBatch(){

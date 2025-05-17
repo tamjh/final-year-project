@@ -37,6 +37,26 @@ document.addEventListener("DOMContentLoaded", function () {
             endDateInput.attr("readonly", true);
           }
         });
+      } else if (name === "application_date-limits-enabled") {
+        const dataApp = {
+          type: "application",
+          category: "date-limits",
+          field: "enabled",
+          action: isChecked,
+        };
+        console.log("Sending application toggle data:", dataApp); // Debug log
+
+        saveConfig(dataApp, null, () => {
+          const startDateInput = $('input[name="application_period_start"]');
+          const endDateInput = $('input[name="application_period_end"]');
+          if (isChecked) {
+            startDateInput.removeAttr("readonly");
+            endDateInput.removeAttr("readonly");
+          } else {
+            startDateInput.attr("readonly", true);
+            endDateInput.attr("readonly", true);
+          }
+        });
       }
     },
   );
@@ -45,13 +65,26 @@ document.addEventListener("DOMContentLoaded", function () {
     "change",
     '.date-range-picker input[type="date"]',
     function () {
-      const field = this.name; // 'registration_period_start' or 'registration_period_end'
+      const name = this.name; // 'registration_period_start' or 'application_period_end'
       const value = this.value;
 
+      let type, field;
+
+      if (name.startsWith("registration_period_")) {
+        type = "registration";
+        field = name.replace("registration_period_", ""); // 'start' or 'end'
+      } else if (name.startsWith("application_period_")) {
+        type = "application";
+        field = name.replace("application_period_", ""); // 'start' or 'end'
+      } else {
+        console.error("Unknown date field:", name);
+        return;
+      }
+
       const data = {
-        type: "registration",
+        type: type,
         category: "period",
-        field: field.replace("registration_period_", ""), // 'start' or 'end'
+        field: field,
         action: value,
       };
 

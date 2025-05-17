@@ -2,11 +2,11 @@
 
 <?= $this->section('stylePattern') ?>
     <link rel="stylesheet" href="<?= base_url('assets/style/shared/chat.css') ?>">
-    <link rel="stylesheet" href="<?= base_url('assets/style/student/chat.css') ?>">
 <?= $this->endSection() ?>
 
 <?= $this->section('scriptPattern') ?>
     <script src="<?= base_url('assets/script/shared/chat.js') ?>"></script>
+    <script src="<?= base_url('assets/script/shared/chat-search.js') ?>"></script>
     <script src="<?= base_url('assets/script/shared/chat-websocket.js') ?>"></script>
     <script>
         let base_url = '<?= base_url() ?>'
@@ -21,21 +21,21 @@
                 <div class="chat-list">
                     <div class="search">
                         <i class="fa-solid fa-magnifying-glass"></i>
-                        <input type="text" placeholder="Search...">
+                        <input type="text" name="search_bar" placeholder="Search...">
                     </div>
                     <div class="person-grp">
-                            <div class="person" data-chatroom-id="<?= $chatroom['cr_id'] ?>">
-                                <div class="chat-details">
-                                    <div class="chat-name">FYP Batch <?= $chatroom['year'] ?></div>
-                                    <div class="chat-desc">
-                                        <?= $chatroom['participant_count'] ?> participants
-                                    </div>
-                                </div>
-                                <div class="chat-time">
-                                    <div class="chat-date"><?= isset($chatroom['last_message_date']) ? $chatroom['last_message_date'] : '' ?></div>
-                                    <div class="chat-non-seen"><?= isset($chatroom['unread_count']) ? $chatroom['unread_count'] : '0' ?></div>
+                        <div class="person" data-chatroom-id="<?= $chatroom['cr_id'] ?>">
+                            <div class="chat-details">
+                                <div class="chat-name">FYP Batch <?= $chatroom['year'] ?></div>
+                                <div class="chat-desc">
+                                    <?= $chatroom['participant_count'] ?> participants
                                 </div>
                             </div>
+                            <div class="chat-time">
+                                <div class="chat-date"><?= isset($chatroom['last_message_date']) ? $chatroom['last_message_date'] : '' ?></div>
+                                <div class="chat-non-seen"><?= isset($chatroom['unread_count']) ? $chatroom['unread_count'] : '0' ?></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="resizer"></div>
@@ -66,12 +66,13 @@
             <?php } else { ?>
 
             <?php }
-        }else{ ?>
+        } else { ?>
             <div class="empty-chatroom">
                 <p>No chatroom yet!</p>
                 <p>Please find a supervisor first!</p>
             </div>
         <?php } ?>
+        <div class="chat-overlay"></div>
     </div>
 
 

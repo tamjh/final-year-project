@@ -17,7 +17,6 @@ $(document).ready(function () {
       }),
       success: function (response, textStatus, jqXHR) {
         console.log("Success:", response);
-        updateApplicationBadge();
         // Update CSRF token if needed
         var newCsrfToken = jqXHR.getResponseHeader("X-CSRF-TOKEN");
         if (newCsrfToken) {

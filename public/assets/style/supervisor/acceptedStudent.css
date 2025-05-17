@@ -164,6 +164,23 @@
     margin-top: 2rem;
 }
 
+.student-contact{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.student-contact img{
+    width: 30px;
+    height: 30px;
+}
+
+.student-contact img:hover{
+    cursor: pointer;
+}
+
 .empty-state i {
     font-size: 3rem;
     color: #bdc3c7;
@@ -178,6 +195,10 @@
 .empty-state p {
     color: #6c757d;
     margin: 0;
+}
+
+.students-grid a{
+    text-decoration: none;
 }
 
 

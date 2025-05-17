@@ -6,6 +6,7 @@
 
 <?= $this->section('scriptPattern') ?>
     <script src="<?= base_url('assets/script/coordinator/dashboard.js'); ?>"></script>
+
 <?= $this->endSection() ?>
 
 <?= $this->section('main') ?>
@@ -79,4 +80,6 @@
             </div>
         </div>
     </div>
+
+
 <?= $this->endSection() ?>

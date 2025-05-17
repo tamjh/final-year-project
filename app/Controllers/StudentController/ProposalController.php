@@ -35,43 +35,30 @@ class ProposalController extends BaseController
     {
         $stu_id = $this->student->getStudentByUserId(user_id())['stu_id'];
         $file = $this->request->getFile('pro_filePath');
-
         $data = [
             'pro_title' => $this->request->getPost('pro_title'),
             'pro_description' => $this->request->getPost('pro_description'),
         ];
-
         if ($file && $file->isValid() && !$file->hasMoved()) {
             if($file->getExtension() != 'pdf'){
-                return redirect()->back()->with('errors', 'Please upload a PDF file');
-            }
-            //file的名字
+                return redirect()->back()->with('errors', 'Please upload a PDF file');}
+            //file name
             $fileName = "user_" . $stu_id . "_proposal.pdf";
-            //增加data
             $data['pro_filePath'] = $fileName;
-
-            // 检查之前有没有proposal
+            // check previous proposal
             $existingProposal = $this->proposal->checkFile($stu_id);
-            //如果有
             if ($existingProposal && !empty($existingProposal['pro_filePath'])) {
-                //删掉proposal
-
+                //delete previous proposal
                 $oldPath = FCPATH . 'assets/pdf/' . $existingProposal['pro_filePath'];
                 if (file_exists($oldPath)) {
-                    unlink($oldPath);
-                }
-            }
-        }
-
+                    unlink($oldPath);}
+            }}
         if ($this->proposal->submitProposal($stu_id, $data)) {
             if (isset($fileName)) {
-                $file->move(FCPATH . 'assets/pdf/', $fileName);
-            }
+                $file->move(FCPATH . 'assets/pdf/', $fileName);}
             return redirect()->back()->with('success', 'Proposal submitted successfully');
         } else {
-            //失败
-            return redirect()->back()->with('error', 'Proposal submission failed, please try again');
-        }
+            return redirect()->back()->with('error', 'Proposal submission failed, please try again');}
     }
 
     public function deleteProposal()

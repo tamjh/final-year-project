@@ -232,15 +232,15 @@ class undergraduateController extends BaseController
         $currentBatch = getCurrentBatch();
         $start_year = $currentBatch['start_year'] + 1;
         $end_year = $currentBatch['end_year'] + 1;
-
+        $semester = $this->request->getPost('semester');
 
         $quota_total = $this->request->getPost('quota_total');
 
         $data = [
             'start_year' => $start_year,
             'end_year' => $end_year,
+            'semester' => $semester,
         ];
-
         $batch_id = $this->batch->insert($data);
         if($batch_id){
             $svId = [];
@@ -253,20 +253,15 @@ class undergraduateController extends BaseController
                     'batch_id' => $batch_id
                 ];
             }
-
             $quota_res = $this->quota->insertBatch($svId);
-
             if($quota_res){
                 return redirect()->back()->with('success', 'Batch created successfully');
-
             }else{
                 return redirect()->back()->with('errors', 'Failed to create batch');
             }
-
         }else{
             return redirect()->back()->with('errors', 'Failed to create batch');
         }
-
     }
 
     private function insertBatch(array $batchData)

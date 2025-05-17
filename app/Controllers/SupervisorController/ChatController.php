@@ -25,7 +25,7 @@ class ChatController extends BaseController
     {
         $session = session();
         
-        // 调试信息
+
         log_message('debug', 'Chat page accessed. Session data: ' . print_r($session->get(), true));
         
         if (!$session->get('user_id')) {
@@ -39,21 +39,7 @@ class ChatController extends BaseController
         // Get all chatrooms with additional info
         $allChatroom = $this->chatroom->findAllChatroom($sv_id);
 
-        // Get last message and unread count for each chatroom
-        foreach ($allChatroom as &$chatroom) {
-            // Get last message
-            $lastMessage = $this->message->where('cr_id', $chatroom['cr_id'])
-                ->orderBy('msg_created_at', 'DESC')
-                ->first();
 
-            if ($lastMessage) {
-                $chatroom['last_message_date'] = date('d M', strtotime($lastMessage['msg_created_at']));
-
-                // Get unread count - implement your own logic here
-                // This is just a placeholder
-                $chatroom['unread_count'] = 0;
-            }
-        }
 
         return view('content/supervisor/chat', [
             'userId' => $session->get('user_id'),
@@ -90,6 +76,7 @@ class ChatController extends BaseController
         $formattedMessages = array_map(function($msg) {
             return [
                 'id' => $msg['msg_id'],
+                'chatroom_id' => $msg['cr_id'],
                 'content' => $msg['msg_content'],
                 'timestamp' => $msg['msg_created_at'],
                 'sender' => [

@@ -6,7 +6,6 @@ function getAnnouncementNoti(){
 
     $data = [
         'email' => $config['notifications']['announcements']['email']['enabled'],
-        'whatsapp' => $config['notifications']['announcements']['whatsapp']['enabled'],
     ];
 
     return $data;
@@ -18,7 +17,6 @@ function getRequestNoti(){
 
     $data = [
         'email' => $config['notifications']['requests']['email']['enabled'],
-        'whatsapp' => $config['notifications']['requests']['whatsapp']['enabled'],
     ];
 
     return $data;
@@ -40,3 +38,5 @@ function checkRegistrationPeriod(){
     ];
     return $data;
 }
+
+

@@ -81,6 +81,7 @@ class ChatController extends BaseController
         $formattedMessages = array_map(function($msg) {
             return [
                 'id' => $msg['msg_id'],
+                'chatroom_id' => $msg['cr_id'],
                 'content' => $msg['msg_content'],
                 'timestamp' => $msg['msg_created_at'],
                 'sender' => [

@@ -84,17 +84,13 @@ class SVApplicationController extends BaseController
         $batch_id = getCurrentBatch()['batch_id'];
         $sv_id = $this->supervisor->SVProfileByUserId($id)['sv_id'];
         $result = $this->request->getJSON(true);
-
-        // Validate input
         if (!isset($result['result'], $result['data'])) {
             return api_response(400, 'Invalid request format')->setHeader('X-CSRF-TOKEN', $newCsrfToken);
         }
-
         $action = $result['result'];
-        $data = $result['data']; // This should be an array of {app_id: x, stu_id: y}
+        $data = $result['data'];
         $reason = $result['reason'] ?? null;
 
-        // Prepare data structures
         $student_uid = [];
         $list = [];
         $app_ids = [];
@@ -104,16 +100,12 @@ class SVApplicationController extends BaseController
             if (!isset($item['app_id'], $item['stu_id'])) {
                 continue; // Skip invalid entries
             }
-
             $app_ids[] = $item['app_id'];
             $student_ids[] = $item['stu_id'];
-
-            // Get student user_id
             $student = $this->student->getStudentByStuID($item['stu_id']);
             if ($student && isset($student['user_id'])) {
                 $student_uid[] = $student['user_id'];
             }
-
             $list[] = [
                 'stu_id' => $item['stu_id'],
                 'sv_id' => $sv_id,
@@ -126,9 +118,7 @@ class SVApplicationController extends BaseController
             if(!empty($chatroom) && isset($chatroom['cr_id'])) {
                 $cr_id = $chatroom['cr_id'];
             }else{
-                // create new chatroom
                 $cr_id = $this->chatroom->createChatroom($sv_id, $batch_id);
-                // add supervisor to new chatroom
                 $this->participate->addUser($cr_id, $id);
             }
             if($this->accstu->addMultiple($list) &&
@@ -152,7 +142,6 @@ class SVApplicationController extends BaseController
                 $code = 400;
             }
         }
-
         return api_response($code, $message, $data)->setHeader('X-CSRF-TOKEN', $newCsrfToken);
     }
 
@@ -179,5 +168,47 @@ class SVApplicationController extends BaseController
             $code = 400;
         }
         return api_response($code, $message, $result)->setHeader('X-CSRF-TOKEN', $newCsrfToken);
+    }
+
+    public function getAllStudent(){
+        $newCsrfToken = csrf_hash();
+        $batch_id = getCurrentBatch()['batch_id'];
+        $all_student = $this->student->getAllStudentByBatch($batch_id);
+        foreach ($all_student as &$student) {
+            $student['supervisor'] = $this->accstu->checkAcceptedStudent($student['stu_id']);
+        }
+
+        return api_response(200, 'success', $all_student)->setHeader('X-CSRF-TOKEN', $newCsrfToken);
+    }
+
+    public function sendInterestEmail(){
+        $uid = user_id();
+        $sv_name = $this->supervisor->SVProfileByUserId($uid)['sv_name'];
+        $sv_department_id = $this->supervisor->SVProfileByUserId($uid)['department_id'];
+        $sv_department = getCertainDepartment($sv_department_id);
+
+        $sv_info = [
+            'name' => $sv_name,
+            'department' => $sv_department,
+        ];
+
+        $data = $this->request->getJSON(true);
+        $student_id = $data['stu_id'];
+
+        $student_uid = $this->student->getStudentByStuID($student_id)['user_id'];
+        $student_email = $this->user->getUser($student_uid)['user_email'];
+        $this->sendNotification($student_email, $sv_info);
+
+        return api_response(200, "success", $sv_info)->setHeader('X-CSRF-TOKEN', csrf_hash());
+    }
+
+    private function sendNotification($email, $sv_info) {
+        $item = [
+            'to' => $email,
+            'message' => $sv_info['name'],
+            'link' => base_url(),
+            'view' => "email/interesting_noti"
+        ];
+        Service('queue')->push("notifications", "notification", $item);
     }
 }

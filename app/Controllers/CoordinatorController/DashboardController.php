@@ -69,16 +69,12 @@ class DashboardController extends BaseController
         ];
         $action = $this->request->getPost('action') ?? "insert";
 
-        // Set the validation rules and messages
         Services::validation()->setRules($request->getRules(), $request->getMessages());
-
-        // Run the validation
         if (!Services::validation()->run($data)) {
             $response = $this->response->setJSON([
                 'success' => false,
                 'message' => Services::validation()->getErrors(),
             ]);
-            // Add new CSRF token to response header
             $response->setHeader('X-CSRF-TOKEN', csrf_hash());
             return $response;
         }
@@ -92,18 +88,15 @@ class DashboardController extends BaseController
             ]);
         } else {
             $this->announcement->insert($data);
-
             if(getAnnouncementNoti()['email']){
                 $this->sendNotification($data['ann_view'], $data);
             }
-
             $response = $this->response->setJSON([
                 'success' => true,
                 'message' => 'Post created successfully',
                 'data' => $data
             ]);
         }
-
         // Add new CSRF token to response header
         $response->setHeader('X-CSRF-TOKEN', csrf_hash());
         return $response;

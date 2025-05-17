@@ -4,15 +4,21 @@ namespace App\Controllers\SupervisorController;
 
 use App\Controllers\BaseController;
 use App\Models\AcceptedStudent;
+use App\Models\Proposal;
+use App\Models\Student;
 use App\Models\Supervisor;
+use App\Models\UsersModel;
 
 class AcceptedStudentController extends BaseController
 {
-    private $sv, $acc;
+    private $sv, $acc, $student, $user, $proposal;
 
     public function __construct(){
         $this->sv = new Supervisor();
         $this->acc = new AcceptedStudent();
+        $this->student = new Student();
+        $this->user = new UsersModel();
+        $this->proposal = new Proposal();
     }
 
     public function index()
@@ -43,6 +49,13 @@ class AcceptedStudentController extends BaseController
         unset($student);
 
         return api_response(200, 'success', $allStudents)->setHeader('X-CSRF-TOKEN', $newCsrfToken);
+    }
+
+    public function studentDetail($stu_id){
+        $student = $this->student->getStudentByStuID($stu_id);
+        $student['email'] = $this->user->getUser($student['user_id'])['user_email'];
+        $student['proposal'] = $this->proposal->getProposal($stu_id);
+        return view('content/supervisor/acceptedStudentDetail', ['student' => $student]);
     }
 
 }

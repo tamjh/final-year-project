@@ -73,17 +73,14 @@
     <div class="content-box">
         <div class="interest-title">Supervisor Interested in Your Project</div>
 
-        <p>Dear <?= esc($student_name ?? 'Student') ?>,</p>
+        <p>Dear Student,</p>
 
-        <p>We're pleased to inform you that a supervisor has expressed interest in your project:</p>
-
+        <p>We're pleased to inform you that <?= esc($ann_title ?? 'Supervisor') ?> has expressed interest...</p>
         <div class="supervisor-info">
-            <strong>Supervisor:</strong> <?= esc($supervisor_name ?? 'Supervisor Name') ?><br>
-            <strong>Department:</strong> <?= esc($supervisor_dept ?? 'Department') ?><br>
-            <strong>Expertise:</strong> <?= esc($supervisor_expertise ?? 'Project Field') ?>
+            <strong>Supervisor:</strong> <?= esc($ann_title ?? 'Supervisor Name') ?><br>
         </div>
 
-        <p><?= esc($supervisor_message ?? 'The supervisor is interested in discussing your project further.') ?></p>
+        <p>The supervisor is interested in discussing your project further.</p>
 
         <div style="text-align: center; margin: 25px 0;">
             <a href="<?= esc($link ?? base_url()) ?>" class="button">View Supervisor Profile</a>
@@ -92,8 +89,7 @@
         <p>Next steps:</p>
         <ol>
             <li>Review the supervisor's profile</li>
-            <li>Respond to this interest notification</li>
-            <li>Schedule a meeting if interested</li>
+            <li>Send supervision request to that supervisor if suitable</li>
         </ol>
 
         <p>If the button doesn't work, copy and paste this link into your browser:<br>

@@ -2,27 +2,10 @@ let nonSvTable, allStudentTable;
 nonSvTable = new DataTable("#non-sv-table", {
   select: true,
   initComplete: function (settings, json) {
-    var api = this.api();
-    // Add dropdown filter to Department column
-    api.columns(4).every(function () {
-      var column = this;
-      var select = $(
-        '<select class="form-select input-sm"><option value="">Course</option></select>',
-      )
-        .appendTo($(column.header()).empty())
-        .on("change", function () {
-          var val = $.fn.dataTable.util.escapeRegex($(this).val());
-          column.search(val ? "^" + val + "$" : "", true, false).draw();
-        });
-
-      column
-        .data()
-        .unique()
-        .sort()
-        .each(function (d) {
-          select.append('<option value="' + d + '">' + d + "</option>");
-        });
-    });
+    // Improved department filter initialization for non-supervisor table
+    setTimeout(function () {
+      initializeDepartmentFilter(nonSvTable, 4, "department-filter");
+    }, 100); // Short delay to ensure data is loaded
   },
   columnDefs: [{ targets: [4], orderable: false }],
 });
@@ -31,57 +14,10 @@ allStudentTable = $("#all-student-id").DataTable({
   paging: true,
   searching: true,
   initComplete: function (settings, json) {
-    var api = this.api();
-    var column = api.columns(4); // Department column
-
-    // Clear previous dropdown
-    $(column.header()).empty();
-
-    // Create dropdown
-    var select = $(
-      '<select class="form-select input-sm"><option value="">Course</option></select>',
-    )
-      .appendTo($(column.header()))
-      .on("change", function () {
-        var selectedCourse = $(this).val();
-
-        // Custom filtering function
-        $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
-          if (selectedCourse === "") return true; // Show all if "All Courses" selected
-
-          var row = allStudentTable.row(dataIndex).node();
-          var selectedOption = $(row)
-            .find("td:eq(4) select option:selected")
-            .text()
-            .trim();
-          return selectedOption === selectedCourse;
-        });
-
-        allStudentTable.draw();
-        $.fn.dataTable.ext.search.pop(); // Remove filter after applying
-      });
-
-    // Extract course names from the select elements
-    var courses = [];
-    column
-      .nodes()
-      .to$()
-      .each(function () {
-        var $select = $(this).find("select");
-        if ($select.length) {
-          $select.find("option").each(function () {
-            var course = $(this).text().trim();
-            if (course && !courses.includes(course)) {
-              courses.push(course);
-            }
-          });
-        }
-      });
-
-    // Add sorted options
-    courses.sort().forEach(function (course) {
-      select.append('<option value="' + course + '">' + course + "</option>");
-    });
+    // Improved department filter initialization for all students table
+    setTimeout(function () {
+      initializeDepartmentFilter(allStudentTable, 4, "department-filter2");
+    }, 100); // Short delay to ensure data is loaded
   },
   columnDefs: [{ targets: [4], orderable: false }],
 });
@@ -171,15 +107,13 @@ $("#download_all").click(function () {
 });
 
 $("#download_non").click(function () {
-  // Add the custom title row
   var customRow = $("<tr>")
     .append(
       $("<td>")
-        .attr("colspan", 5) // Changed to colspan 6 to match all columns
+        .attr("colspan", 5)
         .text("Non-Supervisor students in batch " + batch),
     )
     .css({ "text-align": "center", "font-weight": "bold" });
-
   $("#all-student-id thead").prepend(customRow);
 
   // Store original values and HTML
@@ -206,19 +140,16 @@ $("#download_non").click(function () {
     name: "Students Data",
     filename: "students_batch_" + batch + ".xlsx",
   });
-
   table2excel.export($("#non-sv-table"));
 
-  // Restore original values
   $("#non-sv-table td:nth-child(3)").each(function (index) {
     $(this).text(originalPhones[index]);
     $(this).removeAttr("data-t");
   });
-
-  // Remove the temporary title row
   customRow.remove();
 });
 
+$("#download_all_pdf").click(() => {});
 // Fetch batch ID from selection dropdown
 let batch_id = $("select[name='selection_batch']").val();
 
@@ -228,40 +159,44 @@ $("select[name='selection_batch']").on("change", function () {
   sendAJAX(batch_id);
 });
 
-$("select[name='non_stu_selection_batch']").on("change", function () {
-  batch_id = $(this).val();
-  const url = "updateNonSVUndergraduateList";
-  const data = {
-    batch_id: batch_id,
-  };
-  requesting(
-    url,
-    "post",
-    data,
-    (response) => {
-      updateNonSV(response.data);
-    },
-    (response) => {
-      console.log(response);
-    },
-    (xhr) => console.log("Error:", xhr.responseText),
-  );
-});
+// $("select[name='non_stu_selection_batch']").on("change", function () {
+//   batch_id = $(this).val();
+//   const url = "updateNonSVUndergraduateList";
+//   const data = {
+//     batch_id: batch_id,
+//   };
+//   requesting(
+//     url,
+//     "post",
+//     data,
+//     (response) => {
+//       updateNonSV(response.data);
+//     },
+//     (response) => {
+//       console.log(response);
+//     },
+//     (xhr) => console.log("Error:", xhr.responseText),
+//   );
+// });
 
 $("#arrow-down").on("click", function () {
   let arrow = $("#arrow-down");
   let content = $("#non-sv-student-table");
   let downloadBtn = $("#download_non");
+  let downloadpdf = $("#download_non_pdf");
   if (arrow.text() === "Non-Supervisor Student ▲") {
     // ▼ (Down Arrow)
     arrow.text("Non-Supervisor Student ▼"); // ▲ (Up Arrow)
     content.slideToggle();
     downloadBtn.toggle();
+    downloadpdf.toggle();
     $(".header-for-non-sv").css({ "border-bottom": "1px grey solid" });
   } else {
     arrow.text("Non-Supervisor Student ▲");
     content.slideToggle();
     downloadBtn.toggle();
+    downloadpdf.toggle();
+
     $(".header-for-non-sv").css({ "border-bottom": "0px" });
   }
 });
@@ -271,17 +206,20 @@ $("#all-arrow-down").on("click", function () {
   let arrow = $("#all-arrow-down");
   let content = $("#all-student-table");
   let downloadBtn = $("#download_all");
+  let downloadPDF = $("#download_all_pdf");
   console.log("Current button display:", downloadBtn.css("display")); // Debug line
 
   if (arrow.text() === "All Student ▲") {
     arrow.text("All Student ▼");
     content.slideToggle();
     downloadBtn.toggle();
+    downloadPDF.toggle();
     $("#all-student-show").css({ "border-bottom": "1px grey solid" });
   } else {
     arrow.text("All Student ▲");
     content.slideToggle();
     downloadBtn.toggle();
+    downloadPDF.toggle();
     $("#all-student-show").css({ "border-bottom": "0px" });
   }
 });
@@ -359,6 +297,7 @@ function sendAJAX(batch_id) {
       // Check if response contains valid data
       if (response && response.data) {
         populateTable(response.data);
+        structurePDF(response.data);
       } else {
         console.log("Error: response.data is undefined or empty");
       }
@@ -382,29 +321,29 @@ function populateTable(data) {
   // Append new rows
   data.forEach((student) => {
     // Generate options
-    const options = Object.keys(department)
-      .map(
-        (dep_id) =>
-          `<option value="${dep_id}" ${Number(dep_id) === Number(student.department_id) ? "selected" : ""}>
-          ${department[dep_id]}
-      </option>`,
-      )
-      .join("");
+    // const options = Object.keys(department)
+    //   .map(
+    //     (dep_id) =>
+    //       `<option value="${dep_id}" ${Number(dep_id) === Number(student.department_id) ? "selected" : ""}>
+    //       ${department[dep_id]}
+    //   </option>`,
+    //   )
+    //   .join("");
+    //
+    // // Generate select component
+    // const selectHTML = `
+    //   <select name="dep_id" class="form-select" onchange="updateDepartment(this, ${student.stu_id}, ${student.department_id})">
+    //     ${options}
+    //   </select>`;
 
-    // Generate select component
-    const selectHTML = `
-      <select name="dep_id" class="form-select" onchange="updateDepartment(this, ${student.stu_id}, ${student.department_id})">
-        ${options}
-      </select>`;
-
-    // Add to DataTables
     table.row
       .add([
         student.name,
         student.matric,
         student.phone,
         student.email,
-        selectHTML,
+        // selectHTML
+        student.department_id,
       ])
       .draw(false);
   });
@@ -413,54 +352,35 @@ function populateTable(data) {
   reinitializeAllStudentCourseFilter();
 }
 
-function reinitializeAllStudentCourseFilter() {
-  var table = allStudentTable;
+const structurePDF = (data) => {
+  console.log(data);
+  const pdf = $(".all-student-pdf-section #all-report-pdf");
 
-  // Clear the existing dropdown in the header
-  $("#all-student-id thead tr:eq(0) th:eq(4) select").remove();
+  // Clear existing content
+  pdf.empty();
 
-  // Create a new dropdown filter
-  var select = $(
-    '<select class="form-select input-sm"><option value="">Course</option></select>',
-  )
-    .appendTo($("#all-student-id thead tr:eq(0) th:eq(4)").empty())
-    .on("change", function () {
-      var selectedCourse = $(this).val();
+  // Create a new <ol> element
+  const ol = $("<ol></ol>");
 
-      // Custom filtering function
-      $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
-        if (selectedCourse === "") return true; // Show all if "All Courses" selected
-
-        var row = allStudentTable.row(dataIndex).node();
-        var selectedOption = $(row)
-          .find("td:eq(4) select option:selected")
-          .text()
-          .trim();
-        return selectedOption === selectedCourse;
-      });
-
-      allStudentTable.draw();
-      $.fn.dataTable.ext.search.pop(); // Remove filter after applying
+  if (data.length > 0) {
+    data.forEach((student) => {
+      ol.append(`
+        <li>
+          ${student.name} (${student.matric})
+          <span class="email-address-span">${student.email}</span>
+        </li>
+      `);
     });
+  } else {
+    ol.append("<li>No student data available</li>");
+  }
 
-  // Extract course names from the select elements in the table body
-  var courses = [];
-  $("#all-student-id tbody tr").each(function () {
-    var courseText = $(this)
-      .find("td:eq(4) select option:selected")
-      .text()
-      .trim();
-    if (courseText && !courses.includes(courseText)) {
-      courses.push(courseText);
-    }
-  });
-
-  // Add sorted options
-  courses.sort().forEach(function (course) {
-    select.append('<option value="' + course + '">' + course + "</option>");
-  });
+  // Append the <ol> to the PDF container
+  pdf.append(ol);
+};
+function reinitializeAllStudentCourseFilter() {
+  initializeDepartmentFilter(allStudentTable, 4, "department-filter2");
 }
-
 function updateNonSV(data) {
   let table = $("#non-sv-table").DataTable();
   table.clear().draw();
@@ -493,31 +413,7 @@ function updateNonSV(data) {
 
 // Add new function to reinitialize non-sv course filter
 function reinitializeNonSVCourseFilter() {
-  var table = nonSvTable;
-
-  // Clear the existing dropdown and reinitialize
-  $("#non-sv-table thead tr:eq(0) th:eq(4) select").remove();
-
-  table.columns(4).every(function () {
-    var column = this;
-    var select = $(
-      '<select class="form-select input-sm"><option value="">Course</option></select>',
-    )
-      .appendTo($(column.header()).empty())
-      .on("change", function () {
-        var val = $.fn.dataTable.util.escapeRegex($(this).val());
-        column.search(val ? "^" + val + "$" : "", true, false).draw();
-      });
-
-    // Populate dropdown with unique courses
-    column
-      .data()
-      .unique()
-      .sort()
-      .each(function (d) {
-        select.append('<option value="' + d + '">' + d + "</option>");
-      });
-  });
+  initializeDepartmentFilter(nonSvTable, 4, "department-filter2");
 }
 
 $("#new-btn").click(function () {
@@ -541,3 +437,143 @@ $("#multi-stu").click(() => {
 $("#batch-btn").click(() => {
   $("#batchModel").modal("show");
 });
+
+const non_downloadPDF = () => {
+  const hiddenContent = document.getElementById("non-report-pdf");
+
+  const clone = hiddenContent.cloneNode(true);
+  clone.style.display = "block";
+  clone.style.padding = "0px";
+  clone.style.width = "100%";
+  clone.style.height = "100vh";
+  clone.style.margin = "0";
+  clone.style.paddingTop = "0";
+  clone.style.paddingBottom = "0";
+  clone.style.paddingLeft = "0";
+  clone.style.paddingRight = "0";
+  clone.style.position = "relative";
+
+  const title = document.createElement("h2");
+  const departmentFilter = $(".department-filter").val();
+  if (departmentFilter) {
+    title.innerText = `Non Supervision Students - ${departmentFilter} Department`;
+  } else {
+    title.innerText = "Non Supervision Students - All Departments";
+  }
+  clone.insertBefore(title, clone.firstChild);
+
+  document.body.appendChild(clone);
+  html2pdf()
+    .set({
+      margin: 0.5,
+      filename: "NON Supervision Students",
+      image: { type: "jpeg", quality: 0.98 },
+      html2canvas: { scale: 2 },
+      jsPDF: { unit: "in", format: "a4", orientation: "portrait" },
+    })
+    .from(clone)
+    .save()
+    .then(() => {
+      document.body.removeChild(clone);
+    });
+};
+
+const all_downloadPDF = () => {
+  const hiddenContent = document.getElementById("all-report-pdf");
+  const clone = hiddenContent.cloneNode(true);
+  clone.style.display = "block";
+  clone.style.padding = "0px";
+  clone.style.width = "100%";
+  clone.style.height = "100vh";
+  clone.style.margin = "0";
+  clone.style.paddingTop = "0";
+  clone.style.paddingBottom = "0";
+  clone.style.paddingLeft = "0";
+  clone.style.paddingRight = "0";
+  clone.style.position = "relative";
+
+  const title = document.createElement("h2");
+  const departmentFilter = $(".department-filter2").val();
+  if (departmentFilter) {
+    title.innerText = `Non Supervision Students - ${departmentFilter} Department`;
+  } else {
+    title.innerText = "Non Supervision Students - All Departments";
+  }
+  clone.insertBefore(title, clone.firstChild);
+  document.body.appendChild(clone);
+  html2pdf()
+    .set({
+      margin: 0.5,
+      filename: "All Students",
+      image: { type: "jpeg", quality: 0.98 },
+      html2canvas: { scale: 2 },
+      jsPDF: { unit: "in", format: "a4", orientation: "portrait" },
+    })
+    .from(clone)
+    .save()
+    .then(() => {
+      document.body.removeChild(clone);
+    });
+};
+
+function initializeDepartmentFilter(table, columnIndex, cssClass) {
+  var column = table.column(columnIndex);
+  var header = $(column.header());
+
+  // Clear any existing dropdown
+  header.empty();
+
+  // Create new dropdown with consistent styling
+  var select = $(
+    `<select class="form-select input-sm ${cssClass}"><option value="">Course</option></select>`,
+  )
+    .appendTo(header)
+    .on("change", function () {
+      var val = $.fn.dataTable.util.escapeRegex($(this).val());
+      column.search(val ? "^" + val + "$" : "", true, false).draw();
+    });
+
+  // Get all unique departments from data or use predefined list if data is incomplete
+  var departmentNames = [];
+
+  // First try to get values from the data
+  column.data().each(function (value) {
+    // Handle both ID and text format
+    let deptName = value;
+
+    // If value is a department ID, convert to name
+    if (!isNaN(value) && department[value]) {
+      deptName = department[value];
+    }
+
+    // If we have HTML content (like a select), extract the text
+    if (deptName && deptName.includes && deptName.includes("<select")) {
+      // Extract selected option text using regex
+      const match = /<option[^>]*selected[^>]*>(.*?)<\/option>/i.exec(deptName);
+      if (match && match[1]) {
+        deptName = match[1].trim();
+      }
+    }
+
+    if (deptName && !departmentNames.includes(deptName)) {
+      departmentNames.push(deptName);
+    }
+  });
+
+  // If we couldn't get departments from data, use our predefined list
+  // if (departmentNames.length === 0) {
+  //   departmentNames = Object.values(department);
+  // }
+
+  // Add sorted options to select dropdown
+  departmentNames.sort().forEach(function (deptName) {
+    select.append(`<option value="${deptName}">${deptName}</option>`);
+  });
+
+  // Ensure dropdown is visible and styled correctly
+  select.css({
+    width: "100%",
+    display: "block",
+    "margin-top": "5px",
+  });
+}

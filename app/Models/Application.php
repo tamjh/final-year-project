@@ -71,7 +71,7 @@ class Application extends Model
             ->select('a.*, stu.stu_name, stu.dep_id, sv.sv_name, p.pro_title')
             ->join('student stu', 'a.stu_id = stu.stu_id')
             ->join('supervisor sv', 'a.sv_id = sv.sv_id')
-            ->join('proposal p', 'stu.stu_id = p.stu_id', 'left') // LEFT JOIN
+            ->join('proposal p', 'stu.stu_id = p.stu_id', 'left')
             ->where('a.batch_id', $batch_id)
             ->orderBy('stu.dep_id')
             ->orderBy('a.app_create_at')

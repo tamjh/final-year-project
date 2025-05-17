@@ -3,12 +3,14 @@
 <?= $this->section('stylePattern') ?>
     <link rel="stylesheet" href="<?= base_url('assets/style/shared/pageTitle.css') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/style/supervisor/application.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/style/supervisor/application_cont.css') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/style/shared/alert-flash.css') ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <?= $this->endSection() ?>
 
 <?= $this->section('scriptPattern') ?>
     <script src="<?= base_url('assets/script/supervisor/application.js'); ?>"></script>
+    <script src="<?= base_url('assets/script/supervisor/application_cont.js'); ?>"></script>
     <script src="<?= base_url('assets/script/shared/bootstrap-flash-alert.js'); ?>"></script>
 <?= $this->endSection() ?>
 
@@ -84,7 +86,7 @@
                     </button>
                     <button type="button" class="btn btn-reject" id="reject-btn">
                         <i class="fas fa-times-circle"></i> Reject Selected
-                    </button>
+                      </button>
                 </div>
             <?php else: ?>
                 <div class="empty-state">
@@ -95,6 +97,20 @@
             <?php endif; ?>
         </div>
     </div>
+    <div class="all-student-trigger" id="allStudentTrigger">
+        <i class="fas fa-users"></i>
+        <h6>All Students</h6>
+    </div>
+
+    <div class="all-student-container" id="allStudentContainer">
+        <div class="title">
+            All Student
+            <span><?= getCurrentBatch()['start_year'] ?> / <?= getCurrentBatch()['end_year'] ?></span>
+        </div>
+        <div class="all-student-content">
+        </div>
+    </div>
+
 
     <!-- Rejection Modal -->
     <div class="modal fade" id="rejectionModal" tabindex="-1" role="dialog" aria-labelledby="rejectionModalLabel" aria-hidden="true">

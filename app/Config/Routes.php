@@ -63,8 +63,8 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
          * *************************
          */
         $routes->get('lecturer_list', [\App\Controllers\CoordinatorController\LecturerController::class, 'index'], ['as' => 'coor_lecturerList']);
-        $routes->post('create_single', [\App\Controllers\CoordinatorController\LecturerController::class, 'createSingle'], ['as' => 'createSingle']);
-        $routes->post('create_batch', [\App\Controllers\CoordinatorController\LecturerController::class, 'createBatch'], ['as' => 'createBatch']);
+        $routes->post('create_sv_single', [\App\Controllers\CoordinatorController\LecturerController::class, 'createSingle'], ['as' => 'createSingle']);
+        $routes->post('create_sv_batch', [\App\Controllers\CoordinatorController\LecturerController::class, 'createBatch'], ['as' => 'createBatch']);
         $routes->match(['get', 'post'], 'supervision', [\App\Controllers\CoordinatorController\LecturerController::class, 'supervision'], ['as' => 'supervision']);
         $routes->post('updateSupervision', [\App\Controllers\CoordinatorController\LecturerController::class, 'updateSupervision'], ['as' => 'updateSupervision']);
         $routes->post('updateSupervisorQuota', [\App\Controllers\CoordinatorController\LecturerController::class, 'updateQuota'], ['as' => 'updateQuota']);
@@ -166,13 +166,16 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
          */
         $routes->get('application', [\App\Controllers\SupervisorController\SVApplicationController::class, 'index'], ['as' => 'applicationList']);
         $routes->get('stu/(:num)', [\App\Controllers\SupervisorController\SVApplicationController::class, 'studentDetail'], ['as' => 'studentDetail']);
+        $routes->get('allStudent', [\App\Controllers\SupervisorController\SVApplicationController::class, 'getAllStudent'], ['as' => 'allStu']);
         $routes->post('result', [\App\Controllers\SupervisorController\SVApplicationController::class, 'applicationResult'], ['as' => 'result']);
+        $routes->post('interested', [\App\Controllers\SupervisorController\SVApplicationController::class, 'sendInterestEmail'], ['as' => 'interested']);
 
         /********************************
          *  accepted student management
          * ******************************
          */
         $routes->get('accepted', [\App\Controllers\SupervisorController\AcceptedStudentController::class, 'index'], ['as' => 'acceptedStudentList']);
+        $routes->get('stuInfo/(:num)', [\App\Controllers\SupervisorController\AcceptedStudentController::class, 'studentDetail'], ['as' => 'accStudentDetail']);
         $routes->post('remove', [\App\Controllers\SupervisorController\SVApplicationController::class, 'removeStudent'], ['as' => 'removeStudent']);
         $routes->post('updateStu', [\App\Controllers\SupervisorController\AcceptedStudentController::class, 'updateStudent'], ['as' => 'updateStudent']);
 

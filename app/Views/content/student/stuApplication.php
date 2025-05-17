@@ -66,7 +66,14 @@
                 <?php endif; ?>
 
             <?php endforeach;
-        } ?>
+        }else{ ?>
+            <div class="empty-state">
+                <i class="fa-solid fa-person-chalkboard"></i>
+                <h2>Empty Application Record</h2>
+                <p>You are not sending any application.</p>
+            </div>
+        <?php } ?>
+
     </div>
 
 

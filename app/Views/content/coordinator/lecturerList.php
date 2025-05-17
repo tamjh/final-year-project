@@ -55,7 +55,7 @@
                     <button class="btn btn-primary" id="multi-lect">Insert Batch of Supervisor</button>
 
                     <div class="form-single">
-                        <form action="<?= route_to("createSingle") ?>" method="post">
+                        <form action="/coordinator/create_sv_single" method="post">
                             <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>">
 
                             <input type="text" name="sv_name" class="form-control" placeholder="Supervisor Name" required/>
@@ -79,7 +79,7 @@
                     </div>
 
                     <div class="form-multi">
-                        <form action="<?= route_to("createBatch") ?>" method="post" enctype="multipart/form-data">
+                        <form action="/coordinator/create_sv_batch" method="post" enctype="multipart/form-data">
                             <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>">
 
                             <p class="form-description">Upload an Excel file containing supervisor records.</p>

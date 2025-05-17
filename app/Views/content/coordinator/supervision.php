@@ -13,14 +13,14 @@
         <?php foreach (getAllBatches() as $batch): ?>
             <option value="<?php echo $batch['batch_id']; ?>"
                     selected="<?= getCurrentBatch()['batch_id'] == $batch['batch_id'] ?>">
-                <?php echo $batch['start_year'] . '/' . $batch['end_year']; ?>
+                <?php echo $batch['start_year'] . '/' . $batch['end_year'] . ' Semester ' . $batch['semester'] ?>
             </option>
         <?php endforeach; ?>
     </select>
     <div class="supervisor-list-container">
         <div class="container" data-submit-url="<?= route_to("supervision") ?>">
 
-            <button class="download-button btn btn-primary" onclick="downloadStart()">Download Report</button>
+            <button class="download-button btn btn-primary" onclick="downloadStart()">Download Report PDF</button>
 
             <div class="table-section">
                 <table id="sv-table" class="supervisor-table">

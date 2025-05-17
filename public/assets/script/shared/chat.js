@@ -10,13 +10,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
   let currentChatroomId = null;
   let chatWebSocket = null;
-  const displayedMessageIds = new Set();
+  let displayedMessageIds = new Set(); // Track displayed message IDs per chatroom
 
   // Handle chatroom selection
   chatPersons.forEach(function (person) {
     person.addEventListener("click", function () {
-      const chatroomId = this.dataset.chatroomId;
+      let chatroomId = this.dataset.chatroomId;
       const chatroomName = this.querySelector(".chat-name").textContent;
+
+      // Skip if already on this chatroom
+      if (currentChatroomId === chatroomId) return;
 
       // Update UI state
       chatPersons.forEach((p) => p.classList.remove("active"));
@@ -29,10 +32,13 @@ document.addEventListener("DOMContentLoaded", function () {
       messageInput.disabled = false;
       sendButton.disabled = false;
 
-      // Reset message tracking
-      displayedMessageIds.clear();
+      // Clear the chat messages area
       chatMessages.innerHTML = "";
 
+      // Reset message tracking for the new chatroom
+      displayedMessageIds = new Set();
+
+      // Update current chatroom ID
       currentChatroomId = chatroomId;
 
       // Disconnect existing WebSocket if any
@@ -42,9 +48,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
       // Create new WebSocket connection
       chatWebSocket = new ChatWebSocket(chatroomId);
-
-      // We don't need to set onmessage directly anymore
-      // We'll use the custom events below
     });
   });
 
@@ -62,16 +65,29 @@ document.addEventListener("DOMContentLoaded", function () {
   // Listen for messages loaded event from ChatWebSocket
   document.addEventListener("messagesLoaded", (event) => {
     const messages = event.detail.messages;
+    console.log(messages);
+    // Only process messages for the current chatroom
+    const filteredMessages = messages.filter((msg) => {
+      console.log(msg);
+      const msgChatroomId = msg.cr_id || msg.chatroom_id;
+      return String(msgChatroomId) === String(currentChatroomId);
+    });
 
     // Process messages in order
-    messages.forEach((msg) => {
+    filteredMessages.forEach((msg) => {
       appendMessage(msg);
     });
   });
 
   // Listen for message sent event for immediate UI feedback
   document.addEventListener("messageSent", (event) => {
-    //appendMessage(event.detail);
+    const message = event.detail;
+
+    // Only append if it's for the current chatroom
+    if (message.chatroomId === currentChatroomId) {
+      appendMessage(message);
+    }
+
     scrollToBottom();
   });
 
@@ -85,7 +101,6 @@ document.addEventListener("DOMContentLoaded", function () {
         messageInput.value = "";
       }
     } else {
-      console.error("WebSocket not connected");
       // Show error message
       const errorDiv = document.createElement("div");
       errorDiv.classList.add("system-message");
@@ -113,6 +128,12 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
+    // Double-check the chatroom ID if available
+    const msgChatroomId = message.cr_id || message.chatroom_id;
+    if (msgChatroomId && String(msgChatroomId) !== String(currentChatroomId)) {
+      return; // Skip messages not belonging to the current chatroom
+    }
+
     // Add this message ID to our tracker if it exists
     if (messageId) {
       displayedMessageIds.add(messageId);
@@ -124,11 +145,13 @@ document.addEventListener("DOMContentLoaded", function () {
     // Use the correct property names based on the actual JSON structure
     // Handle both formats from WebSocket and API
     const senderId = message.sender?.id || message.sender_id;
-    const senderName = message.sender?.name;
+    const senderName = message.sender?.name || "User"; // Default name if not provided
     const messageContent = message.content || message.msg_content;
 
     // Determine if this is a sent or received message
-    messageDiv.classList.add(senderId == userId ? "sent" : "received");
+    messageDiv.classList.add(
+      String(senderId) === String(userId) ? "sent" : "received",
+    );
 
     // Format timestamp
     let timestamp;
@@ -148,7 +171,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     messageDiv.innerHTML = `
       <div class="message-content"> 
-        <div class="message-sender">${senderName}</div>
+        <div class="message-sender">${escapeHtml(senderName)}</div>
         <div class="message-text">${messageText}</div>
         <div class="message-time">${timestamp}</div>
       </div>
