@@ -30,7 +30,7 @@ class StudentProfileController extends BaseController
             'email' => $userProfile['user_email'],
             'role' => $userProfile['role_id'],
             'name' => $studentProfile['stu_name'],
-            'matric' => $studentProfile['stu_matric'],
+            'matric' => strtoupper($studentProfile['stu_matric']),
             'phone' => $studentProfile['stu_phone'],
             'cgpa' => $studentProfile['stu_cgpa'],
             'department' => $studentProfile['dep_id'],

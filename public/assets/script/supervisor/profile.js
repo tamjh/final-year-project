@@ -55,11 +55,17 @@ $(document).ready(function () {
       success: function (response) {
         if (response.data.avatar_url) {
           location.reload();
-          alert("Avatar deleted successfully.");
+          // alert("Avatar deleted successfully.");
+          showAlert("Success", "Avatar deleted successfully.", "success");
         }
       },
       error: function (error) {
-        alert("Failed to delete avatar.");
+        // alert("Failed to delete avatar.");
+        showAlert(
+          "Success",
+          "Avatar deleted failure. Please try again",
+          "danger",
+        );
       },
     });
   });

@@ -140,6 +140,13 @@ $(document).ready(function () {
       return;
     }
 
+    if (selected.length > qt_leave) {
+      alert(
+        `Selected student is excess available quota. Remaining quota: ${qt_leave}`,
+      );
+      return;
+    }
+
     sendResult(selected, "accepted");
   });
 

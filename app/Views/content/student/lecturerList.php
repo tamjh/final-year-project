@@ -27,13 +27,13 @@
         if ($isRequest['app_status'] == 'pending') {
             ?>
             <div class="alert alert-warning">
-                You are request to <?= esc($isRequest['sv_name']) ?>. Please waiting for approval.
+                You are requesting <?= esc($isRequest['sv_name']) ?>. Please wait for approval.
             </div>
             <?php
         } else if ($isRequest['app_status'] == 'accepted') {
             ?>
             <div class="alert alert-success">
-                You are accepted to <?= esc($isRequest['sv_name']) ?>. Congratulation!
+                You are accepted by <?= esc($isRequest['sv_name']) ?>. Congratulation!
             </div>
             <?php
         }

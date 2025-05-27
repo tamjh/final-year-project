@@ -25,7 +25,7 @@
             <div class="header-right">
                 <div class="user-profile">
                     <img src="<?= getAvatar() ?>" class="user-avatar" alt="User Avatar">
-                    <span class="user-name"><?= user()->name ?? 'User' ?></span>
+                    <span class="user-name"><?= strtoupper(user_role()) ?? 'User' ?></span>
                 </div>
             </div>
         </div>

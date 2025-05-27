@@ -33,7 +33,7 @@
             </div>
 
             <button type="button" class="btn btn-primary btn-lg avatar_btn" data-toggle="modal" data-target="#myModal">
-                Update Avatar
+                Update Image
             </button>
         </div>
 
@@ -120,7 +120,7 @@
             <!-- Modal content-->
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title">Uploading New Avatar</h4>
+                    <h4 class="modal-title">Uploading New Image</h4>
                 </div>
                 <form action="<?= route_to('updateStudentAvatar') ?>" method="post" enctype="multipart/form-data">
                     <!--enable csrf-->

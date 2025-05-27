@@ -2,21 +2,24 @@
 .all-student-trigger {
     position: fixed;
     right: 0;
-    bottom: 20px;
+    top: 90px;
     background: #2c7be5;
     color: white;
     padding: 12px 20px;
     border-radius: 6px;
     cursor: pointer;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    transition: all 0.3s ease;
+    transition: right 0.3s ease;
     z-index: 1001;
     display: flex;
     align-items: center;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     border: none;
     outline: none;
+
 }
+
+
 
 .all-student-trigger:hover {
     background: #1a68d1;
@@ -51,10 +54,11 @@
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     overflow: hidden;
     border-left: 1px solid #e0e0e0;
+    overscroll-behavior: contain;
 }
 
 .all-student-container.allow-display {
-    width: 30%;
+    width: 30vw;
     min-width: 350px;
 }
 
@@ -181,4 +185,41 @@ a{
     position: absolute;
     margin-left: 10px;
     color: #666;
+}
+/* 容器样式 */
+.all-student-container {
+    position: fixed;
+    top: 70px;
+    right: 0;
+    bottom: 0;
+    width: 0; /* 默认隐藏 */
+    background: #FFFFFF;
+    box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    border-left: 1px solid #e0e0e0;
+}
+
+/* 展开时宽度（30% 视口，最小 350px） */
+.all-student-container.allow-display {
+    width: 30vw; /* 关键：使用视口单位 */
+    min-width: 350px; /* 保证最小宽度 */
+}
+
+/* 触发按钮样式 */
+.all-student-trigger {
+    position: fixed;
+    right: 0;
+    top: 90px;
+    background: #2c7be5;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: right 0.3s ease; /* 平滑移动 */
+    z-index: 1001;
+    display: flex;
+    align-items: center;
 }

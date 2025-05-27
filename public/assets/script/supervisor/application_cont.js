@@ -4,15 +4,29 @@ $(document).ready(function () {
     const container = $(".all-student-container");
     container.toggleClass("allow-display");
 
-    // Adjust button position when panel is open
+    // 动态计算 right 值
     if (container.hasClass("allow-display")) {
-      $(".all-student-trigger").css("right", "calc(30%)");
-      // Load content only if not already loaded
-      if (!container.data("loaded")) {
-        loadStudentData();
-      }
+      const viewportWidth = $(window).width();
+
+      const containerWidth = Math.max(viewportWidth * 0.3, 350);
+      $(this).css("right", containerWidth + "px");
     } else {
-      $(".all-student-trigger").css("right", "0");
+      $(this).css("right", "0");
+    }
+
+    // 首次展开时加载数据
+    if (container.hasClass("allow-display") && !container.data("loaded")) {
+      loadStudentData();
+    }
+  });
+
+  // change trigger position
+  $(window).resize(function () {
+    if ($(".all-student-container").hasClass("allow-display")) {
+      const containerWidth = $(
+        ".all-student-container",
+      )[0].getBoundingClientRect().width;
+      $(".all-student-trigger").css("right", containerWidth + "px");
     }
   });
 

@@ -76,26 +76,41 @@
                 </table>
             </div>
 
-            <div id="report-pdf" style="display: none;">
-                <ol>
-                    <?php foreach ($supervisors as $supervisor): ?>
+            <div id="report-pdf" style="display: none; font-family: Arial, sans-serif; font-size: 14px; color: #333;">
+                <h2 style="text-align: center; border-bottom: 2px solid #333; padding-bottom: 8px; margin-bottom: 20px;">
+                    Supervisor-Student Report
+                </h2>
 
-                        <li>
-                            <?= $supervisor['sv_name'] ?>
-                            <ul>
-                                <?php $studentCount = count($supervisor['students']); ?>
-                                <?php if ($studentCount > 0): ?>
-                                    <?php foreach ($supervisor['students'] as $student): ?>
-                                        <li><?= $student['stu_name'] ?> - (<?= $student['stu_matric'] ?>)</li>
-                                    <?php endforeach; ?>
-                                <?php else: ?>
-                                    <li>No students assigned</li>
-                                <?php endif; ?>
-                            </ul>
-                        </li>
-                    <?php endforeach; ?>
-                </ol>
+                <!-- In your PHP view -->
+                <?php foreach ($supervisors as $supervisor): ?>
+                    <div style="margin-bottom: 25px;">
+                        <h3><?= esc($supervisor['sv_name']) ?></h3>
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+                            <thead>
+                            <tr style="background-color: #f2f2f2;">
+                                <th style="border: 1px solid #ccc; padding: 8px; text-align: left;">Student Name</th>
+                                <th style="border: 1px solid #ccc; padding: 8px; text-align: left;">Matric Number</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <?php if (!empty($supervisor['students'])): ?>
+                                <?php foreach ($supervisor['students'] as $student): ?>
+                                    <tr>
+                                        <td style="border: 1px solid #ccc; padding: 8px;"><?= esc($student['stu_name']) ?></td>
+                                        <td style="border: 1px solid #ccc; padding: 8px;"><?= esc($student['stu_matric']) ?></td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            <?php else: ?>
+                                <tr>
+                                    <td colspan="2" style="border: 1px solid #ccc; padding: 8px; font-style: italic;">No students assigned</td>
+                                </tr>
+                            <?php endif; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                <?php endforeach; ?>
             </div>
+
         </div>
     </div>
 <?= $this->endSection() ?>

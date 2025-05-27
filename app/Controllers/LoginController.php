@@ -98,7 +98,7 @@ class LoginController extends BaseController
             'matric_number' => $this->request->getPost('matric_number'),
             'email' => $this->request->getPost('email'),
             'course' => $this->request->getPost('course'),
-            'phone' => "+60" . $this->request->getPost('phone'),
+            'phone' => $this->request->getPost('phone'),
             'password' => $this->request->getPost('password'),
             'repassword' => $this->request->getPost('repassword'),
         ];

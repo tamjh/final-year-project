@@ -64,6 +64,7 @@ class Announcement extends Model
      */
 
     public function updateAnnouncement($id, $data){
+        $data['created_at'] = date('Y-m-d H:i:s'); // 或使用 Time::now()，取决于你的版本
         return $this->update($id, $data);
     }
 

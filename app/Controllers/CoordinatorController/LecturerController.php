@@ -236,7 +236,7 @@ class LecturerController extends BaseController
                 $supervisors[$sv_id]["students"][] = [
                     "stu_id" => $entry->stu_id,
                     "stu_name" => $entry->stu_name,
-                    "stu_matric" => $entry->stu_matric
+                    "stu_matric" => strtoupper($entry->stu_matric)
                 ];
             }
         }

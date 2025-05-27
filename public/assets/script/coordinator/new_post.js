@@ -54,10 +54,12 @@ $(document).ready(function () {
         updateCsrfToken(xhr);
 
         if (response.success) {
-          alert(response.message);
+          showAlert("Success", response.message, "success");
+          setTimeout(function () {
+            window.location.href = successUrl;
+          }, 2000);
           $("#postForm")[0].reset();
           editor.setHTML(""); // Clear editor on success
-          window.location.href = successUrl;
         } else {
           const display = $(".err-msg");
           const errors = response.message;

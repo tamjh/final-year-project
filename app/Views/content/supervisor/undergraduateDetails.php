@@ -64,7 +64,7 @@
                 <h1><?= $student['stu_name'] ?></h1>
                 <div class="student-meta">
                     <span class="badge department-badge"><?= getCertainDepartment($student['dep_id']) ?></span>
-                    <span class="matric-number"><?= $student['stu_matric'] ?></span>
+                    <span class="matric-number"><?= strtoupper($student['stu_matric']) ?></span>
                 </div>
             </div>
 

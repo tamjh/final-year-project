@@ -184,15 +184,15 @@ $("#arrow-down").on("click", function () {
   let content = $("#non-sv-student-table");
   let downloadBtn = $("#download_non");
   let downloadpdf = $("#download_non_pdf");
-  if (arrow.text() === "Non-Supervisor Student ▲") {
+  if (arrow.text() === "Student with no supervisor ▲") {
     // ▼ (Down Arrow)
-    arrow.text("Non-Supervisor Student ▼"); // ▲ (Up Arrow)
+    arrow.text("Student with no supervisor ▼"); // ▲ (Up Arrow)
     content.slideToggle();
     downloadBtn.toggle();
     downloadpdf.toggle();
     $(".header-for-non-sv").css({ "border-bottom": "1px grey solid" });
   } else {
-    arrow.text("Non-Supervisor Student ▲");
+    arrow.text("Student with no supervisor ▲");
     content.slideToggle();
     downloadBtn.toggle();
     downloadpdf.toggle();
@@ -438,82 +438,264 @@ $("#batch-btn").click(() => {
   $("#batchModel").modal("show");
 });
 
+// Fixed PDF download functions
 const non_downloadPDF = () => {
-  const hiddenContent = document.getElementById("non-report-pdf");
+  try {
+    // Get DataTable instance properly
+    const table = $("#non-sv-table").DataTable();
 
-  const clone = hiddenContent.cloneNode(true);
-  clone.style.display = "block";
-  clone.style.padding = "0px";
-  clone.style.width = "100%";
-  clone.style.height = "100vh";
-  clone.style.margin = "0";
-  clone.style.paddingTop = "0";
-  clone.style.paddingBottom = "0";
-  clone.style.paddingLeft = "0";
-  clone.style.paddingRight = "0";
-  clone.style.position = "relative";
+    if (!table) {
+      console.error("Non-SV DataTable not found");
+      alert("Table not initialized. Please refresh the page.");
+      return;
+    }
 
-  const title = document.createElement("h2");
-  const departmentFilter = $(".department-filter").val();
-  if (departmentFilter) {
-    title.innerText = `Non Supervision Students - ${departmentFilter} Department`;
-  } else {
-    title.innerText = "Non Supervision Students - All Departments";
-  }
-  clone.insertBefore(title, clone.firstChild);
+    // Get filtered data
+    const filteredData = table.rows({ search: "applied" }).data().toArray();
+    console.log("Non-SV Filtered data:", filteredData); // Debug log
 
-  document.body.appendChild(clone);
-  html2pdf()
-    .set({
+    // Create PDF container
+    const pdfContainer = document.createElement("div");
+    pdfContainer.style.cssText = `
+      display: block;
+      padding: 20px;
+      width: 100%;
+      margin: 0;
+      background: white;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      color: #333;
+    `;
+
+    // Get department filter value - check multiple possible selectors
+    let departmentFilter = "";
+    const filterSelectors = [
+      ".department-filter",
+      ".department-filter2",
+      "select[class*='department-filter']",
+    ];
+
+    for (const selector of filterSelectors) {
+      const filterElement = $(selector);
+      if (filterElement.length && filterElement.val()) {
+        departmentFilter = filterElement.val();
+        break;
+      }
+    }
+
+    const title = departmentFilter
+      ? `Student with no supervisor - ${departmentFilter} Department`
+      : "Student with no supervisor";
+
+    // Build table rows
+    let tableRows = "";
+    if (filteredData && filteredData.length > 0) {
+      filteredData.forEach((student, index) => {
+        // Ensure student data exists and has required fields
+        const name = student[0] || "N/A";
+        const matric = student[1] || "N/A";
+        const email = student[3] || "N/A";
+
+        tableRows += `
+          <tr>
+            <td style="border: 1px solid #ddd; padding: 8px;">${index + 1}</td>
+            <td style="border: 1px solid #ddd; padding: 8px;">${name}</td>
+            <td style="border: 1px solid #ddd; padding: 8px;">${matric}</td>
+            <td style="border: 1px solid #ddd; padding: 8px;">${email}</td>
+          </tr>
+        `;
+      });
+    } else {
+      tableRows =
+        '<tr><td colspan="4" style="text-align: center; color: #999; padding: 20px;">No student data available</td></tr>';
+    }
+
+    // Set PDF content
+    pdfContainer.innerHTML = `
+      <h2 style="text-align: center; border-bottom: 2px solid #333; padding-bottom: 6px; margin-bottom: 20px;">
+        ${title}
+      </h2>
+      <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+          <tr style="background-color: #f9f9f9;">
+            <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">#</th>
+            <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">Name</th>
+            <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">Matric Number</th>
+            <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">Email</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${tableRows}
+        </tbody>
+      </table>
+    `;
+
+    // Add to DOM temporarily
+    document.body.appendChild(pdfContainer);
+
+    // Generate PDF
+    const opt = {
       margin: 0.5,
-      filename: "NON Supervision Students",
+      filename: `Student_with_no_supervisor${departmentFilter ? "_" + departmentFilter.replace(/[^a-zA-Z0-9]/g, "_") : ""}.pdf`,
       image: { type: "jpeg", quality: 0.98 },
-      html2canvas: { scale: 2 },
+      html2canvas: {
+        scale: 2,
+        useCORS: true,
+        scrollX: 0,
+        scrollY: 0,
+      },
       jsPDF: { unit: "in", format: "a4", orientation: "portrait" },
-    })
-    .from(clone)
-    .save()
-    .then(() => {
-      document.body.removeChild(clone);
-    });
+    };
+
+    html2pdf()
+      .set(opt)
+      .from(pdfContainer)
+      .save()
+      .then(() => {
+        console.log("PDF generated successfully");
+        document.body.removeChild(pdfContainer);
+      })
+      .catch((error) => {
+        console.error("PDF generation failed:", error);
+        if (document.body.contains(pdfContainer)) {
+          document.body.removeChild(pdfContainer);
+        }
+        alert("Failed to generate PDF. Please try again.");
+      });
+  } catch (error) {
+    console.error("Error in non_downloadPDF:", error);
+    alert("An error occurred while generating the PDF.");
+  }
 };
 
-const all_downloadPDF = () => {
-  const hiddenContent = document.getElementById("all-report-pdf");
-  const clone = hiddenContent.cloneNode(true);
-  clone.style.display = "block";
-  clone.style.padding = "0px";
-  clone.style.width = "100%";
-  clone.style.height = "100vh";
-  clone.style.margin = "0";
-  clone.style.paddingTop = "0";
-  clone.style.paddingBottom = "0";
-  clone.style.paddingLeft = "0";
-  clone.style.paddingRight = "0";
-  clone.style.position = "relative";
+// Fixed PDF download functions
 
-  const title = document.createElement("h2");
-  const departmentFilter = $(".department-filter2").val();
-  if (departmentFilter) {
-    title.innerText = `Non Supervision Students - ${departmentFilter} Department`;
-  } else {
-    title.innerText = "Non Supervision Students - All Departments";
-  }
-  clone.insertBefore(title, clone.firstChild);
-  document.body.appendChild(clone);
-  html2pdf()
-    .set({
+const all_downloadPDF = () => {
+  try {
+    // Get DataTable instance properly
+    const table = $("#all-student-id").DataTable();
+
+    if (!table) {
+      console.error("All Students DataTable not found");
+      alert("Table not initialized. Please refresh the page.");
+      return;
+    }
+
+    // Get filtered data
+    const filteredData = table.rows({ search: "applied" }).data().toArray();
+    console.log("All Students Filtered data:", filteredData); // Debug log
+
+    // Create PDF container
+    const pdfContainer = document.createElement("div");
+    pdfContainer.style.cssText = `
+      display: block;
+      padding: 20px;
+      width: 100%;
+      margin: 0;
+      background: white;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      color: #333;
+    `;
+
+    // Get department filter value
+    let departmentFilter = "";
+    const filterSelectors = [
+      ".department-filter2",
+      ".department-filter",
+      "select[class*='department-filter']",
+    ];
+
+    for (const selector of filterSelectors) {
+      const filterElement = $(selector);
+      if (filterElement.length && filterElement.val()) {
+        departmentFilter = filterElement.val();
+        break;
+      }
+    }
+
+    const title = departmentFilter
+      ? `All Students - ${departmentFilter} Department`
+      : "All Students";
+
+    // Build table rows
+    let tableRows = "";
+    if (filteredData && filteredData.length > 0) {
+      filteredData.forEach((student, index) => {
+        const name = student[0] || "N/A";
+        const matric = student[1] || "N/A";
+        const email = student[3] || "N/A";
+
+        tableRows += `
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px;">${index + 1}</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">${name}</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">${matric}</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">${email}</td>
+          </tr>
+        `;
+      });
+    } else {
+      tableRows =
+        '<tr><td colspan="4" style="text-align: center; color: #888; padding: 20px;">No student data available</td></tr>';
+    }
+
+    // Set PDF content
+    pdfContainer.innerHTML = `
+      <h2 style="text-align: center; border-bottom: 2px solid #333; padding-bottom: 5px; margin-bottom: 20px;">
+        ${title}
+      </h2>
+      <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+          <tr style="background-color: #f2f2f2;">
+            <th style="border: 1px solid #ccc; padding: 8px; text-align: left;">#</th>
+            <th style="border: 1px solid #ccc; padding: 8px; text-align: left;">Name</th>
+            <th style="border: 1px solid #ccc; padding: 8px; text-align: left;">Matric No</th>
+            <th style="border: 1px solid #ccc; padding: 8px; text-align: left;">Email</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${tableRows}
+        </tbody>
+      </table>
+    `;
+
+    // Add to DOM temporarily
+    document.body.appendChild(pdfContainer);
+
+    // Generate PDF
+    const opt = {
       margin: 0.5,
-      filename: "All Students",
+      filename: `All_Students${departmentFilter ? "_" + departmentFilter.replace(/[^a-zA-Z0-9]/g, "_") : ""}.pdf`,
       image: { type: "jpeg", quality: 0.98 },
-      html2canvas: { scale: 2 },
+      html2canvas: {
+        scale: 2,
+        useCORS: true,
+        scrollX: 0,
+        scrollY: 0,
+      },
       jsPDF: { unit: "in", format: "a4", orientation: "portrait" },
-    })
-    .from(clone)
-    .save()
-    .then(() => {
-      document.body.removeChild(clone);
-    });
+    };
+
+    html2pdf()
+      .set(opt)
+      .from(pdfContainer)
+      .save()
+      .then(() => {
+        console.log("PDF generated successfully");
+        document.body.removeChild(pdfContainer);
+      })
+      .catch((error) => {
+        console.error("PDF generation failed:", error);
+        if (document.body.contains(pdfContainer)) {
+          document.body.removeChild(pdfContainer);
+        }
+        alert("Failed to generate PDF. Please try again.");
+      });
+  } catch (error) {
+    console.error("Error in all_downloadPDF:", error);
+    alert("An error occurred while generating the PDF.");
+  }
 };
 
 function initializeDepartmentFilter(table, columnIndex, cssClass) {

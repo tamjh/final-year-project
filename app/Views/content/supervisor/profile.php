@@ -37,7 +37,7 @@ https://cdn.jsdelivr.net/npm/@toast-ui/editor@3.2.2/dist/toastui-editor.min.css
             <img src="<?= getAvatar(); ?>" alt="">
         </div>
         <button type="button" class="btn btn-primary btn-lg avatar_btn" data-toggle="modal" data-target="#myModal">
-            Update Avatar
+            Update Image
         </button>
     </div>
     <form id="profileForm" class="profile_form" action="<?= route_to("updateSVProfile") ?>" method="post">
@@ -104,7 +104,7 @@ https://cdn.jsdelivr.net/npm/@toast-ui/editor@3.2.2/dist/toastui-editor.min.css
         <!-- Modal content-->
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title">Uploading New Avatar</h4>
+                <h4 class="modal-title">Uploading New Image</h4>
             </div>
             <form action="<?= route_to('updateSVAvatar') ?>" method="post" enctype="multipart/form-data">
                 <!--enable csrf-->

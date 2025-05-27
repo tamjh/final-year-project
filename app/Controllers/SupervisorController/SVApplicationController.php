@@ -37,20 +37,19 @@ class SVApplicationController extends BaseController
         $svid = $this->supervisor->SVProfileByUserId($user_id)['sv_id'];
         $applicationRequest = $this->application->getApplicationRequest($svid, $batch_id);
 
-        $hasRejected = false; // 用于检查是否有 reject 发生
+        $hasRejected = false;
 
         foreach ($applicationRequest as &$app) {
             $app['student'] = $this->student->getStudentByStuID($app['stu_id']);
             $app['proposal'] = $this->proposal->getProposal($app['stu_id']);
 
-            $createdAt = date_create($app['app_create_at']); // 申请提交时间
-            $now = date_create('now'); // 当前时间
-            $diff = date_diff($createdAt, $now); // 计算时间差
+            $createdAt = date_create($app['app_create_at']);
+            $now = date_create('now');
+            $diff = date_diff($createdAt, $now);
 
-            // 如果距离 `created_at` 超过 5 天，则自动拒绝申请
             if ($diff->days >= 5) {
                 $this->application->rejectApplication($app['app_id'], "Timeout! Please send application again.");
-                $hasRejected = true; // 标记有数据被更新
+                $hasRejected = true;
             }
         }
 
