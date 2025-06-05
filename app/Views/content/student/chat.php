@@ -1,79 +1,77 @@
 <?= $this->extend('layout/student_nav') ?>
 
 <?= $this->section('stylePattern') ?>
-    <link rel="stylesheet" href="<?= base_url('assets/style/shared/chat.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/style/shared/chat.css') ?>">
 <?= $this->endSection() ?>
 
 <?= $this->section('scriptPattern') ?>
-    <script src="<?= base_url('assets/script/shared/chat.js') ?>"></script>
-    <script src="<?= base_url('assets/script/shared/chat-search.js') ?>"></script>
-    <script src="<?= base_url('assets/script/shared/chat-websocket.js') ?>"></script>
-    <script>
-        let base_url = '<?= base_url() ?>'
-    </script>
+<script src="<?= base_url('assets/script/shared/chat.js') ?>"></script>
+<script src="<?= base_url('assets/script/shared/chat-search.js') ?>"></script>
+<script src="<?= base_url('assets/script/shared/chat-websocket.js') ?>"></script>
+<script>
+    let base_url = '<?= base_url() ?>'
+</script>
 <?= $this->endSection() ?>
 
 <?= $this->section('main') ?>
 
-    <div class="chatting-container" style="overflow-y: hidden">
-        <?php if (isset($chatroom)) {
-            if (count($chatroom) > 0) { ?>
-                <div class="chat-list">
-                    <div class="search">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                        <input type="text" name="search_bar" placeholder="Search...">
-                    </div>
-                    <div class="person-grp">
-                        <div class="person" data-chatroom-id="<?= $chatroom['cr_id'] ?>">
-                            <div class="chat-details">
-                                <div class="chat-name">FYP Batch <?= $chatroom['year'] ?></div>
-                                <div class="chat-desc">
-                                    <?= $chatroom['participant_count'] ?> participants
-                                </div>
-                            </div>
-                            <div class="chat-time">
-                                <div class="chat-date"><?= isset($chatroom['last_message_date']) ? $chatroom['last_message_date'] : '' ?></div>
-                                <div class="chat-non-seen"><?= isset($chatroom['unread_count']) ? $chatroom['unread_count'] : '0' ?></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="resizer"></div>
-                <div class="chat-content">
-                    <div class="heading">
-                        <div class="menu-toggle">
-                            <i class="fa-solid fa-bars"></i>
-                        </div>
-                        <div class="heading-name">
-                            <span class="heading-name-meta" id="current-chatroom-name">Select a chatroom</span>
-                        </div>
+<div class="chatting-container" style="overflow-y: hidden">
+    <?php if (isset($chatroom) && is_array($chatroom) && count($chatroom) > 0) { ?>
 
-                    </div>
-                    <div class="chat-box" id="chat-messages">
-                        <div class="empty-message" id="empty-message">Select a chatroom to start messaging</div>
-                    </div>
-                    <div class="texting">
-                        <input type="text" id="message-input" placeholder="Type a message..." disabled>
-                        <button class="send" id="send-button" disabled><i class="fa-solid fa-paper-plane"></i></button>
-
-                        <!-- Hidden fields for WebSocket connection -->
-                        <input type="hidden" id="user-id" value="<?= user_id() ?>">
-                        <input type="hidden" id="chatroom-id" value="">
-                        <input type="hidden" id="session-id" value="<?= session_id() ?>">
-                        <input type="hidden" id="user-role" value="student">
-                    </div>
-                </div>
-            <?php } else { ?>
-
-            <?php }
-        } else { ?>
-            <div class="empty-chatroom">
-                <p>No chatroom yet!</p>
-                <p>Please find a supervisor first!</p>
+        <div class="chat-list">
+            <div class="search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" name="search_bar" placeholder="Search...">
             </div>
-        <?php } ?>
-        <div class="chat-overlay"></div>
-    </div>
+            <div class="person-grp">
+                <div class="person" data-chatroom-id="<?= $chatroom['cr_id'] ?>">
+                    <div class="chat-details">
+                        <div class="chat-name">FYP Batch <?= $chatroom['year'] ?></div>
+                        <div class="chat-desc">
+                            <?= isset($chatroom['participant_count']) ? $chatroom['participant_count'] : '0' ?> participants
+                        </div>
+                    </div>
+                    <div class="chat-time">
+                        <div class="chat-date"><?= isset($chatroom['last_message_date']) ? $chatroom['last_message_date'] : '' ?></div>
+                        <div class="chat-non-seen"><?= isset($chatroom['unread_count']) ? $chatroom['unread_count'] : '0' ?></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="resizer"></div>
+        <div class="chat-content">
+            <div class="heading">
+                <div class="menu-toggle">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+                <div class="heading-name">
+                    <span class="heading-name-meta" id="current-chatroom-name">Select a chatroom</span>
+                </div>
+
+            </div>
+            <div class="chat-box" id="chat-messages">
+                <div class="empty-message" id="empty-message">Select a chatroom to start messaging</div>
+            </div>
+            <div class="texting">
+                <input type="text" id="message-input" placeholder="Type a message..." disabled>
+                <button class="send" id="send-button" disabled><i class="fa-solid fa-paper-plane"></i></button>
+
+                <!-- Hidden fields for WebSocket connection -->
+                <input type="hidden" id="user-id" value="<?= user_id() ?>">
+                <input type="hidden" id="chatroom-id" value="">
+                <input type="hidden" id="session-id" value="<?= session_id() ?>">
+                <input type="hidden" id="user-role" value="student">
+            </div>
+        </div>
+    <?php
+    } else { ?>
+        <div class="empty-chatroom">
+            <p>No chatroom yet!</p>
+            <p>Please find a supervisor first!</p>
+        </div>
+    <?php } ?>
+    <div class="chat-overlay"></div>
+</div>
 
 
 <?= $this->endSection() ?>
