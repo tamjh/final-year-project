@@ -28,7 +28,7 @@ class ChatWebSocket {
     console.log(
       `Connecting to WebSocket with session ${sessionId} for chatroom ${this.chatroomId}`,
     );
-    this.ws = new WebSocket(`ws://localhost:8282?session_id=${sessionId}`);
+    this.ws = new WebSocket(`wss://final-year-project.up.railway.app?session_id=${sessionId}`);
 
     this.ws.onopen = () => {
       console.log("WebSocket connection established");
