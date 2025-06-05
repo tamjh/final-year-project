@@ -1,7 +1,7 @@
 <?php
 
 function getAnnouncementNoti(){
-    $configPath = WRITEPATH.'config/config.json';
+    $configPath = WRITEPATH.'config.json';
     $config = json_decode(file_get_contents($configPath), true);
 
     $data = [
@@ -12,7 +12,7 @@ function getAnnouncementNoti(){
 }
 
 function getRequestNoti(){
-    $configPath = WRITEPATH.'config/config.json';
+    $configPath = WRITEPATH.'config.json';
     $config = json_decode(file_get_contents($configPath), true);
 
     $data = [
@@ -23,13 +23,13 @@ function getRequestNoti(){
 }
 
 function getRegistrationLimit(){
-    $configPath = WRITEPATH.'config/config.json';
+    $configPath = WRITEPATH.'config.json';
     $config = json_decode(file_get_contents($configPath), true);
     return $config['registration']['date-limits']['enabled'];
 }
 
 function checkRegistrationPeriod(){
-    $configPath = WRITEPATH.'config/config.json';
+    $configPath = WRITEPATH.'config.json';
     $config = json_decode(file_get_contents($configPath), true);
 
     $data = [
