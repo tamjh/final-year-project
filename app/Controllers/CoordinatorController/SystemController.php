@@ -32,7 +32,6 @@ class SystemController extends BaseController
             "numberSv" => $numberSv,
             "config" => $jsonConfig,
         ];
-//        var_dump($data);exit();
         return view('content/coordinator/control', ['data' => $data]);
     }
 
