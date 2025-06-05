@@ -6,12 +6,13 @@ use App\Controllers\BaseController;
 use App\Models\Chatroom;
 use App\Models\ChatroomParticipate;
 use App\Models\Message;
+use App\Models\Student;
 use App\Models\Supervisor;
 use App\Models\UsersModel;
 
 class ChatController extends BaseController
 {
-    private $chatroom, $sv, $message, $chatParticipate, $user;
+    private $chatroom, $sv, $message, $chatParticipate, $user,$stu;
 
     public function __construct(){
         $this->chatroom = new Chatroom();
@@ -19,6 +20,7 @@ class ChatController extends BaseController
         $this->message = new Message();
         $this->user = new UsersModel();
         $this->chatParticipate = new ChatroomParticipate();
+        $this->stu = new Student();
     }
 
     public function index()
@@ -42,6 +44,33 @@ class ChatController extends BaseController
 
 
         return view('content/supervisor/chat', [
+            'userId' => $session->get('user_id'),
+            'userType' => $session->get('user_type'),
+            'chatrooms' => $allChatroom
+        ]);
+    }
+
+    public function stu_index()
+    {
+        $session = session();
+        
+
+        log_message('debug', 'Chat page accessed. Session data: ' . print_r($session->get(), true));
+        
+        if (!$session->get('user_id')) {
+            log_message('error', 'User not logged in attempting to access chat');
+            return redirect()->to('/login');
+        }
+
+        $uid = $session->get('user_id');
+        $stu_id = $this->stu->getStudentByUserId($uid)['stu_id'];
+
+        // Get all chatrooms with additional info
+        $allChatroom = $this->chatroom->findAllChatroom($stu_id);
+
+
+
+        return view('content/student/chat', [
             'userId' => $session->get('user_id'),
             'userType' => $session->get('user_type'),
             'chatrooms' => $allChatroom

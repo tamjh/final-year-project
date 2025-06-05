@@ -132,7 +132,7 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
          *  Chat
          * ******************************
          */
-        $routes->get('chat', [\App\Controllers\StudentController\ChatController::class, 'index'], ['as' => 'stu_chat']);
+        $routes->get('chat', [\App\Controllers\StudentController\ChatController::class, 'stu_index'], ['as' => 'stu_chat']);
         $routes->get('chat/messages/(:num)', [\App\Controllers\StudentController\ChatController::class, 'messages']);
         $routes->post('chat/sendStuMessage', [\App\Controllers\StudentController\ChatController::class, 'sendMessage'], ['as' => 'sendMessage']);
     });
