@@ -43,9 +43,6 @@ class ChatController extends BaseController
             $chatroom = $this->chatroom->findChatroom($sv_id, $batch_id);
         }
 
-
-
-
         return view('content/student/chat', [
             'userId' => $session->get('user_id'),
             'userType' => $session->get('user_type'),
