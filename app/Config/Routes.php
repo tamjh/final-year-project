@@ -50,13 +50,13 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
          *  student management
          * *************************
          */
-        $routes->get('undergraduate_list', [\App\Controllers\CoordinatorController\undergraduateController::class, 'index'], ['as' => 'undergraduateList']);
-        $routes->post('updateUndergraduateList', [\App\Controllers\CoordinatorController\undergraduateController::class, 'updateUndergraduateList'], ['as' => 'updateUndergraduateList']);
-        $routes->post('updateNonSVUndergraduateList', [\App\Controllers\CoordinatorController\undergraduateController::class, 'updateNonSVUndergraduateList'], ['as' => 'updateNonSVUndergraduateList']);
-        $routes->post('changeDepartment', [\App\Controllers\CoordinatorController\undergraduateController::class, 'changeDepartment'], ['as' => 'changeDepartment']);
-        $routes->post('create_single', [\App\Controllers\CoordinatorController\undergraduateController::class, 'createSingle'], ['as' => 'createStuSingle']);
-        $routes->post('create_batch', [\App\Controllers\CoordinatorController\undergraduateController::class, 'createBatch'], ['as' => 'createStuBatch']);
-        $routes->post('new_batch', [\App\Controllers\CoordinatorController\undergraduateController::class, 'createNewBatch'], ['as' => 'newBatch']);
+        $routes->get('undergraduate_list', [\App\Controllers\CoordinatorController\UndergraduateController::class, 'index'], ['as' => 'undergraduateList']);
+        $routes->post('updateUndergraduateList', [\App\Controllers\CoordinatorController\UndergraduateController::class, 'updateUndergraduateList'], ['as' => 'updateUndergraduateList']);
+        $routes->post('updateNonSVUndergraduateList', [\App\Controllers\CoordinatorController\UndergraduateController::class, 'updateNonSVUndergraduateList'], ['as' => 'updateNonSVUndergraduateList']);
+        $routes->post('changeDepartment', [\App\Controllers\CoordinatorController\UndergraduateController::class, 'changeDepartment'], ['as' => 'changeDepartment']);
+        $routes->post('create_single', [\App\Controllers\CoordinatorController\UndergraduateController::class, 'createSingle'], ['as' => 'createStuSingle']);
+        $routes->post('create_batch', [\App\Controllers\CoordinatorController\UndergraduateController::class, 'createBatch'], ['as' => 'createStuBatch']);
+        $routes->post('new_batch', [\App\Controllers\CoordinatorController\UndergraduateController::class, 'createNewBatch'], ['as' => 'newBatch']);
 
         /***************************
          *  supervisor management
