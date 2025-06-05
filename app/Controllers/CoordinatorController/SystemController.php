@@ -46,7 +46,7 @@ class SystemController extends BaseController
             ]);
         }
 
-        $configPath = APPPATH . 'Config/config.json';
+        $configPath = WRITEPATH . 'Config/config.json';
 
         try {
             // Read and decode config file with associative array flag
@@ -110,7 +110,7 @@ class SystemController extends BaseController
             ]);
         }
 
-        $configPath = APPPATH . 'Config/config.json';
+        $configPath = WRITEPATH . 'Config/config.json';
 
         try {
             $config = json_decode(file_get_contents($configPath), true);
