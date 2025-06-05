@@ -26,14 +26,12 @@ class ChatController extends BaseController
 
     public function index()
     {
-        $session = session();
-
-        if (!$session->get('user_id')) {
+        if (!user_id()) {
             log_message('error', 'User not logged in attempting to access chat');
             return redirect()->to('/login');
         }
 
-        $uid = $session->get('user_id');
+        $uid = user_id();
         $stu = $this->stu->getStudentByUserId($uid);
         $stu_id = $stu['stu_id'];
         $batch_id = $stu['batch_id'];
@@ -44,8 +42,8 @@ class ChatController extends BaseController
         }
 
         return view('content/student/chat', [
-            'userId' => $session->get('user_id'),
-            'userType' => $session->get('user_type'),
+            'userId' => user_id(),
+            'userType' => user_role(),
             'chatroom' => $chatroom ?? null,
         ]);
     }
