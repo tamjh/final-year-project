@@ -1,0 +1,23 @@
+{
+    "notifications": {
+        "announcements": {
+            "email": {
+                "enabled": false
+            }
+        },
+        "requests": {
+            "email": {
+                "enabled": false
+            }
+        }
+    },
+    "registration": {
+        "date-limits": {
+            "enabled": false
+        },
+        "period": {
+            "start": "2025-04-01",
+            "end": "2025-04-03"
+        }
+    }
+}
