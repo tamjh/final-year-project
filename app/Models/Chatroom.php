@@ -71,10 +71,13 @@ class Chatroom extends Model
     public function findChatroom($sv_id, $batch_id)
     {
         return $this->table('chatroom')
-            ->select("chatroom.*, CONCAT(batch.start_year, '/', batch.end_year) AS year, COUNT(chatroomparticipate.cr_id) AS participant_count")            ->join('batch', 'batch.batch_id = chatroom.batch_id')
+            ->select("chatroom.*, CONCAT(batch.start_year, '/', batch.end_year) AS year, COUNT(chatroomparticipate.cr_id) AS participant_count")
+            ->join('batch', 'batch.batch_id = chatroom.batch_id')
             ->join('chatroomparticipate', 'chatroom.cr_id = chatroomparticipate.cr_id', 'left')
             ->where(['chatroom.sv_id' => $sv_id, 'chatroom.batch_id' => $batch_id])
+            ->groupBy('chatroom.cr_id')
             ->first();
+
     }
 
     

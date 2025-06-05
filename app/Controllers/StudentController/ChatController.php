@@ -13,13 +13,12 @@ use App\Models\UsersModel;
 
 class ChatController extends BaseController
 {
-    private $chatroom, $stu, $message, $chatParticipate, $user, $accStu;
+    private $chatroom, $stu, $message, $chatParticipate, $accStu;
 
     public function __construct(){
         $this->chatroom = new Chatroom();
         $this->stu = new Student();
         $this->message = new Message();
-        $this->user = new UsersModel();
         $this->chatParticipate = new ChatroomParticipate();
         $this->accStu = new AcceptedStudent();
     }
