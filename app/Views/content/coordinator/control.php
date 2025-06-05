@@ -124,7 +124,7 @@
                     <h3>Current Active Batch</h3>
                     <div class="batch-card">
                         <div class="batch-years"><?= getCurrentBatch()['start_year'] ?>
-                            /<?= getCurrentBatch()['end_year'] ?></div>
+                            /<?= getCurrentBatch()['end_year'] ?> Semester <?= getCurrentBatch()['semester'] ?></div>
                         <div class="batch-meta">
                             <span><i class="fas fa-users"></i> <?= $data['numberStu'] ?> Students</span>
                             <span><i class="fas fa-user-tie"></i> <?= $data['numberSv'] ?> Supervisors</span>

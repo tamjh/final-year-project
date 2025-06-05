@@ -143,6 +143,12 @@ class undergraduateController extends BaseController
           'user_password' => password_hash($matric, PASSWORD_DEFAULT),
         ];
 
+
+        $check_exist_user = $this->userModel->findUserByEmail($email) || $this->student->getStudentByMatric($matric);
+        if ($check_exist_user) {
+            return redirect()->back()->with('errors', 'Student already exist');
+        }
+
         $user_id = $this->userModel->registerPerson($userData);
 
         $studentData = [

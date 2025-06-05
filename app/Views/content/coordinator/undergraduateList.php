@@ -2,7 +2,6 @@
 
 <?= $this->section('stylePattern') ?>
     <link rel="stylesheet" href="<?= base_url('assets/style/coordinator/undergraduateList.css') ?>">
-    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css"/>
 <?= $this->endSection() ?>
 
 <?= $this->section('main') ?>
@@ -233,8 +232,6 @@
         const department = <?= json_encode(getDepartment(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
     </script>
     <script src="<?= base_url('assets/library/table2excel/dist/table2excel.js') ?>"></script>
-    <script type="text/javascript" src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
     <script src="<?= base_url('assets/script/coordinator/undergraduateList.js'); ?>"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-
+    <script src="<?= base_url('assets/script/shared/html2pdf.bundle.min.js'); ?>"></script>
 <?= $this->endSection() ?>

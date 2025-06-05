@@ -146,6 +146,10 @@ class Supervisor extends Model
         return $data;
     }
 
+    public function getSVByName($name){
+        return $this->where('sv_name', $name)->findAll();
+    }
+
 
 
     /**

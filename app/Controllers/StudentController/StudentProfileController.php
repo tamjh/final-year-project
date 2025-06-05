@@ -14,12 +14,14 @@ class StudentProfileController extends BaseController
 {
     private $student, $user, $acc_student, $supervisor;
 
-    public function __construct(){
+    public function __construct()
+    {
         $this->student = new Student();
         $this->user = new UsersModel();
         $this->acc_student = new AcceptedStudent();
         $this->supervisor = new Supervisor();
     }
+
     public function studentProfile()
     {
         $id = user_id();
@@ -74,13 +76,13 @@ class StudentProfileController extends BaseController
         $uid = user_id();
         $student = new Student();
         $existingAvatar = $student->checkAvatar($uid);
-        if($student->deleteAvatar($uid)){
+        if ($student->deleteAvatar($uid)) {
             $oldPath = FCPATH . 'assets/image/user_avatar/' . $existingAvatar;
             if (file_exists($oldPath)) {
                 unlink($oldPath);
             }
             return api_response(200, 'Avatar deleted successfully', ['avatar_url' => getAvatar($uid)]);
-        }else{
+        } else {
             return api_response(200, 'failed...');
         }
 
@@ -137,13 +139,14 @@ class StudentProfileController extends BaseController
         }
     }
 
-    public function updatePwd() {
+    public function updatePwd()
+    {
         $newToken = csrf_hash();
         $uid = user_id();
         $pwd = $this->request->getPost('password');
         $user = $this->user->getUser($uid);
         $old_pwd = $user['user_password'];
-        if(password_verify($pwd, $old_pwd)) {
+        if (password_verify($pwd, $old_pwd)) {
             return $this->response
                 ->setStatusCode(400)
                 ->setJSON([

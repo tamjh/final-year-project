@@ -33,7 +33,6 @@ class LecturerController extends BaseController
             $userDetails = $this->usermodel->getUser($supervisor['user_id']);
             $quota1 = $this->quota->getQuota($supervisor['sv_id'], getCurrentBatch()['batch_id']);
 
-
             // Merge supervisor details with user email
             $supervisors[] = [
 //                'user_id' => $supervisor['user_id'],
@@ -72,6 +71,13 @@ class LecturerController extends BaseController
             'role_id' => 3,
             'user_password' => $temp_pwd
         ];
+
+        $check_exist_user = $this->usermodel->findUserByEmail($userData['user_email']) || $this->supervisor->getSVByName($data['sv_name']);
+        if ($check_exist_user) {
+            return redirect()->back()->with('errors', 'Supervisor already exist');
+        }
+
+
         $uid = $this->usermodel->registerPerson($userData);
         $svData = [
             'user_id' => $uid,
@@ -92,6 +98,8 @@ class LecturerController extends BaseController
     public function createBatch()
     {
         $file = $this->request->getFile('sv_file');
+        $errors = [];
+        $skipped = [];
 
         if ($file->isValid() && !$file->hasMoved()) {
             // Get the file path to read from
@@ -105,9 +113,15 @@ class LecturerController extends BaseController
                 $batchData = [];
                 for ($i = 3; $i < count($data); $i++) {
                     $row = $data[$i];
-                    if (count($row) < 5) {
+                    if (count($row) < 6) {  // Changed to 6 since we're checking up to qt_total (index 5)
                         continue; // Skip rows that don't have enough data
                     }
+
+                    // Skip empty rows
+                    if (empty($row[0])) {
+                        continue;
+                    }
+
                     $dep_id = 0;
                     if ($row[4] == 'BIS') {
                         $dep_id = 1;
@@ -120,20 +134,64 @@ class LecturerController extends BaseController
                     } elseif ($row[4] == 'BIT') {
                         $dep_id = 5;
                     } else {
-                        return redirect()->back()->with('errors', 'Invalid department in file format');
+                        $errors[] = "Row $i: Invalid department '{$row[4]}'";
+                        continue;
                     }
+
+                    $email = trim($row[1]);
+                    $name = trim($row[0]);
+
+                    // Validate email format
+                    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                        $errors[] = "Row $i: Invalid email format '{$email}'";
+                        continue;
+                    }
+
+                    // Check if supervisor already exists by email or name
+                    $userExists = $this->usermodel->findUserByEmail($email);
+                    $svExists = $this->supervisor->getSVByName($name);
+
+                    if ($userExists || $svExists) {
+                        $skipped[] = "Row $i: Supervisor '$name' ($email) already exists";
+                        continue;
+                    }
+
                     $batchData[] = [
-                        'sv_name' => $row[0],
-                        'user_email' => $row[1],
+                        'sv_name' => $name,
+                        'user_email' => $email,
                         'sv_phone' => $row[2],
                         'sv_office' => $row[3],
                         'department_id' => $dep_id,
                         'qt_total' => $row[5],
-                        'user_password' => password_hash(explode('@', strtolower($row[1]))[0], PASSWORD_DEFAULT),
+                        'user_password' => password_hash(explode('@', strtolower($email))[0], PASSWORD_DEFAULT),
                     ];
                 }
+
+                // Handle case where all users already exist
+                if (empty($batchData)) {
+                    if (!empty($skipped)) {
+                        return redirect()->back()
+                            ->with('warnings', $skipped)
+                            ->with('errors', 'No new supervisors were created - all supervisors in the file already exist');
+                    }
+                    return redirect()->back()->with('errors', 'No valid data found in the file');
+                }
+
+                // Insert valid data
                 if ($this->insertBatch($batchData)) {
-                    return redirect()->back()->with('success', 'Supervisors created successfully');
+                    $message = count($batchData) . ' supervisors created successfully';
+
+                    // Add warnings about skipped rows if any
+                    if (!empty($skipped)) {
+                        session()->setFlashdata('warnings', $skipped);
+                    }
+
+                    // Add errors about invalid rows if any
+                    if (!empty($errors)) {
+                        session()->setFlashdata('errors', $errors);
+                    }
+
+                    return redirect()->back()->with('success', $message);
                 } else {
                     return redirect()->back()->with('errors', 'Failed to create supervisors');
                 }
@@ -144,7 +202,6 @@ class LecturerController extends BaseController
             return redirect()->back()->with('errors', 'No file uploaded or file is invalid');
         }
     }
-
 
     private function insertBatch(array $batchData)
     {
@@ -327,7 +384,6 @@ class LecturerController extends BaseController
 //            ];
 //            Service('queue')->push("notifications", "notification", $item);
 //        }
-
 
 
         exit();

@@ -117,6 +117,5 @@
 
 <?= $this->section('scriptPattern') ?>
     <script src="<?= base_url('assets/script/coordinator/supervision.js'); ?>"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-
+    <script src="<?= base_url('assets/script/shared/html2pdf.bundle.min.js'); ?>"></script>
 <?= $this->endSection() ?>

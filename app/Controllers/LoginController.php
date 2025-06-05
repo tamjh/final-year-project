@@ -115,7 +115,6 @@ class LoginController extends BaseController
         if($user->findUserByEmail($userData['email']) || $student->getStudentByMatric($userData['matric_number'])) {
             return redirect()->back()->with('errors', 'User already exists.')->withInput();
         }
-
         $userRegData = [
             'user_email' => $userData['email'],
             'user_password' => password_hash($userData['password'], PASSWORD_DEFAULT),

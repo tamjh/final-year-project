@@ -2,8 +2,7 @@
 
 <?= $this->section('stylePattern') ?>
     <link rel="stylesheet" href="<?= base_url('assets/style/shared/nav.css') ?>">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<?= $this->endSection() ?>
+x<?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
     <input type="checkbox" id="check">

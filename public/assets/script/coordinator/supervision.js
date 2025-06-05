@@ -54,7 +54,7 @@ $(document).ready(function () {
               searching: true,
               ordering: false,
               data: flattenedData,
-              pageLength: 50, // Show more rows per page to avoid pagination issues
+              pageLength: 25, // Show more rows per page to avoid pagination issues
               columnDefs: [
                 { orderable: false, targets: [1, 2, 3, 4] },
                 { visible: false, targets: [] }, // No hidden columns
@@ -336,16 +336,12 @@ $(document).ready(function () {
 });
 
 function downloadStart() {
-  // Save current scroll position
   const currentScrollY = window.scrollY;
-
-  // Temporarily scroll to top to avoid capturing scroll offset
   window.scrollTo(0, 0);
 
   const hiddenContent = document.getElementById("report-pdf");
   const clone = hiddenContent.cloneNode(true);
 
-  // Create a temporary container to hold the clone
   const tempContainer = document.createElement("div");
   tempContainer.style.position = "fixed";
   tempContainer.style.top = "0";

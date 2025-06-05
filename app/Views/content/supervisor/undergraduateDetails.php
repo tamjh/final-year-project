@@ -8,7 +8,7 @@
 <?= $this->endSection() ?>
 
 <?= $this->section('scriptPattern') ?>
-    <script src="https://unpkg.com/pdfobject"></script>
+    <script src="<?= base_url('assets/script/shared/pdfobject.min.js'); ?>"></script>
     <script src="<?= base_url('assets/script/supervisor/undergraduateDetail.js'); ?>" defer></script>
     <script src="<?= base_url('assets/script/shared/bootstrap-flash-alert.js'); ?>"></script>
     <script>
@@ -21,7 +21,7 @@
                 // Calculate responsive height
                 const calculateHeight = () => {
                     const viewportHeight = Math.max(document.documentElement.clientHeight, window.innerHeight || 0);
-                    return Math.min(800, viewportHeight * 0.6);
+                    return Math.min(800, viewportHeight);
                 };
 
                 // Initialize PDF viewer

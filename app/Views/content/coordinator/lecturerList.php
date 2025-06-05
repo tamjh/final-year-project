@@ -2,7 +2,8 @@
 
 <?= $this->section('stylePattern') ?>
     <link rel="stylesheet" href="<?= base_url('assets/style/coordinator/lecturerList.css') ?>">
-    <link rel="stylesheet" type="text/css" href="http://cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css" />
+    <link rel="stylesheet" href="<?= base_url('assets/style/shared/dataTables.dataTables.min.css') ?>">
+
 <?= $this->endSection() ?>
 
 

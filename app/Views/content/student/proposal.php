@@ -6,7 +6,8 @@
 <?= $this->endSection() ?>
 
 <?= $this->section('scriptPattern') ?>
-<script src="https://unpkg.com/pdfobject"></script>
+<!--<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfobject/2.2.8/pdfobject.min.js"></script>-->
+<script src="<?= base_url('assets/script/shared/pdfobject.min.js'); ?>"></script>
 <?php if (isset($proposal['pro_filePath']) && !empty($proposal['pro_filePath'])): ?>
     <script>
         PDFObject.embed("<?= base_url('assets/pdf/' . $proposal['pro_filePath']) ?>", "#my-pdf", {
@@ -95,9 +96,7 @@
         </div>
     </div>
 
-    <!--  file script  /-->
     <script>
-        // Update the file name in the UI when a file is selected
         function updateFileName() {
             var fileInput = document.getElementById('proposal');
             var fileName = fileInput.files.length > 0 ? fileInput.files[0].name : 'No file chosen';

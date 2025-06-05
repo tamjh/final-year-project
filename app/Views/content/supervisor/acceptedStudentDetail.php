@@ -4,7 +4,6 @@
     <link rel="stylesheet" href="<?= base_url('assets/style/shared/pageTitle.css') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/style/supervisor/undergraduateDetails.css') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/style/shared/alert-flash.css') ?>">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <?= $this->endSection() ?>
 
 <?= $this->section('scriptPattern') ?>
