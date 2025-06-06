@@ -16,6 +16,7 @@
 <?= $this->section('main') ?>
 
 <div class="chatting-container" style="overflow-y: hidden">
+
     <?php if (isset($chatroom) && is_array($chatroom) && count($chatroom) > 0) { ?>
 
         <div class="chat-list">
