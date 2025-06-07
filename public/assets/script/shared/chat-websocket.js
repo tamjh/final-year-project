@@ -28,7 +28,9 @@ class ChatWebSocket {
     console.log(
       `Connecting to WebSocket with session ${sessionId} for chatroom ${this.chatroomId}`,
     );
-    this.ws = new WebSocket(`wss://final-year-project.up.railway.app?session_id=${sessionId}`);
+    this.ws = new WebSocket(
+      `wss://final-year-project.up.railway.app?session_id=${sessionId}`,
+    );
 
     this.ws.onopen = () => {
       console.log("WebSocket connection established");
@@ -209,16 +211,8 @@ class ChatWebSocket {
       console.log("Sending message:", message);
       this.ws.send(JSON.stringify(message));
 
-      // Also update UI immediately for better UX
-      const event = new CustomEvent("messageSent", {
-        detail: {
-          sender_id: message.userId,
-          content: message.content,
-          timestamp: message.timestamp,
-          chatroomId: this.chatroomId, // Include chatroom ID for filtering
-        },
-      });
-      document.dispatchEvent(event);
+      // Remove the immediate UI update - let polling handle it
+      // This eliminates the duplicate message issue
 
       const role = document.getElementById("user-role").value;
       const endpoint =
@@ -230,6 +224,7 @@ class ChatWebSocket {
       const csrfToken = document
         .querySelector('meta[name="csrf-token"]')
         .getAttribute("content");
+
       fetch(endpoint, {
         method: "POST",
         headers: {
@@ -253,6 +248,8 @@ class ChatWebSocket {
           if (data.status !== "success") {
             console.error("Failed to save message:", data);
           }
+          // Force an immediate poll to get the new message quickly
+          this.loadMessages();
         })
         .catch((error) => {
           console.error("Error saving message:", error);
