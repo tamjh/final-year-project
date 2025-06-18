@@ -196,15 +196,15 @@ class undergraduateController extends BaseController
 
                     $dep_id = 0;
                     // Set department id based on the 5th column (index 4)
-                    if ($row[4] == 'BIS') {
+                    if ($row[4].strtoupper() == 'BIS') {
                         $dep_id = 1;
-                    } elseif ($row[4] == 'BIM') {
+                    } elseif ($row[4].strtoupper() == 'BIM') {
                         $dep_id = 2;
-                    } elseif ($row[4] == 'BIW') {
+                    } elseif ($row[4].strtoupper() == 'BIW') {
                         $dep_id = 3;
-                    } elseif ($row[4] == 'BIP') {
+                    } elseif ($row[4].strtoupper() == 'BIP') {
                         $dep_id = 4;
-                    } elseif ($row[4] == 'BIT') {
+                    } elseif ($row[4].strtoupper() == 'BIT') {
                         $dep_id = 5;
                     } else {
                         return redirect()->back()->with('errors', 'Invalid department in file format');
@@ -213,15 +213,16 @@ class undergraduateController extends BaseController
                     $batchData[] = [
                         'stu_name' => $row[0],
                         'user_email' => $row[1],
-                        'stu_phone' => $row[2],
+                        'stu_phone' => '6'.$row[2],
                         'stu_matric' => $row[3],
+                        'batch_id' => getCurrentBatch()['batch_id'],
                         'department_id' => $dep_id,
                         'user_password' => password_hash($row[3], PASSWORD_DEFAULT),
                     ];
                 }
 
                 if ($this->insertBatch($batchData)) {
-                    return redirect()->back()->with('success', 'Supervisors created successfully');
+                    return redirect()->back()->with('success', 'Student created successfully');
                 } else {
                     return redirect()->back()->with('errors', 'Failed to create supervisors');
                 }

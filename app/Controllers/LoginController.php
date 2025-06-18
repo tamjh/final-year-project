@@ -21,7 +21,7 @@ class LoginController extends BaseController
             // Redirect based on the user role
             switch ($role) {
                 case 1:
-                    return redirect()->to('/coordinator');  // Redirect to coordinator's page
+                    return redirect()->to('/coordinator');  // redirect to coordinator's page
                 case 2:
                     return redirect()->to('/student');  // Redirect to student's page
                 case 3:

@@ -9,7 +9,7 @@ class RegisterValidation
         'matric_number' => 'required|regex_match[/^[a-zA-Z]{2}\d{6}$/]',
         'email' => 'required|valid_email|regex_match[/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/]',
         'course' => 'required|greater_than[0]|less_than[6]',
-//        'phone' => 'required|regex_match[/^0\d{9}$/]',
+//        'phone' => 'required|regex_match[/^1\d{9}$/]',
         'password' => 'required|min_length[8]',
         'repassword' => 'required|matches[password]',
     ];
