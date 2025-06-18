@@ -61,6 +61,8 @@ class ChatController extends BaseController
             return $this->response->setStatusCode(403)->setJSON(['error' => 'Not authorized']);
         }
 
+        
+
         // Get messages for this chatroom with sender information
         $messages = $this->message
             ->select('message.*, 
