@@ -215,9 +215,9 @@ class undergraduateController extends BaseController
                         'stu_name' => $row[0],
                         'user_email' => $row[1],
                         'stu_phone' => '6'.$row[2],
-                        'stu_matric' => $row[3],
+                        'stu_matric' => strtoupper($row[3]),
                         'batch_id' => getCurrentBatch()['batch_id'],
-                        'department_id' => $dep_id,
+                        'dep_id' => $dep_id,
                         'user_password' => password_hash($row[3], PASSWORD_DEFAULT),
                     ];
                 }
