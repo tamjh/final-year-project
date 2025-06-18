@@ -210,6 +210,7 @@ class undergraduateController extends BaseController
                         return redirect()->back()->with('errors', 'Invalid department in file format');
                     }
 
+
                     $batchData[] = [
                         'stu_name' => $row[0],
                         'user_email' => $row[1],
