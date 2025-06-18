@@ -154,8 +154,8 @@ class undergraduateController extends BaseController
         $studentData = [
             'user_id' => $user_id,
             'stu_name' => $name,
-            'stu_matric' => $matric,
-            'stu_phone' => $phone,
+            'stu_matric' => strtoupper($matric),
+            'stu_phone' => '6'.$phone,
             'batch_id' => $batch_id,
             'dep_id' => $dep_id,
         ];
