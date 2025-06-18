@@ -196,15 +196,15 @@ class undergraduateController extends BaseController
 
                     $dep_id = 0;
                     // Set department id based on the 5th column (index 4)
-                    if ($row[4].strtoupper() == 'BIS') {
+                    if (strtoupper($row[4]) == 'BIS') {
                         $dep_id = 1;
-                    } elseif ($row[4].strtoupper() == 'BIM') {
+                    } elseif (strtoupper($row[4]) == 'BIM') {
                         $dep_id = 2;
-                    } elseif ($row[4].strtoupper() == 'BIW') {
+                    } elseif (strtoupper($row[4]) == 'BIW') {
                         $dep_id = 3;
-                    } elseif ($row[4].strtoupper() == 'BIP') {
+                    } elseif (strtoupper($row[4]) == 'BIP') {
                         $dep_id = 4;
-                    } elseif ($row[4].strtoupper() == 'BIT') {
+                    } elseif (strtoupper($row[4]) == 'BIT') {
                         $dep_id = 5;
                     } else {
                         return redirect()->back()->with('errors', 'Invalid department in file format');
