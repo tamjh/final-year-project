@@ -217,7 +217,7 @@ class undergraduateController extends BaseController
                         'stu_phone' => '6'.$row[2],
                         'stu_matric' => strtoupper($row[3]),
                         'batch_id' => getCurrentBatch()['batch_id'],
-                        'dep_id' => $dep_id,
+                        'department_id' => $dep_id,
                         'user_password' => password_hash($row[3], PASSWORD_DEFAULT),
                     ];
                 }
@@ -297,7 +297,8 @@ class undergraduateController extends BaseController
                     'stu_name' => $data['stu_name'],
                     'stu_phone' => $data['stu_phone'],
                     'stu_matric' => $data['stu_matric'],
-                    'department_id' => $data['department_id'],
+                    'batch_id' => $data['batch_id'],
+                    'dep_id' => $data['department_id'],
                 ];
             }
         }
