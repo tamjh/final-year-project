@@ -24,6 +24,7 @@
                         <th>Phone</th>
                         <th>Office</th>
                         <th>Department</th>
+                        <th>Number of Student</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -35,6 +36,7 @@
                                 <td><?= $supervisor['phone'] ?></td>
                                 <td><?= $supervisor['office'] ?></td>
                                 <td><?= getCertainDepartment($supervisor['department_id']) ?></td>
+                                <td><?= $supervisor['quota_used'] ?> / <?= $supervisor['quota'] ?></td>
                             </tr>
                         <?php endforeach; ?>
                     <?php endif; ?>

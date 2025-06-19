@@ -149,11 +149,13 @@
                     <!--enable csrf-->
                     <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>">
                     <div class="modal-body">
-                        <p>Insert new password</p>
+                        <label name="old_password">Please provide old password</label>
+                        <input type="password" class="form-control" name="old_password" id="old_password" placeholder="Old Password">
+                        <label name="newpwd">Insert new password</label>
                         <input type="password" class="form-control" name="newpwd">
                     </div>
                     <div class="modal-footer">
-                        <input type="submit" class="btn btn-primary" value="Submit">
+                        <input type="submit" class="btn btn-primary" value="Save">
                     </div>
                 </form>
 

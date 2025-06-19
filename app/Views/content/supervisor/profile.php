@@ -94,7 +94,7 @@
             <div id="editor" class="resizable-content"></div>
         </div>
 
-        <input type="submit" class="btn btn-primary btn-lg mr-auto" value="Submit">
+        <input type="submit" class="btn btn-primary btn-lg mr-auto" value="Save">
     </form>
 </div>
 

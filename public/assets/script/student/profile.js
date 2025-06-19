@@ -43,10 +43,15 @@ $(document).ready(function () {
   $("#pwdForm").on("submit", function (e) {
     e.preventDefault();
     let url = $(this).attr("action");
+    let oldPwd = $("#old_password input[type='password']").val();
     let newPwd = $("#pwdForm input[type='password']").val();
 
-    if (newPwd.trim() === "") {
+    if (newPwd.trim() === "" && oldPwd.trim() === "") {
       alert("Password cannot be empty.");
+      return;
+    }
+    if (newPwd.trim() === oldPwd.trim()) {
+      alert("New password cannot same with old password");
       return;
     }
 
@@ -70,7 +75,7 @@ $(document).ready(function () {
         if (newCsrfToken) {
           $("meta[name='csrf-token']").attr("content", newCsrfToken);
         }
-        $("#pwdForm input[type='password']").val("");
+        $("#pwdForm input[name='newpwd']").val("");
         $("#pwdModal").modal("hide");
 
         $.alert(`${response.message}         `, {
