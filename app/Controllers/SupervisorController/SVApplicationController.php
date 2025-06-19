@@ -154,7 +154,7 @@ class SVApplicationController extends BaseController
         $result = $this->request->getJSON(true);
         $stu_id = $result['stu_id'];
         $stu_user_id = $this->student->getStudentByStuID($stu_id)['user_id'];
-        $stu_email = $this->student->getStudentByUserId($stu_user_id)['user_email'];
+        $stu_email = $this->user->getUser($stu_user_id)['user_email'];
         $batch_id = $result['batch_id'];
         $reason = $result['reason'];
         $cr_id = $this->chatroom->checkExists($sv_id, $batch_id)['cr_id'];
