@@ -75,12 +75,17 @@
 
         <p>Dear Student,</p>
 
-        <p>We regret to inform you that <strong><?= esc($ann_title['sv_name'] ?? 'Supervisor Name') ?></strong> has removed you from their supervision list for the Final Year Project (FYP).</p>
+        <?php
+        $sv_name = $ann_title['sv_name'] ?? 'Supervisor Name';
+        $reason = $ann_title['reason'] ?? 'No reason provided';
+        ?>
+        <p>We regret to inform you that <strong><?= esc($sv_name) ?></strong> has removed you from their supervision list for the Final Year Project (FYP).</p>
 
         <div class="supervisor-info">
-            <strong>Supervisor:</strong> <?= esc($ann_title['sv_name'] ?? 'Supervisor Name') ?><br>
-            <strong>Reason:</strong> <?= esc($ann_title['reason'] ?? 'Your Project Title') ?>
+            <strong>Supervisor:</strong> <?= esc($sv_name) ?><br>
+            <strong>Reason:</strong> <?= esc($reason) ?>
         </div>
+
 
         <p>Please take the following actions:</p>
         <ol>
