@@ -158,10 +158,7 @@ class SVApplicationController extends BaseController
         $batch_id = $result['batch_id'];
         $reason = $result['reason'];
         $cr_id = $this->chatroom->checkExists($sv_id, $batch_id)['cr_id'];
-        $sv = [
-            'reason' => $reason,
-            'sv_name' => $sv_name,
-        ];
+
         if($this->accstu->removeStudent($stu_id, $sv_id, $batch_id) &&
             $this->application->removeAccepted($stu_id, $sv_id, $batch_id, $reason) &&
             $this->quota->incrementQuota($sv_id, $batch_id) &&
@@ -170,7 +167,7 @@ class SVApplicationController extends BaseController
         {
             $item = [
                 'to' => $stu_email,
-                'message' => $sv,
+                'message' => $sv_name,
                 'link' => base_url(),
                 'view' => "email/remove_noti"
             ];

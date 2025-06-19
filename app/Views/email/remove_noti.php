@@ -75,21 +75,13 @@
 
         <p>Dear Student,</p>
 
-        <?php
-        $sv_name = $ann_title['sv_name'] ?? 'Supervisor Name';
-        $reason = $ann_title['reason'] ?? 'No reason provided';
-        ?>
-        <p>We regret to inform you that <strong><?= esc($sv_name) ?></strong> has removed you from their supervision list for the Final Year Project (FYP).</p>
 
-        <div class="supervisor-info">
-            <strong>Supervisor:</strong> <?= esc($sv_name) ?><br>
-            <strong>Reason:</strong> <?= esc($reason) ?>
-        </div>
+        <p>We regret to inform you that <strong><?= $emailData['ann_title'] ?? esc('Your Supervisor') ?></strong> has removed you from their supervision list for the Final Year Project (FYP).</p>
 
 
         <p>Please take the following actions:</p>
         <ol>
-            <li>Log in to the system to check your project status</li>
+            <li>Log in to the system to check the reason</li>
             <li>Search for other available supervisors and submit a new supervision request</li>
         </ol>
 
