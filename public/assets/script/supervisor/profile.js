@@ -79,7 +79,7 @@ $(document).ready(function () {
   $("#pwdForm").on("submit", function (e) {
     e.preventDefault();
     let url = $(this).attr("action");
-    let oldPwd = $("#old_password input[type='password']").val();
+    let oldPwd = $("#old_password").val();
 
     let newPwd = $("#pwdForm input[type='password']").val();
 
