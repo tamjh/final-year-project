@@ -178,7 +178,7 @@ $routes->group('/', ['filter' => 'authGuard'], function ($routes) {
         $routes->get('stuInfo/(:num)', [\App\Controllers\SupervisorController\AcceptedStudentController::class, 'studentDetail'], ['as' => 'accStudentDetail']);
         $routes->post('remove', [\App\Controllers\SupervisorController\SVApplicationController::class, 'removeStudent'], ['as' => 'removeStudent']);
         $routes->post('updateStu', [\App\Controllers\SupervisorController\AcceptedStudentController::class, 'updateStudent'], ['as' => 'updateStudent']);
-
+        $routes->get('testingremove', [\App\Controllers\SupervisorController\SVApplicationController::class, 'testingEmail']);
         /********************************
          *  Chat
          * ******************************

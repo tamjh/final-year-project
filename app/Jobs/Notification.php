@@ -26,9 +26,9 @@ class Notification extends BaseJob implements JobInterface
 
         try {
             if ($email->send()) {
-                log_message('info', "Email sent to {$data['to']}");
+//                log_message('info', "Email sent to {$data['to']}");
             } else {
-                log_message('error', 'Email failed: ' . $email->printDebugger());
+//                log_message('error', 'Email failed: ' . $email->printDebugger());
             }
         } catch (\Exception $e) {
             log_message('error', 'Email exception: ' . $e->getMessage());

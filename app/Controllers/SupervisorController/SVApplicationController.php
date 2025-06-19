@@ -225,4 +225,14 @@ class SVApplicationController extends BaseController
         ];
         Service('queue')->push("notifications", "notification", $item);
     }
+
+    public function testingEmail(){
+        Service('queue')->push("notifications", "notification", [
+            'to' => 'jinhorngt@gmail.com',
+            'message' => ['sv_name' => 'test', 'reason' => 'testing'],
+            'link' => base_url(),
+            'view' => 'email/dashboard_noti'
+]);
+
+    }
 }
