@@ -71,7 +71,7 @@
         <p>A new announcement has been posted:</p>
 
         <div style="background-color: #f8f9fa; padding: 15px; border-left: 4px solid #3498db; margin: 15px 0;">
-            <strong><?= $emailData['ann_title'] ?? esc('New announcement') ?></strong>
+            <strong><?= esc($ann_title ?? 'New announcement') ?></strong>
         </div>
 
         <p>Please click the button below to view the full announcement:</p>
