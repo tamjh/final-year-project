@@ -133,7 +133,7 @@ class SVProfileController extends BaseController
         $pwd = $this->request->getPost('password');
         $user = $this->usermodel->getUser($uid);
         $old_pwd = $user['user_password'];
-        if($old === $old_pwd){
+        if($old !== $old_pwd){
             return $this->response
                 ->setStatusCode(400)
                 ->setJSON([
