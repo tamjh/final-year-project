@@ -231,8 +231,8 @@ class SVApplicationController extends BaseController
             'to' => 'jinhorngt@gmail.com',
             'message' => ['sv_name' => 'test', 'reason' => 'testing'],
             'link' => base_url(),
-            'view' => 'email/dashboard_noti'
-]);
+            'view' => 'email/remove_noti'
+        ]);
 
     }
 }
