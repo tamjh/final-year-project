@@ -58,6 +58,7 @@ $(document).ready(function () {
     let csrfToken = $("meta[name='csrf-token']").attr("content");
 
     let formData = new FormData();
+    formData.append("oldpwd", oldPwd);
     formData.append("password", newPwd);
     formData.append("<?= csrf_token() ?>", csrfToken);
 

@@ -132,6 +132,9 @@
                 <!--enable csrf-->
                 <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>">
                 <div class="modal-body">
+                    <label name="old_password">Please provide old password</label>
+                    <input type="password" class="form-control" name="old_password" id="old_password" placeholder="Old Password">
+                    <br>
                     <p>Insert new password</p>
                     <input type="password" class="form-control" name="newpwd">
                 </div>

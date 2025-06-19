@@ -143,9 +143,19 @@ class StudentProfileController extends BaseController
     {
         $newToken = csrf_hash();
         $uid = user_id();
+        $old = $this->request->getPost('oldpwd');
         $pwd = $this->request->getPost('password');
         $user = $this->user->getUser($uid);
         $old_pwd = $user['user_password'];
+        if($old === $old_pwd){
+            return $this->response
+                ->setStatusCode(400)
+                ->setJSON([
+                    'code' => 400,
+                    'message' => 'Invalid old password',
+                    'data' => ['token' => $newToken]
+                ]);
+        }
         if (password_verify($pwd, $old_pwd)) {
             return $this->response
                 ->setStatusCode(400)

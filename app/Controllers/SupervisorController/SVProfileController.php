@@ -128,10 +128,20 @@ class SVProfileController extends BaseController
     public function updatePwd() {
         $newToken = csrf_hash();
         $uid = user_id();
+        $old = $this->request->getPost('oldpwd');
+
         $pwd = $this->request->getPost('password');
         $user = $this->usermodel->getUser($uid);
         $old_pwd = $user['user_password'];
-
+        if($old === $old_pwd){
+            return $this->response
+                ->setStatusCode(400)
+                ->setJSON([
+                    'code' => 400,
+                    'message' => 'Invalid old password',
+                    'data' => ['token' => $newToken]
+                ]);
+        }
         if(password_verify($pwd, $old_pwd)) {
             return $this->response
                 ->setStatusCode(400)

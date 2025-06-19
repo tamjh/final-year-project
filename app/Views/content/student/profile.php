@@ -151,7 +151,7 @@
                     <div class="modal-body">
                         <label name="old_password">Please provide old password</label>
                         <input type="password" class="form-control" name="old_password" id="old_password" placeholder="Old Password">
-                        <label name="newpwd">Insert new password</label>
+                        <br><label name="newpwd">Insert new password</label>
                         <input type="password" class="form-control" name="newpwd">
                     </div>
                     <div class="modal-footer">
