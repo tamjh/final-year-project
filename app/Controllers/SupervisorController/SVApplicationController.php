@@ -146,20 +146,35 @@ class SVApplicationController extends BaseController
 
     public function removeStudent()
     {
-        $sv_id = $this->supervisor->SVProfileByUserId(user_id())['sv_id'];
+        $sv_profile = $this->supervisor->SVProfileByUserId(user_id());
+        $sv_id = $sv_profile['sv_id'];
+        $sv_name = $sv_profile['sv_name'];
+
         $newCsrfToken = csrf_hash(); // Get new CSRF token
         $result = $this->request->getJSON(true);
         $stu_id = $result['stu_id'];
         $stu_user_id = $this->student->getStudentByStuID($stu_id)['user_id'];
+        $stu_email = $this->student->getStudentByUserId($stu_user_id)['user_email'];
         $batch_id = $result['batch_id'];
         $reason = $result['reason'];
         $cr_id = $this->chatroom->checkExists($sv_id, $batch_id)['cr_id'];
+        $sv = [
+            'reason' => $reason,
+            'sv_name' => $sv_name,
+        ];
         if($this->accstu->removeStudent($stu_id, $sv_id, $batch_id) &&
             $this->application->removeAccepted($stu_id, $sv_id, $batch_id, $reason) &&
             $this->quota->incrementQuota($sv_id, $batch_id) &&
             $this->participate->removeUser($cr_id, $stu_user_id)
         )
         {
+            $item = [
+                'to' => $stu_email,
+                'message' => $sv,
+                'link' => base_url(),
+                'view' => "email/remove_noti"
+            ];
+            Service('queue')->push("notifications", "notification", $item);
             $message = "success";
             $code = 200;
         }else{
