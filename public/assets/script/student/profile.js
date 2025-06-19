@@ -50,7 +50,7 @@ $(document).ready(function () {
       alert("Password cannot be empty.");
       return;
     }
-    if (newPwd.trim() === oldPwd.trim()) {
+    if (newPwd === oldPwd) {
       alert("New password cannot same with old password");
       return;
     }
