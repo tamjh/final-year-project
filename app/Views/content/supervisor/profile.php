@@ -136,7 +136,7 @@
                     <input type="password" class="form-control" name="old_password" id="old_password" placeholder="Old Password">
                     <br>
                     <p>Insert new password</p>
-                    <input type="password" class="form-control" name="newpwd">
+                    <input type="password" class="form-control" name="newpwd"  id="new_password">
                 </div>
                 <div class="modal-footer">
                     <input type="submit" class="btn btn-primary" value="Submit">

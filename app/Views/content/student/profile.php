@@ -152,7 +152,7 @@
                         <label name="old_password">Please provide old password</label>
                         <input type="password" class="form-control" name="old_password" id="old_password" placeholder="Old Password">
                         <br><label name="newpwd">Insert new password</label>
-                        <input type="password" class="form-control" name="newpwd">
+                        <input type="password" class="form-control" name="newpwd" id="new_password">
                     </div>
                     <div class="modal-footer">
                         <input type="submit" class="btn btn-primary" value="Save">

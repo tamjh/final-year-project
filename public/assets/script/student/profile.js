@@ -43,14 +43,15 @@ $(document).ready(function () {
   $("#pwdForm").on("submit", function (e) {
     e.preventDefault();
     let url = $(this).attr("action");
-    let oldPwd = $("#old_password").val();
-    let newPwd = $("#pwdForm input[type='password']").val();
+    let oldPwd = $("#old_password").val() || "";
+    let newPwd = $("#new_password").val() || "";
 
-    if (newPwd === "" && oldPwd === "") {
+    if (newPwd.trim() === "" || oldPwd.trim() === "") {
       alert("Password cannot be empty.");
       return;
     }
-    if (newPwd === oldPwd) {
+
+    if (newPwd.trim() === oldPwd.trim()) {
       alert("New password cannot same with old password");
       return;
     }
