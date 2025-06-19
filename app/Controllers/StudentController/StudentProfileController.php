@@ -147,7 +147,7 @@ class StudentProfileController extends BaseController
         $pwd = $this->request->getPost('password');
         $user = $this->user->getUser($uid);
         $old_pwd = $user['user_password'];
-        if($old === $old_pwd){
+        if($old !== $old_pwd){
             return $this->response
                 ->setStatusCode(400)
                 ->setJSON([
