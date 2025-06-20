@@ -76,8 +76,12 @@
         <p>Dear Student,</p>
 
 
-        <p>We regret to inform you that <strong><?=  esc($sv_info ?? "Your Supervisor") ?></strong> has removed you from their supervision list for the Final Year Project (FYP).</p>
+        <p>We regret to inform you that <strong><?= esc($sv_name ?? "your supervisor") ?></strong> has removed you from their supervision list for the Final Year Project (FYP).</p>
 
+        <div class="supervisor-info">
+            <strong>Supervisor:</strong> <?= esc($sv_name ?? "your supervisor") ?><br>
+            <strong>Reason:</strong> <?= esc($reason ?? "No reason provided") ?>
+        </div>
 
         <p>Please take the following actions:</p>
         <ol>

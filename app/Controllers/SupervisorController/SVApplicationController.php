@@ -165,7 +165,7 @@ class SVApplicationController extends BaseController
             $this->participate->removeUser($cr_id, $stu_user_id)
         )
         {
-            $this->sendRemoveNotification($stu_email, $reason);
+            $this->sendRemoveNotification($stu_email, $reason, $sv_name);
             $message = "success";
             $code = 200;
         }else{
@@ -217,10 +217,11 @@ class SVApplicationController extends BaseController
         Service('queue')->push("notifications", "notification", $item);
     }
 
-    private function sendRemoveNotification($email, $reason) {
+    private function sendRemoveNotification($email, $reason, $name) {
         $item = [
             'to' => $email,
             'message' => $reason,
+            'name' => $name,
             'link' => base_url(),
             'view' => "email/remove_noti"
         ];

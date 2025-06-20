@@ -18,6 +18,7 @@ class Notification extends BaseJob implements JobInterface
             // Handle different email types
             if ($view === 'email/remove_noti') {
                 $emailData = [
+                    'sv_name' => $data['name'],
                     'sv_info' => $data['message'],
                     'link' => $data['link'] ?? base_url()
                 ];
