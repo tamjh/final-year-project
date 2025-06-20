@@ -13,7 +13,6 @@ class Notification extends BaseJob implements JobInterface
         $data = (array) $this->data;
 
         $view = $data['view'] ?? 'email/default_notification';
-        $logContext = ['job_id' => $this->jobID]; // Add job ID for tracing
 
         try {
             // Handle different email types
@@ -22,13 +21,11 @@ class Notification extends BaseJob implements JobInterface
                     'sv_info' => $data['message'],
                     'link' => $data['link'] ?? base_url()
                 ];
-                log_message('info', "Processing removal notification", $logContext);
             } else {
                 $emailData = [
                     'ann_title' => $data['message'] ?? 'New Notification',
                     'link' => $data['link'] ?? base_url()
                 ];
-                log_message('info', "Processing standard notification", $logContext);
             }
 
             $email = Services::email();
@@ -37,15 +34,15 @@ class Notification extends BaseJob implements JobInterface
             $email->setMessage(view($view, $emailData));
 
             if ($email->send()) {
-                log_message('info', "Email successfully sent to {$data['to']}", $logContext);
+                log_message('info', "Email successfully sent to {$data['to']}");
             } else {
                 $debug = $email->printDebugger(['headers']);
-                log_message('error', "Email failed to {$data['to']}. Debug: {$debug}", $logContext);
+                log_message('error', "Email failed to {$data['to']}. Debug: {$debug}");
                 throw new \RuntimeException("Email delivery failed");
             }
 
         } catch (\Exception $e) {
-            log_message('error', "Job failed: " . $e->getMessage(), $logContext);
+            log_message('error', "Job failed: " . $e->getMessage());
             throw $e; // Re-throw for queue to handle retries
         }
     }

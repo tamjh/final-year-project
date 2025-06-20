@@ -116,6 +116,16 @@ class DashboardController extends BaseController
         }
     }
 
+    private function sendAnnouncement($email, $title) {
+        $item = [
+            'to' => $email,
+            'message' => $title,
+            'link' => base_url(),
+            'view' => "email/dashboard_noti"
+        ];
+        Service('queue')->push("notifications", "notification", $item);
+    }
+
     private function sendNotification($ann_view, $ann_title)
     {
         $batch_id = getCurrentBatch()['batch_id'];
@@ -129,13 +139,7 @@ class DashboardController extends BaseController
                 }
             }
             foreach ($emails as $email) {
-                $item = [
-                    'to' => $email,
-                    'message' => $ann_title,
-                    'link' => base_url(),
-                    'view' => "email/dashboard_noti"
-                ];
-                Service('queue')->push("notifications", "notification", $item);
+                $this->sendAnnouncement($email, $ann_title);
             }
 
         } elseif ($ann_view == 2) {
@@ -148,13 +152,7 @@ class DashboardController extends BaseController
                 }
             }
             foreach ($emails as $email) {
-                $item = [
-                    'to' => $email,
-                    'message' => $ann_title,
-                    'link' => base_url(),
-                    'view' => "email/dashboard_noti"
-                ];
-                Service('queue')->push("notifications", "notification", $item);
+                $this->sendAnnouncement($email, $ann_title);
             }
         }elseif ($ann_view == 3) {
             $students = new Student();
@@ -177,19 +175,10 @@ class DashboardController extends BaseController
                     $supervisorEmails[] = $contact['sv_email'][0];
                 }
             }
-
             // Combine student and supervisor emails
             $emails = array_merge($studentEmails, $supervisorEmails);
-
-            // Send notifications to both students and supervisors
             foreach ($emails as $email) {
-                $item = [
-                    'to' => $email,
-                    'message' => $ann_title,
-                    'link' => base_url(),
-                    'view' => "email/dashboard_noti"
-                ];
-                Service('queue')->push("notifications", "notification", $item);
+                $this->sendAnnouncement($email, $ann_title);
             }
         }
     }
