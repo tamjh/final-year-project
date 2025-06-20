@@ -53,6 +53,17 @@
                 </div>
             </div>
         </div>
+        <br>
+
+        <div>
+            <label for="supervisor" class="md-3">Apply to Supervisor (Optional):</label><br>
+            <div class="supervisor">
+                <button id="sv_selection" class="btn btn-primary">Choose supervisor</button>
+                <i>No selection</i>
+                <input type="hidden" value="0" name="sv_id">
+            </div>
+        </div>
+        <br><br>
 
         <input type="submit" class="btn btn-primary submit-btn" value="Submit">
     </form>
@@ -90,8 +101,35 @@
                         <input type="submit" class="btn btn-danger" value="Yes">
                     </div>
                 </form>
+            </div>
+        </div>
+    </div>
 
-
+    <div class="modal fade" id="svModal" role="dialog">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">Supervisor Selection</h4>
+                </div>
+                <div class="modal-body">
+                    <label class="form-label" for="sv">Select a supervisor</label>
+                    <select class="form-select" name="sv" id="sv">
+                        <option value="0" data-name="No Selection">Choose a supervisor</option>
+                        <?php
+                        if (isset($proposal['supervisor'])) {
+                            foreach ($proposal['supervisor'] as $sv) {
+                                ?>
+                                <option value="<?= $sv['sv_id'] ?>"
+                                        data-name="<?= $sv['sv_name'] ?>"><?= $sv['sv_name'] ?></option>
+                                <?php
+                            }
+                        }
+                        ?>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary sv_btn">Select</button>
+                </div>
             </div>
         </div>
     </div>
@@ -105,8 +143,9 @@
     </script>
 
     <script>
-        <?php if (isset($proposal['pro_filePath']) && !empty($proposal['pro_filePath'])): ?>
-        document.addEventListener('DOMContentLoaded', function() {
+        <?php
+        if (isset($proposal['pro_filePath']) && !empty($proposal['pro_filePath'])): ?>
+        document.addEventListener('DOMContentLoaded', function () {
             const options = {
                 fallbackLink: '<p>This browser does not support PDFs. <a href="<?= base_url('assets/pdf/' . $proposal['pro_filePath']) ?>">Download the PDF</a></p>',
                 forceIframe: true,

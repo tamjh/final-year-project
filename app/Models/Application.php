@@ -12,7 +12,7 @@ class Application extends Model
     protected $returnType = 'array';
     protected $useSoftDeletes = false;
     protected $protectFields = true;
-    protected $allowedFields = ['app_status', 'sv_id', 'stu_id', 'batch_id', 'app_rejected_reason'];
+    protected $allowedFields = ['app_status', 'sv_id', 'stu_id', 'batch_id', 'app_rejected_reason', 'app_create_at'];
 
     protected bool $allowEmptyInserts = false;
     protected bool $updateOnlyChanged = true;
@@ -116,6 +116,7 @@ class Application extends Model
         $data = [
             'app_status' => 'pending',
             'sv_id' => $svid,
+            'app_create_at' => date('Y-m-d H:i:s'),
             'stu_id' => $stuid,
             'batch_id' => $batch_id
         ];
@@ -172,7 +173,7 @@ class Application extends Model
     public function backToPending($stu_id, $app_id) {
         return $this->db->table('application')  // Explicitly specify table
         ->set('app_status', 'pending')
-            ->set('app_create_at', 'NOW()', false)  // Use NOW() instead of CURRENT_TIMESTAMP()
+            ->set('app_create_at', 'NOW()', false)
             ->where('stu_id', $stu_id)
             ->where('app_id', $app_id)
             ->update();

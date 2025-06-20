@@ -29,7 +29,6 @@ class ApplicationController extends BaseController
             $isRequest['sv_name'] = $this->supervisor->SVProfileById($isRequest['sv_id'])['sv_name'];
         }
 
-
         $dep_id = $studentProfile['dep_id'];
 
         $supervisors = $this->supervisor->getSVByCourse($dep_id);

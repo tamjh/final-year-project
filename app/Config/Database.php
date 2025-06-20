@@ -26,10 +26,10 @@ class Database extends Config
      */
     public array $default = [
         'DSN'          => '',
-        'hostname'     => 'localhost',
-        'username'     => 'root',
-        'password'     => '',
-        'database'     => 'fyp_db',
+        'hostname'     => 'mysql-1e553728-iot278592-0a82.j.aivencloud.com',
+        'username'     => 'avnadmin',
+        'password'     => 'AVNS_fXkdnuHpMo80NX-os2Y',
+        'database'     => 'defaultdb',
         'DBDriver'     => 'MySQLi',
         'DBPrefix'     => '',
         'pConnect'     => false,
@@ -41,13 +41,15 @@ class Database extends Config
         'compress'     => false,
         'strictOn'     => false,
         'failover'     => [],
-        'port'         => 3306,
+        'port'         => 16392,
         'numberNative' => false,
         'dateFormat'   => [
             'date'     => 'Y-m-d',
             'datetime' => 'Y-m-d H:i:s',
             'time'     => 'H:i:s',
         ],
+        'initSQL'  => "SET time_zone = '+08:00'", // This sets the timezone per connection
+
     ];
 
     //    /**

@@ -125,6 +125,17 @@ input.form-control {
     font-weight: 500;
 }
 
+.sv_select{
+    display: flex;
+    gap: 1rem;
+}
+
+.sv_select p{
+    color: #6c757d;
+    align-items: center;
+    margin-bottom: 0;
+}
+
 @media (max-width: 769px) {
     .top {
         width: 95%;
