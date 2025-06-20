@@ -28,7 +28,7 @@ class Notification extends BaseJob implements JobInterface
                 'link' => $data['link'] ?? base_url()
             ];
         }
-
+        print_r($emailData);
         $email = Services::email();
         $email->setTo($data['to']);
         $email->setSubject("New Notification from FSKTM FYP Supervision System");
