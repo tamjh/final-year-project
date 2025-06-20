@@ -80,7 +80,7 @@
 
         <div class="supervisor-info">
             <strong>Supervisor:</strong> <?= esc($sv_name ?? "your supervisor") ?><br>
-            <strong>Reason:</strong> <?= esc($reason ?? "No reason provided") ?>
+            <strong>Reason:</strong> <?= esc($sv_info ?? "No reason provided") ?>
         </div>
 
         <p>Please take the following actions:</p>
