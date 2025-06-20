@@ -89,7 +89,7 @@ class DashboardController extends BaseController
         } else {
             $this->announcement->insert($data);
             if(getAnnouncementNoti()['email']){
-                $this->sendNotification($data['ann_view'], $data);
+                $this->sendNotification($data['ann_view'], $data['ann_title']);
             }
             $response = $this->response->setJSON([
                 'success' => true,
@@ -116,7 +116,7 @@ class DashboardController extends BaseController
         }
     }
 
-    private function sendNotification($ann_view, $data)
+    private function sendNotification($ann_view, $ann_title)
     {
         $batch_id = getCurrentBatch()['batch_id'];
         if ($ann_view == 1) {
@@ -131,14 +131,14 @@ class DashboardController extends BaseController
             foreach ($emails as $email) {
                 $item = [
                     'to' => $email,
-                    'message' => $data['ann_title'],
+                    'message' => $ann_title,
                     'link' => base_url(),
                     'view' => "email/dashboard_noti"
                 ];
                 Service('queue')->push("notifications", "notification", $item);
             }
 
-        } elseif ($data['ann_view'] == 2) {
+        } elseif ($ann_view == 2) {
             $svs = new Supervisor();
             $allContacts = $svs->getAllSVContact();
             $emails = [];
@@ -150,7 +150,7 @@ class DashboardController extends BaseController
             foreach ($emails as $email) {
                 $item = [
                     'to' => $email,
-                    'message' => $data['ann_title'],
+                    'message' => $ann_title,
                     'link' => base_url(),
                     'view' => "email/dashboard_noti"
                 ];
@@ -185,7 +185,7 @@ class DashboardController extends BaseController
             foreach ($emails as $email) {
                 $item = [
                     'to' => $email,
-                    'message' => $data['ann_title'],
+                    'message' => $ann_title,
                     'link' => base_url(),
                     'view' => "email/dashboard_noti"
                 ];

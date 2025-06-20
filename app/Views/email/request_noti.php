@@ -66,7 +66,7 @@
     <div class="content-box">
         <div class="announcement-title">New Request Notification</div>
 
-        <p>Dear User,</p>
+        <p>Dear Supervisor,</p>
 
         <p>A new request has been made:</p>
 

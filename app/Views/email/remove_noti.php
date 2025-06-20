@@ -76,7 +76,7 @@
         <p>Dear Student,</p>
 
 
-        <p>We regret to inform you that <strong><?= $emailData['ann_title'] ?? esc('Your Supervisor') ?></strong> has removed you from their supervision list for the Final Year Project (FYP).</p>
+        <p>We regret to inform you that <strong><?=  esc($sv_info ?? "Your Supervisor") ?></strong> has removed you from their supervision list for the Final Year Project (FYP).</p>
 
 
         <p>Please take the following actions:</p>
