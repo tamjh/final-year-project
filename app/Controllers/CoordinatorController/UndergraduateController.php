@@ -238,8 +238,8 @@ class undergraduateController extends BaseController
 
     public function createNewBatch(){
         $currentBatch = getCurrentBatch();
-        $start_year = $currentBatch['start_year'] + 1;
-        $end_year = $currentBatch['end_year'] + 1;
+        $start_year = $currentBatch['start_year'];
+        $end_year = $currentBatch['end_year'];
         $semester = $this->request->getPost('semester');
 
         $quota_total = $this->request->getPost('quota_total');

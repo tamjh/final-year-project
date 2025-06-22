@@ -58,8 +58,47 @@
         <div>
             <label for="supervisor" class="md-3">Apply to Supervisor (Optional):</label><br>
             <div class="supervisor">
-                <button id="sv_selection" class="btn btn-primary">Choose supervisor</button>
-                <i>No selection</i>
+                <?php
+                $status = $proposal['isRequest']['app_status'] ?? null;
+                switch ($status) {
+                    case 'accepted':
+                        $allow = false;
+                        $buttonClass = 'btn-success';
+                        $buttonText = 'Accepted by';
+                        break;
+
+                    case 'pending':
+                        $allow = false;
+                        $buttonClass = 'btn-warning';
+                        $buttonText = 'Waiting for approval';
+                        break;
+
+                    case 'rejected':
+                    case null:
+                    default:
+                        $allow = true;
+                        $buttonClass = 'btn-primary';
+                        $buttonText = 'Choose Supervisor';
+                        break;
+                }
+                ?>
+
+                <button id="sv_selection"
+                        class="btn <?= esc($buttonClass) ?>"
+                    <?= $allow ? '' : 'disabled' ?>>
+                    <?= esc($buttonText) ?>
+                </button>
+
+
+                <?php
+                if ($proposal['isRequest']) {
+                    echo "<i>" . $proposal['isRequest']['sv_name'] . "</i>";
+                } else {
+                    echo "<i>No selection</i>";
+                }
+
+                ?>
+
                 <input type="hidden" value="0" name="sv_id">
             </div>
         </div>

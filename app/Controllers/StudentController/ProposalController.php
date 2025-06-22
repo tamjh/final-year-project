@@ -29,11 +29,11 @@ class ProposalController extends BaseController
         $stu_info = $this->student->getStudentByUserId(user_id());
         $stu_id = $stu_info['stu_id'];
         $isRequest = $this->application->checkApplicationNow($stu_id);
+
         if ($isRequest) {
             $isRequest['sv_name'] = $this->supervisor->SVProfileById($isRequest['sv_id'])['sv_name'];
         }
         $dep_id = $stu_info['dep_id'];
-
         $supervisors = $this->supervisor->getSVByCourse($dep_id);
         foreach ($supervisors as &$sv) {
             $sv['user'] = $this->userModel->getUser($sv['user_id'])['user_id'];
@@ -52,7 +52,8 @@ class ProposalController extends BaseController
                 'pro_title' => $proposal['pro_title'],
                 'pro_description' => $proposal['pro_description'],
                 'pro_filePath' => $proposal['pro_filePath'],
-                'supervisor' => $supervisors
+                'supervisor' => $supervisors,
+                'isRequest' => $isRequest
             ];
         }
 

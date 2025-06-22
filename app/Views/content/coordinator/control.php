@@ -141,7 +141,7 @@
                                 <label>Next Academic Batch:</label>
 
                                 <?php
-                                    if(getCurrentBatch()['semester'] === 2){
+                                    if(getCurrentBatch()['semester'] == 2){
                                         ?>
                                             <div class="year-inputs">
                                                 <input type="number" class="form-control"
