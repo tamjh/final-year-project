@@ -33,6 +33,8 @@ class ProposalController extends BaseController
         if ($isRequest) {
             $isRequest['sv_name'] = $this->supervisor->SVProfileById($isRequest['sv_id'])['sv_name'];
         }
+
+
         $dep_id = $stu_info['dep_id'];
         $supervisors = $this->supervisor->getSVByCourse($dep_id);
         foreach ($supervisors as &$sv) {
@@ -45,7 +47,9 @@ class ProposalController extends BaseController
                 'pro_title' => '',
                 'pro_description' => '',
                 'pro_filePath' => '',
-                'supervisor' => $supervisors
+                'supervisor' => $supervisors,
+                'isRequest' => $isRequest
+
             ];
         } else {
             $data = [

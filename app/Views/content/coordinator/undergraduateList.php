@@ -167,7 +167,7 @@
                         <form action="<?= route_to("createStuBatch") ?>" method="post" enctype="multipart/form-data">
                             <input type="hidden" name="<?= csrf_token() ?>" value="<?= csrf_hash() ?>">
 
-                            <p class="form-description">Upload an Excel file containing supervisor records.</p>
+                            <p class="form-description">Upload an Excel file containing student records.</p>
                             <p class="template-info">
                                 Excel Template:
                                 <a href="<?= base_url('assets/library/stu_register_template.xlsx') ?>"

@@ -37,7 +37,7 @@ class Application extends Model
      * APP_STATUS
      * pending
      * rejected
-     * approved
+     * accepted
      */
 
     /**

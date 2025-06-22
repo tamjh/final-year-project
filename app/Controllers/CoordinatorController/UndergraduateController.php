@@ -170,6 +170,9 @@ class undergraduateController extends BaseController
 
     public function createBatch(){
         $file = $this->request->getFile('stu_file');
+        $errors = [];
+        $skipped = [];
+
         // Validate the uploaded file
         if ($file->isValid() && !$file->hasMoved()) {
             // Get the file path to read from
@@ -194,6 +197,11 @@ class undergraduateController extends BaseController
                         continue; // Skip rows that don't have enough data
                     }
 
+                    // Skip empty rows
+                    if (empty($row[0]) || empty($row[1]) || empty($row[3])) {
+                        continue;
+                    }
+
                     $dep_id = 0;
                     // Set department id based on the 5th column (index 4)
                     if (strtoupper($row[4]) == 'BIS') {
@@ -207,25 +215,67 @@ class undergraduateController extends BaseController
                     } elseif (strtoupper($row[4]) == 'BIT') {
                         $dep_id = 5;
                     } else {
-                        return redirect()->back()->with('errors', 'Invalid department in file format');
+                        $errors[] = "Row $i: Invalid department '{$row[4]}'";
+                        continue;
                     }
 
+                    $email = trim($row[1]);
+                    $matric = strtoupper(trim($row[3]));
+                    $name = trim($row[0]);
+
+                    // Validate email format
+                    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                        $errors[] = "Row $i: Invalid email format '{$email}'";
+                        continue;
+                    }
+
+                    // Check if user already exists by email or student by matric
+                    $userExists = $this->userModel->findUserByEmail($email);
+                    $studentExists = $this->student->getStudentByMatric($matric);
+
+                    if ($userExists || $studentExists) {
+                        $skipped[] = "Row $i: Student '$name' ($email / $matric) already exists";
+                        continue;
+                    }
 
                     $batchData[] = [
-                        'stu_name' => $row[0],
-                        'user_email' => $row[1],
+                        'stu_name' => $name,
+                        'user_email' => $email,
                         'stu_phone' => '6'.$row[2],
-                        'stu_matric' => strtoupper($row[3]),
+                        'stu_matric' => $matric,
                         'batch_id' => getCurrentBatch()['batch_id'],
                         'department_id' => $dep_id,
                         'user_password' => password_hash($row[3], PASSWORD_DEFAULT),
                     ];
                 }
 
+                // Handle case where all students already exist
+                if (empty($batchData)) {
+                    if (!empty($skipped)) {
+                        return redirect()->back()
+                            ->with('warnings', $skipped)
+                            ->with('errors', 'No new students were created - all students in the file already exist');
+                    }
+                    return redirect()->back()->with('errors', 'No valid data found in the file');
+                }
+
+                // Insert valid data
                 if ($this->insertBatch($batchData)) {
-                    return redirect()->back()->with('success', 'Student created successfully');
+                    $message = count($batchData) . ' students created successfully';
+
+                    // Add warnings about skipped rows if any
+                    if (!empty($skipped)) {
+                        session()->setFlashdata('warnings', $skipped);
+                    }
+
+                    // Add errors about invalid rows if any
+                    if (!empty($errors)) {
+                        session()->setFlashdata('errors', $errors);
+                    }
+
+                    return redirect()->back()->with('success', $message);
                 } else {
-                    return redirect()->back()->with('errors', 'Failed to create supervisors');
+                    return redirect()->back()->with('errors', 'Failed to create students');
                 }
 
             } catch (\PhpOffice\PhpSpreadsheet\Reader\Exception $e) {
@@ -235,7 +285,6 @@ class undergraduateController extends BaseController
             return redirect()->back()->with('errors', 'No file uploaded or file is invalid');
         }
     }
-
     public function createNewBatch(){
         $currentBatch = getCurrentBatch();
         $start_year = $currentBatch['start_year'];

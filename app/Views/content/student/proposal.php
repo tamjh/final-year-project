@@ -60,6 +60,7 @@
             <div class="supervisor">
                 <?php
                 $status = $proposal['isRequest']['app_status'] ?? null;
+
                 switch ($status) {
                     case 'accepted':
                         $allow = false;
@@ -82,7 +83,6 @@
                         break;
                 }
                 ?>
-
                 <button id="sv_selection"
                         class="btn <?= esc($buttonClass) ?>"
                     <?= $allow ? '' : 'disabled' ?>>
@@ -91,7 +91,7 @@
 
 
                 <?php
-                if ($proposal['isRequest']) {
+                if (isset($proposal['isRequest'])) {
                     echo "<i>" . $proposal['isRequest']['sv_name'] . "</i>";
                 } else {
                     echo "<i>No selection</i>";
