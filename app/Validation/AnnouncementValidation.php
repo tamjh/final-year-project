@@ -13,7 +13,7 @@ class AnnouncementValidation{
         'ann_title' => [
             'required' => 'Title is required',
         ],
-        'aa_view' => [
+        'ann_view' => [
             'required' => 'Audience is required',
             'in_list' => 'Invalid audience',
         ],

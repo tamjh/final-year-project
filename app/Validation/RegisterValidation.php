@@ -25,7 +25,7 @@ class RegisterValidation
         'email' => [
             'required' => 'notification is required',
             'valid_email' => 'Please enter a valid email address',
-            'regex_match' => 'notification must be in a valid format (e.g., example@domain.com)',
+            'regex_match' => 'Email must be in a valid format (e.g., example@domain.com)',
         ],
         'course' => [
             'required' => 'Course selection is required',

@@ -6,6 +6,7 @@ use App\Controllers\BaseController;
 use App\Models\Batch;
 use App\Models\UsersModel;
 use App\Models\Student;
+use App\Validation\LoginValidation;
 use App\Validation\RegisterValidation;
 use Config\Services;
 
@@ -42,9 +43,23 @@ class LoginController extends BaseController
 
     public function login()
     {
+        $validation = \Config\Services::validation();
+        $request = new LoginValidation();
+
         $userModel = new UsersModel();
         $email = $this->request->getPost('email');
         $password = $this->request->getPost('password');
+
+        $userData = [
+            'email' => $email,
+            'password' => $password
+        ];
+
+        Services::validation()->setRules($request->getRules(), $request->getMessages());
+
+        if (!Services::validation()->run($userData)) {
+            return redirect()->back()->with('errors', Services::validation()->getErrors())->withInput();
+        }
         $user = $userModel->findUser($email, $password);
         if ($user) {
             session()->set([

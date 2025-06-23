@@ -9,6 +9,7 @@ use App\Models\Quota;
 use App\Models\Student;
 use App\Models\Supervisor;
 use App\Models\UsersModel;
+use App\Validation\ProposalVerification;
 
 class ProposalController extends BaseController
 {
@@ -66,6 +67,9 @@ class ProposalController extends BaseController
 
     public function submitProposal()
     {
+        $validation = \Config\Services::validation();
+        $request = new ProposalVerification();
+
         $stu_id = $this->student->getStudentByUserId(user_id())['stu_id'];
         $file = $this->request->getFile('pro_filePath');
         $sv_id = $this->request->getPost('sv_id');
@@ -73,6 +77,13 @@ class ProposalController extends BaseController
             'pro_title' => $this->request->getPost('pro_title'),
             'pro_description' => $this->request->getPost('pro_description'),
         ];
+
+        Services::validation()->setRules($request->getRules(), $request->getMessages());
+
+        if (!Services::validation()->run($data)) {
+            return redirect()->back()->with('errors', Services::validation()->getErrors())->withInput();
+        }
+
         if ($file && $file->isValid() && !$file->hasMoved()) {
             if ($file->getExtension() != 'pdf') {
                 return redirect()->back()->with('errors', 'Please upload a PDF file');
