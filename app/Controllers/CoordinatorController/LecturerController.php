@@ -159,7 +159,7 @@ class LecturerController extends BaseController
                     $batchData[] = [
                         'sv_name' => $name,
                         'user_email' => $email,
-                        'sv_phone' => $row[2],
+                        'sv_phone' => "6".$row[2],
                         'sv_office' => $row[3],
                         'department_id' => $dep_id,
                         'qt_total' => $row[5],
