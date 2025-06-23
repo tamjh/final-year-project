@@ -142,7 +142,7 @@ class LoginController extends BaseController
                 'user_id' => $userId,
                 'stu_name' => $userData['name'],
                 'stu_matric' => strtoupper($userData['matric_number']),
-                'stu_phone' => "60" .$userData['phone'],
+                'stu_phone' => "6" .$userData['phone'],
                 'dep_id' => $userData['course'],
                 'batch_id' => $batch_id,
             ];
