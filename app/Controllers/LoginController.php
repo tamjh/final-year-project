@@ -41,6 +41,8 @@ class LoginController extends BaseController
         return view('login/register');
     }
 
+
+
     public function login()
     {
         $validation = \Config\Services::validation();
