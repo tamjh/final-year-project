@@ -26,9 +26,9 @@ class Database extends Config
      */
     public array $default = [
         'DSN'          => '',
-        'hostname'     => 'mysql-1e553728-iot278592-0a82.j.aivencloud.com',
-        'username'     => 'avnadmin',
-        'password'     => 'AVNS_fXkdnuHpMo80NX-os2Y',
+        'hostname'     => '',
+        'username'     => '',
+        'password'     => '',
         'database'     => 'defaultdb',
 //        'hostname'     => '127.0.0.1',
 //        'username'     => 'root',
@@ -145,7 +145,7 @@ class Database extends Config
     //     * @var array<string, mixed>
     //     */
     //    public array $default = [
-    //        'DSN'        => 'localhost:1521/XEPDB1',
+    //        'DSN'        => '',
     //        'username'   => 'root',
     //        'password'   => 'root',
     //        'DBDriver'   => 'OCI8',
